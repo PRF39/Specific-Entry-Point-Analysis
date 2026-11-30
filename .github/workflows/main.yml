@@ -92,3 +92,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # ── LINE 通知（VCP の買い場に新しい銘柄が出た日だけ。Secrets 未設定なら何もしない）──
+      # 通知の失敗で実行全体を失敗にはしない（ログに理由を出す）
+      - name: Notify LINE
+        continue-on-error: true
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: python notify_line.py

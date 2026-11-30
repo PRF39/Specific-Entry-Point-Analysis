@@ -208,10 +208,13 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .chip[hidden]{display:none}
 /* VCP */
 .vb{display:inline-block;font-size:.6rem;font-weight:700;border-radius:.25rem;padding:.02rem .35rem;white-space:nowrap}
-.vs4{background:var(--up);color:#0d1117}
-.vs3{background:rgba(56,189,248,.18);color:var(--pv);border:1px solid rgba(56,189,248,.5)}
-.vs2{background:rgba(234,179,8,.15);color:var(--y)}
-.vs1{background:var(--s2);color:var(--m)}
+.vs7{background:var(--up);color:#0d1117}
+.vs6{background:var(--up-bg);color:var(--up);border:1px solid rgba(34,197,94,.55)}
+.vs5{background:rgba(56,189,248,.18);color:var(--pv);border:1px solid rgba(56,189,248,.5)}
+.vs4{background:rgba(234,179,8,.15);color:var(--y)}
+.vs3{background:var(--s2);color:var(--t)}
+.vs2{background:var(--s2);color:var(--m)}
+.vs1{background:var(--dn-bg);color:var(--dn)}
 .rlb{display:inline-block;font-size:.58rem;font-weight:700;border-radius:.25rem;padding:0 .3rem;white-space:nowrap}
 .rl2{background:#f472b6;color:#0d1117}
 .rl1{background:rgba(244,114,182,.16);color:#f472b6;border:1px solid rgba(244,114,182,.45)}
@@ -433,7 +436,13 @@ function spark(ch,pv,badge){
 }
 
 function vbadge(r){
-  return r.vs>0&&CFG.vcp?'<span class="vb vs'+r.vs+'">'+esc(CFG.vcp[r.vs])+'</span>':'';
+  if(!(r.vs>0)||!CFG.vcp)return '';
+  var d=r.bd>0?'（'+r.bd+'日前）':'';  // 直近ブレイクは何日前か
+  return '<span class="vb vs'+r.vs+'">'+esc(CFG.vcp[r.vs]+d)+'</span>';
+}
+function pvtxt(r){  // ブレイク後にピボットを割った銘柄は「あと◯%」ではなく下落幅で表す
+  if(r.pp==null)return '—';
+  return r.bd!=null&&r.pp<0?r.pp.toFixed(1)+'%':fmt('pivot',r.pp);
 }
 function rlbadge(r){
   return r.rll?'<span class="rlb rl2" title="RS線（株価÷S&P500）が52週新高値。株価はまだ高値更新前">RS線 先行</span>'
@@ -441,9 +450,9 @@ function rlbadge(r){
 }
 function vcpLine(r){
   if(!(r.vs>0))return '';
-  var t=r.vs===4||r.vs===2?'ピボット超え ':'';
-  return '<div class="c-vcp">'+vbadge(r)+'<span class="num '+tone('pivot',r.pp)+'" title="ピボット '+esc(fmt('price',r.pv))+'">'
-    +esc(t+fmt('pivot',r.pp))+'</span></div>';
+  var cls=r.bd!=null&&r.pp<0?'dn':tone('pivot',r.pp);
+  return '<div class="c-vcp">'+vbadge(r)+'<span class="num '+cls+'" title="ピボット '+esc(fmt('price',r.pv))+'">'
+    +esc(pvtxt(r))+'</span></div>';
 }
 var CKN=[['期','ベース期間・収縮回数'],['収','収縮が小さくなっている'],['枯','出来高の枯渇'],['深','収縮の深さ'],['出','ブレイク日の出来高']];
 function checks(ck){
@@ -471,7 +480,7 @@ function cell(c,r){
   if(c.type==='rsline')return '<td class="'+cl+'">'+(rlbadge(r)||'<span class="mu">'+esc(r.rlp==null?'—':r.rlp.toFixed(1)+'%')+'</span>')+'</td>';
   if(c.type==='vcp')return '<td class="'+cl+'">'+(vbadge(r)||'<span class="mu">—</span>')+'</td>';
   if(c.type==='checks')return '<td class="ckx '+(c.hm?'hm':'')+'">'+checks(r.ck)+'</td>';
-  if(c.type==='pivot')return '<td class="'+cl+(r.vs>0?tone('pivot',v):'mu')+'">'+esc(fmt('pivot',v))+'</td>';
+  if(c.type==='pivot')return '<td class="'+cl+(r.vs>0?(r.bd!=null&&v<0?'dn':tone('pivot',v)):'mu')+'">'+esc(pvtxt(r))+'</td>';
   return '<td class="'+cl+tone(c.type,v)+'">'+esc(fmt(c.type,v))+'</td>';
 }
 

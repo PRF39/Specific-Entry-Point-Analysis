@@ -1,0 +1,51 @@
+name: VCP Backtest
+
+# VCP 判定の検証（過去データでの答え合わせ）。Actions タブから手動で実行する。
+# 結果は実行ページの Summary と results/backtest_vcp.md に出る。
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "株価の取得期間（例: 5y, 3y, 10y）"
+        default: "5y"
+        required: true
+
+permissions:
+  contents: write      # 結果を results/ にコミットするため
+
+# 毎日の実行と同時に push しないよう、同じグループで順番に動かす
+concurrency:
+  group: daily-screening
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run backtest
+        run: python backtest_vcp.py --period "${{ inputs.period }}"
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/backtest_vcp.md results/backtest_vcp_events.csv
+          git diff --staged --quiet && exit 0
+          git commit -m "auto: VCP backtest $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1

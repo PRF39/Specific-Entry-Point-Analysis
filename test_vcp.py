@@ -69,6 +69,26 @@ def main():
     ok &= check("ブレイク日の出来高比が出る", r and r["breakout_vol_pct"] and r["breakout_vol_pct"] >= 140,
                 str(r and r["breakout_vol_pct"]))
 
+    ok &= check("本日ブレイクは 0 日前", r and r["breakout_days"] == 0, str(r and r["breakout_days"]))
+
+    # 2b. 直近ブレイク（2 日前にブレイクし、今もピボット +3%）
+    c, v = base_series()
+    r = vcp.analyze(*make(c + [pivot * 1.02, pivot * 1.03, pivot * 1.03], v + [2_000_000, 900_000, 900_000]))
+    ok &= check("直近ブレイク（2日前）", r and r["status"] == vcp.RECENT and r["breakout_days"] == 2, str(r))
+
+    # 2c. ブレイク後に +5% を超えて上昇 → 買い場を過ぎた
+    r = vcp.analyze(*make(c + [pivot * 1.02, pivot * 1.06, pivot * 1.09], v + [2_000_000, 900_000, 900_000]))
+    ok &= check("ブレイク後 +5%超", r and r["status"] == vcp.EXTENDED, str(r))
+
+    # 2d. ブレイク後にピボットを割り込んだ → だましの可能性
+    r = vcp.analyze(*make(c + [pivot * 1.02, pivot * 0.99, pivot * 0.97], v + [2_000_000, 900_000, 900_000]))
+    ok &= check("ピボット割れ", r and r["status"] == vcp.FAILED, str(r))
+
+    # 2e. 6 日以上前のブレイクは対象外
+    r = vcp.analyze(*make(c + [pivot * 1.02] + [pivot * 1.03] * 6, v + [2_000_000] + [900_000] * 6))
+    ok &= check("6日以上前のブレイクは直近ブレイクにしない",
+                r and r["status"] not in (vcp.RECENT, vcp.BREAKOUT), str(r))
+
     # 3. 出来高不足のブレイク
     c, v = base_series()
     r = vcp.analyze(*make(c + [pivot * 1.02], v + [1_000_000]))

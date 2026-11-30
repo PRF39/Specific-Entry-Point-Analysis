@@ -193,7 +193,7 @@ def pass_streak(ticker: str, past: list[set]) -> int:
 
 # CSV に追加する VCP 判定の列（英語。表示は generate_html で日本語にする）
 VCP_COLUMNS = ["VCP_Status", "Pivot", "Pivot_Pct", "Contractions", "Base_Weeks",
-               "Dryup_Pct", "Breakout_Vol_Pct", "VCP_Checks"]
+               "Dryup_Pct", "Breakout_Vol_Pct", "VCP_Checks", "Breakout_Days_Ago"]
 
 
 def vcp_columns(close: pd.Series, high, low, volume) -> dict:
@@ -214,6 +214,7 @@ def vcp_columns(close: pd.Series, high, low, volume) -> dict:
         "Dryup_Pct":        res["dryup_pct"],
         "Breakout_Vol_Pct": res["breakout_vol_pct"],
         "VCP_Checks":       vcp.checks_str(res["checks"]),
+        "Breakout_Days_Ago": res["breakout_days"],
     }
 
 
@@ -274,11 +275,14 @@ VCP_NOTE = f"""
     <li><b>深</b> 最初の収縮が {vcp.MAX_FIRST_DEPTH:.0f}% 以下、最後の収縮が {vcp.MAX_LAST_DEPTH:.0f}% 以下</li>
     <li><b>出</b> ブレイク日の出来高が 50 日平均の {vcp.BREAKOUT_VOL:.1f} 倍以上（ブレイクした日だけ判定）</li>
   </ul>
-  <p><span class="vb vs4">本日ブレイク</span> 4条件を満たしたベースを、今日の終値でピボット（最後の収縮の高値）を上抜け、出来高も条件を満たした。
+  <p><span class="vb vs{vcp.BREAKOUT}">本日ブレイク</span> 4条件を満たしたベースを、今日の終値でピボット（最後の収縮の高値）を上抜け、出来高も条件を満たした。
      ピボットから +{vcp.NEAR_PIVOT_PCT:.0f}% までが買える範囲の目安</p>
-  <p><span class="vb vs3">ブレイク待ち</span> 4条件を満たし、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 以内。場中にピボットを抜けたら買い候補</p>
-  <p><span class="vb vs2">出来高不足のブレイク</span> ピボットを抜けたが出来高が足りない（だましに注意）
-     ・ <span class="vb vs1">VCP形成中</span> 4条件は満たすが、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 超</p>
+  <p><span class="vb vs{vcp.RECENT}">直近ブレイク</span> {vcp.RECENT_DAYS} 営業日前までに出来高を伴ってブレイクし、今もピボット〜+{vcp.NEAR_PIVOT_PCT:.0f}% の買える範囲にある</p>
+  <p><span class="vb vs{vcp.NEAR}">ブレイク待ち</span> 4条件を満たし、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 以内。場中にピボットを抜けたら買い候補</p>
+  <p><span class="vb vs{vcp.LOWVOL_BREAKOUT}">出来高不足のブレイク</span> ピボットを抜けたが出来高が足りない（だましに注意）
+     ・ <span class="vb vs{vcp.EXTENDED}">ブレイク後 +5%超</span> 直近ブレイク後に上がりすぎて買い場を過ぎた
+     ・ <span class="vb vs{vcp.FAILED}">ピボット割れ</span> 直近ブレイク後にピボットを割り込んだ（だましの可能性）
+     ・ <span class="vb vs{vcp.FORMING}">VCP形成中</span> 4条件は満たすが、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 超</p>
   <p><span class="rlb rl2">RS線 先行</span> RS線（株価 ÷ S&amp;P500）が52週の新高値なのに、株価はまだ52週高値を更新していない。
      市場より強い状態が続いている、ブレイク前の先行サイン
      ・ <span class="rlb rl1">RS線 新高値</span> RS線が52週の新高値（株価も新高値）</p>
@@ -312,6 +316,7 @@ def _vcp_fields(r) -> dict:
         "bw": rh._num(r.get("Base_Weeks"), 1),
         "dy": rh._num(r.get("Dryup_Pct"), 0),
         "bv": rh._num(r.get("Breakout_Vol_Pct"), 0),
+        "bd": int(r["Breakout_Days_Ago"]) if pd.notna(r.get("Breakout_Days_Ago")) else None,
         "ck": ck,
         "cn": n_ok if ck else None,
     }
@@ -368,12 +373,14 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     n_rlh  = sum(1 for x in rows if x["rlh"])
     n_rll  = sum(1 for x in rows if x["rll"])
     n_near = sum(1 for x in rows if x["vs"] == vcp.NEAR)
+    n_rec  = sum(1 for x in rows if x["vs"] == vcp.RECENT)
 
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
     if has_past:
         kpis.append((sum(1 for x in rows if x["new"]), "新規通過（前回比）"))
     kpis += [
         (n_bo,   "本日ブレイク（VCP）"),
+        (n_rec,  "直近ブレイク（VCP）"),
         (n_near, "ブレイク待ち（VCP）"),
         (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else ""),
         (rs90,   "RS 90以上"),
@@ -406,7 +413,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
     ]
     filters = [
-        {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "ブレイク待ち・本日ブレイク"},
+        {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "買い場（ブレイク・ブレイク待ち）"},
         {"id": "vcp1", "k": "vs", "min": vcp.FORMING, "label": "VCPの形あり"},
         {"id": "rll",  "k": "rll", "flag": True, "label": "RS線 先行"},
         {"id": "rlh",  "k": "rlh", "flag": True, "label": "RS線 新高値"},
@@ -485,8 +492,8 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
         row.update(rs_line(close, bench))
         results.append(row)
     log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
-    n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "near_pivot"))
-    log.info(f"VCP: 本日ブレイク・ブレイク待ち {n_vcp} 銘柄")
+    n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "recent_breakout", "near_pivot"))
+    log.info(f"VCP: 本日ブレイク・直近ブレイク・ブレイク待ち {n_vcp} 銘柄")
 
     # ── セクター / 業種（キャッシュ共有: results/sector_cache.json）──
     if results:

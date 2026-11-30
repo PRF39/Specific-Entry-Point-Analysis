@@ -12,6 +12,9 @@ VCP（ボラティリティ収縮パターン）の自動判定
   ＋ 最初の収縮が 35% 以下、最後の収縮が 10% 以下（深すぎる・締まっていないベースを除く）
   ④ ブレイク日の出来高が 50 日平均の 1.4 倍以上（ブレイクした日にだけ判定）
 
+直近 5 営業日以内のブレイクも拾い、今の株価がピボット〜+5% の買える範囲にあるか、
+伸びすぎ（+5% 超）か、ピボットを割り込んだ（だまし）かを区別する。
+
 ベースの始点は直近 1 年の最高値（そこから右側がもみ合い）。
 収縮は「山 → 谷」の下落で、値動きの荒さに応じた幅（SWING_MIN_PCT か、日々の値幅の
 SWING_RANGE_MULT 倍の大きいほう）以上の上げ下げを山・谷として数える。
@@ -38,26 +41,40 @@ MAX_FIRST_DEPTH   = 35.0   # 最初の収縮は 35% 以下
 MAX_LAST_DEPTH    = 10.0   # 最後の収縮は 10% 以下（右側が締まっている）
 BREAKOUT_VOL      = 1.40   # ④ ブレイク日の出来高 ≧ 50 日平均 × 1.4
 NEAR_PIVOT_PCT    = 5.0    # ピボットまで 5% 以内を「ブレイク待ち」とする（ブレイク後も +5% までは買える範囲）
+RECENT_DAYS       = 5      # 何営業日前までのブレイクを「直近ブレイク」として表示するか
 SWING_MIN_PCT     = 4.0    # 山・谷とみなす最小の上げ下げ幅（%）
 SWING_RANGE_MULT  = 1.5    # 値動きの荒い銘柄は「日々の平均値幅 × 1.5」まで広げる
 TIGHT_MIN_BARS    = 3      # 直近の高値から 3 日以上たっていれば、その押しを最後の収縮として数える
 AVG_VOL_DAYS      = 50
 
 # 状態（数字が大きいほど買い場に近い。並べ替えに使う）
-BREAKOUT, NEAR, LOWVOL_BREAKOUT, FORMING, NONE = 4, 3, 2, 1, 0
+BREAKOUT        = 7   # 今日ピボットを上抜け、出来高も合格
+RECENT          = 6   # 1〜5 日前にブレイクし、今もピボット〜+5% の買える範囲
+NEAR            = 5   # ブレイク待ち（ピボットまで 5% 以内）
+LOWVOL_BREAKOUT = 4   # ブレイクしたが出来高不足
+EXTENDED        = 3   # 直近ブレイク後に +5% を超えて上昇（買い場は過ぎた）
+FORMING         = 2   # VCP の形はあるが、ピボットまで 5% 超
+FAILED          = 1   # 直近ブレイク後にピボットを割り込んだ（だましの可能性）
+NONE            = 0
 STATUS_LABEL = {
     BREAKOUT:        "本日ブレイク",
+    RECENT:          "直近ブレイク",
     NEAR:            "ブレイク待ち",
     LOWVOL_BREAKOUT: "出来高不足のブレイク",
+    EXTENDED:        "ブレイク後 +5%超",
     FORMING:         "VCP形成中",
+    FAILED:          "ピボット割れ",
     NONE:            "",
 }
 # CSV に書く英語のキー（CSV は英語、表示だけ日本語にする方針）
 STATUS_KEY = {
     BREAKOUT:        "breakout",
+    RECENT:          "recent_breakout",
     NEAR:            "near_pivot",
     LOWVOL_BREAKOUT: "breakout_low_volume",
+    EXTENDED:        "extended",
     FORMING:         "forming",
+    FAILED:          "failed_breakout",
     NONE:            "",
 }
 STATUS_FROM_KEY = {v: k for k, v in STATUS_KEY.items()}
@@ -168,13 +185,14 @@ def analyze(close: pd.Series, high: pd.Series | None, low: pd.Series | None,
             volume: pd.Series | None) -> dict | None:
     """
     1 銘柄の VCP 判定。返り値（すべて表示用）:
-      status        状態コード（BREAKOUT / NEAR / LOWVOL_BREAKOUT / FORMING / NONE）
+      status        状態コード（BREAKOUT / RECENT / NEAR / LOWVOL_BREAKOUT / EXTENDED / FORMING / FAILED / NONE）
+      breakout_days 何営業日前にブレイクしたか（0 = 今日）。ブレイクしていなければ None
       pivot         ピボット価格
       pivot_pct     終値のピボット比（%）。マイナス = ピボットの下（あと何 % で抜けるか）
       depths        各収縮の深さ（%）
       base_weeks    ベースの期間（週）
       dryup_pct     直近 5 日平均出来高の 50 日平均比（%）
-      breakout_vol_pct  ブレイク日の出来高の 50 日平均比（%）。ブレイクした日のみ
+      breakout_vol_pct  ブレイク日の出来高の 50 日平均比（%）。ブレイクした銘柄のみ
       checks        {"period", "shrink", "dryup", "depth", "volume"} → True / False / None
     """
     if volume is None or len(close) < AVG_VOL_DAYS + 2:
@@ -187,13 +205,26 @@ def analyze(close: pd.Series, high: pd.Series | None, low: pd.Series | None,
     n = len(c)
     today = float(c[-1])
 
-    # 昨日までのベースを今日の終値が上抜けた → ブレイク（出来高は昨日までの 50 日平均と比べる）
-    prev = _base_at(c, h, l, v, n - 2)
-    if prev.valid and prev.pivot and today > prev.pivot:
-        vol_ratio = float(v[-1]) / prev.avg_vol if prev.avg_vol else None
+    # 直近 RECENT_DAYS 日のブレイクを古い順に探す。
+    # d 日目の終値が「前日までのベース」のピボットを上抜けたらブレイク（出来高は前日までの 50 日平均と比べる）。
+    # 古い順に見るのは、ブレイク翌日以降の上昇を「新しいブレイク」と数えないため。
+    for k in range(min(RECENT_DAYS, n - AVG_VOL_DAYS - 3), -1, -1):
+        d = n - 1 - k
+        prev = _base_at(c, h, l, v, d - 1)
+        if not (prev.valid and prev.pivot and c[d] > prev.pivot):
+            continue
+        vol_ratio = float(v[d]) / prev.avg_vol if prev.avg_vol else None
         vol_ok = vol_ratio is not None and vol_ratio >= BREAKOUT_VOL
-        return _result(BREAKOUT if vol_ok else LOWVOL_BREAKOUT, prev, today,
-                       dict(prev.checks, volume=vol_ok), vol_ratio)
+        pct = (today / prev.pivot - 1) * 100
+        if k == 0:
+            status = BREAKOUT if vol_ok else LOWVOL_BREAKOUT
+        elif pct < 0:
+            status = FAILED
+        elif pct > NEAR_PIVOT_PCT:
+            status = EXTENDED
+        else:
+            status = RECENT if vol_ok else LOWVOL_BREAKOUT
+        return _result(status, prev, today, dict(prev.checks, volume=vol_ok), vol_ratio, k)
 
     now = _base_at(c, h, l, v, n - 1)
     if not now.pivot:
@@ -205,9 +236,11 @@ def analyze(close: pd.Series, high: pd.Series | None, low: pd.Series | None,
     return _result(status, now, today, dict(now.checks, volume=None), None)
 
 
-def _result(status: int, b: Base, today: float, checks: dict, vol_ratio: float | None) -> dict:
+def _result(status: int, b: Base, today: float, checks: dict, vol_ratio: float | None,
+            breakout_days: int | None = None) -> dict:
     return {
         "status":           status,
+        "breakout_days":    breakout_days,
         "pivot":            round(b.pivot, 2) if b.pivot else None,
         "pivot_pct":        round((today / b.pivot - 1) * 100, 1) if b.pivot else None,
         "depths":           b.depths,
