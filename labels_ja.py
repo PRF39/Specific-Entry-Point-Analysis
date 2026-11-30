@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""
+セクター / 業種の日本語表記（表示用）
+
+CSV・キャッシュは英語（yfinance の表記）のまま保持し、HTML に出すときだけ変換する。
+対訳表に無い名前は英語のまま返す。
+"""
+
+SECTOR_JA = {
+    "Basic Materials":        "素材",
+    "Communication Services": "通信サービス",
+    "Consumer Cyclical":      "一般消費財",
+    "Consumer Defensive":     "生活必需品",
+    "Energy":                 "エネルギー",
+    "Financial Services":     "金融",
+    "Healthcare":             "ヘルスケア",
+    "Industrials":            "資本財",
+    "Real Estate":            "不動産",
+    "Technology":             "テクノロジー",
+    "Utilities":              "公益事業",
+}
+
+INDUSTRY_JA = {
+    # 素材
+    "Agricultural Inputs":                 "農業資材",
+    "Aluminum":                            "アルミニウム",
+    "Building Materials":                  "建設資材",
+    "Chemicals":                           "化学",
+    "Coking Coal":                         "原料炭",
+    "Copper":                              "銅",
+    "Gold":                                "金",
+    "Lumber & Wood Production":            "木材",
+    "Other Industrial Metals & Mining":    "その他の産業用金属・鉱業",
+    "Other Precious Metals & Mining":      "その他の貴金属・鉱業",
+    "Paper & Paper Products":              "紙・紙製品",
+    "Silver":                              "銀",
+    "Specialty Chemicals":                 "特殊化学品",
+    "Steel":                               "鉄鋼",
+    # 通信サービス
+    "Advertising Agencies":                "広告代理店",
+    "Broadcasting":                        "放送",
+    "Electronic Gaming & Multimedia":      "ゲーム・マルチメディア",
+    "Entertainment":                       "エンターテインメント",
+    "Internet Content & Information":      "インターネットコンテンツ・情報",
+    "Publishing":                          "出版",
+    "Telecom Services":                    "通信サービス",
+    # 一般消費財
+    "Apparel Manufacturing":               "アパレル製造",
+    "Apparel Retail":                      "アパレル小売",
+    "Auto & Truck Dealerships":            "自動車ディーラー",
+    "Auto Manufacturers":                  "自動車メーカー",
+    "Auto Parts":                          "自動車部品",
+    "Department Stores":                   "百貨店",
+    "Footwear & Accessories":              "靴・アクセサリー",
+    "Furnishings, Fixtures & Appliances":  "家具・設備・家電",
+    "Gambling":                            "ギャンブル",
+    "Home Improvement Retail":             "ホームセンター",
+    "Internet Retail":                     "ネット通販",
+    "Leisure":                             "レジャー",
+    "Lodging":                             "宿泊",
+    "Luxury Goods":                        "高級品",
+    "Packaging & Containers":              "包装・容器",
+    "Personal Services":                   "個人向けサービス",
+    "Recreational Vehicles":               "レジャー用車両",
+    "Residential Construction":            "住宅建設",
+    "Resorts & Casinos":                   "リゾート・カジノ",
+    "Restaurants":                         "レストラン",
+    "Specialty Retail":                    "専門小売",
+    "Textile Manufacturing":               "繊維製造",
+    "Travel Services":                     "旅行サービス",
+    # 生活必需品
+    "Beverages - Brewers":                 "飲料（ビール）",
+    "Beverages - Non-Alcoholic":           "飲料（ノンアルコール）",
+    "Beverages - Wineries & Distilleries": "飲料（ワイン・蒸留酒）",
+    "Confectioners":                       "菓子",
+    "Discount Stores":                     "ディスカウントストア",
+    "Education & Training Services":       "教育・研修サービス",
+    "Farm Products":                       "農産物",
+    "Food Distribution":                   "食品卸",
+    "Grocery Stores":                      "食品スーパー",
+    "Household & Personal Products":       "家庭用品・パーソナルケア",
+    "Packaged Foods":                      "加工食品",
+    "Tobacco":                             "たばこ",
+    # エネルギー
+    "Oil & Gas Drilling":                  "石油・ガス掘削",
+    "Oil & Gas E&P":                       "石油・ガス探査・生産",
+    "Oil & Gas Equipment & Services":      "石油・ガス設備・サービス",
+    "Oil & Gas Integrated":                "石油・ガス総合",
+    "Oil & Gas Midstream":                 "石油・ガス中流（輸送・貯蔵）",
+    "Oil & Gas Refining & Marketing":      "石油精製・販売",
+    "Thermal Coal":                        "一般炭",
+    "Uranium":                             "ウラン",
+    # 金融
+    "Asset Management":                    "資産運用",
+    "Banks - Diversified":                 "銀行（総合）",
+    "Banks - Regional":                    "銀行（地方）",
+    "Capital Markets":                     "資本市場",
+    "Credit Services":                     "クレジットサービス",
+    "Financial Conglomerates":             "金融コングロマリット",
+    "Financial Data & Stock Exchanges":    "金融データ・証券取引所",
+    "Insurance - Diversified":             "保険（総合）",
+    "Insurance - Life":                    "保険（生命）",
+    "Insurance - Property & Casualty":     "保険（損害）",
+    "Insurance - Reinsurance":             "保険（再保険）",
+    "Insurance - Specialty":               "保険（特殊）",
+    "Insurance Brokers":                   "保険仲介",
+    "Mortgage Finance":                    "住宅ローン金融",
+    "Shell Companies":                     "シェル企業（SPAC等）",
+    # ヘルスケア
+    "Biotechnology":                       "バイオテクノロジー",
+    "Diagnostics & Research":              "診断・研究",
+    "Drug Manufacturers - General":        "製薬（大手）",
+    "Drug Manufacturers - Specialty & Generic": "製薬（専門・ジェネリック）",
+    "Health Information Services":         "医療情報サービス",
+    "Healthcare Plans":                    "医療保険",
+    "Medical Care Facilities":             "医療施設",
+    "Medical Devices":                     "医療機器",
+    "Medical Distribution":                "医療品卸",
+    "Medical Instruments & Supplies":      "医療器具・用品",
+    "Pharmaceutical Retailers":            "ドラッグストア",
+    # 資本財
+    "Aerospace & Defense":                 "航空宇宙・防衛",
+    "Airlines":                            "航空",
+    "Airports & Air Services":             "空港・航空サービス",
+    "Building Products & Equipment":       "建築製品・設備",
+    "Business Equipment & Supplies":       "事務機器・用品",
+    "Conglomerates":                       "コングロマリット",
+    "Consulting Services":                 "コンサルティング",
+    "Electrical Equipment & Parts":        "電気機器・部品",
+    "Engineering & Construction":          "エンジニアリング・建設",
+    "Farm & Heavy Construction Machinery": "農業・建設機械",
+    "Industrial Distribution":             "産業用品卸",
+    "Infrastructure Operations":           "インフラ運営",
+    "Integrated Freight & Logistics":      "総合物流",
+    "Marine Shipping":                     "海運",
+    "Metal Fabrication":                   "金属加工",
+    "Pollution & Treatment Controls":      "環境・汚染処理",
+    "Railroads":                           "鉄道",
+    "Rental & Leasing Services":           "レンタル・リース",
+    "Security & Protection Services":      "警備・セキュリティ",
+    "Specialty Business Services":         "専門ビジネスサービス",
+    "Specialty Industrial Machinery":      "専門産業機械",
+    "Staffing & Employment Services":      "人材サービス",
+    "Tools & Accessories":                 "工具・付属品",
+    "Trucking":                            "トラック輸送",
+    "Waste Management":                    "廃棄物処理",
+    # 不動産
+    "REIT - Diversified":                  "REIT（総合）",
+    "REIT - Healthcare Facilities":        "REIT（医療施設）",
+    "REIT - Hotel & Motel":                "REIT（ホテル）",
+    "REIT - Industrial":                   "REIT（産業・物流）",
+    "REIT - Mortgage":                     "REIT（モーゲージ）",
+    "REIT - Office":                       "REIT（オフィス）",
+    "REIT - Residential":                  "REIT（住宅）",
+    "REIT - Retail":                       "REIT（商業施設）",
+    "REIT - Specialty":                    "REIT（特殊）",
+    "Real Estate - Development":           "不動産開発",
+    "Real Estate - Diversified":           "不動産（総合）",
+    "Real Estate Services":                "不動産サービス",
+    # テクノロジー
+    "Communication Equipment":             "通信機器",
+    "Computer Hardware":                   "コンピューター機器",
+    "Consumer Electronics":                "家電・電子機器",
+    "Electronic Components":               "電子部品",
+    "Electronics & Computer Distribution": "電子機器・PC卸",
+    "Information Technology Services":     "ITサービス",
+    "Scientific & Technical Instruments":  "科学・計測機器",
+    "Semiconductor Equipment & Materials": "半導体製造装置・材料",
+    "Semiconductors":                      "半導体",
+    "Software - Application":              "ソフトウェア（アプリケーション）",
+    "Software - Infrastructure":           "ソフトウェア（インフラ）",
+    "Solar":                               "太陽光",
+    # 公益事業
+    "Utilities - Diversified":             "公益（総合）",
+    "Utilities - Independent Power Producers": "公益（独立系発電）",
+    "Utilities - Regulated Electric":      "公益（電力）",
+    "Utilities - Regulated Gas":           "公益（ガス）",
+    "Utilities - Regulated Water":         "公益（水道）",
+    "Utilities - Renewable":               "公益（再生可能エネルギー）",
+}
+
+
+def sector_ja(name) -> str:
+    """セクター名の日本語表記。"Unknown" や空はそのまま（画面側で「未取得」と表示）"""
+    if not isinstance(name, str):
+        return "Unknown"
+    return SECTOR_JA.get(name, name)
+
+
+def industry_ja(name) -> str:
+    if not isinstance(name, str) or not name:
+        return ""
+    return INDUSTRY_JA.get(name, name)

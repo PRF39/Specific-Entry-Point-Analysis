@@ -49,6 +49,7 @@ https://<あなたのユーザー名>.github.io/<リポジトリ名>/
 ├── new_highs_sector.py               # 52週新高値セクター分析
 ├── sector_data.py                    # セクター/業種の取得とキャッシュ（両スクリプト共通）
 ├── report_html.py                    # HTML レポート共通部品（ナビ・カード・ミニチャート）
+├── labels_ja.py                      # セクター/業種の日本語表記（表示用）
 ├── requirements.txt
 └── README.md
 ```

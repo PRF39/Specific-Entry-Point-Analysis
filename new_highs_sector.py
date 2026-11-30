@@ -18,6 +18,7 @@ import pandas as pd
 import yfinance as yf
 
 import report_html as rh
+from labels_ja import industry_ja, sector_ja
 import sector_data
 
 logging.basicConfig(
@@ -265,7 +266,7 @@ def sector_history(history: list, sector_lookup: dict) -> dict | None:
         "dates":   dates,
         "total":   total,
         "known":   known_ratio,
-        "sectors": [[s, sectors[s]] for s in order],
+        "sectors": [[sector_ja(s), sectors[s]] for s in order],
     }
 
 
@@ -312,7 +313,7 @@ def _sector_table(sector_df: pd.DataFrame, hist: dict | None = None) -> tuple[st
         max_at = max(int(known["AT_High_Count"].max()), 1)
         parts = []
         for rank, (_, r) in enumerate(known.iterrows(), start=1):
-            sec   = html.escape(str(r["Sector"]))
+            sec   = html.escape(sector_ja(r["Sector"]))
             width = int(r["AT_High_Count"] / max_at * 100)
             parts.append(
                 f'<tr class="click" data-sec="{sec}" title="クリックでこのセクターの銘柄に絞り込み">'
@@ -320,7 +321,7 @@ def _sector_table(sector_df: pd.DataFrame, hist: dict | None = None) -> tuple[st
                 f'<td class="sc">{sec}</td>'
                 f'<td class="r num"><div class="bar"><span class="t"><span class="f" style="width:{width}%"></span></span>'
                 f'<b class="at">{int(r["AT_High_Count"])}</b></div></td>'
-                + (_delta_cell(deltas.get(r["Sector"])) if deltas else "")
+                + (_delta_cell(deltas.get(sector_ja(r["Sector"]))) if deltas else "")
                 + f'<td class="r num hm">{int(r["Near_High_Count"])}</td>'
                 f'<td class="r num mu hm">{r["Avg_Pct_From_High"]:.1f}%</td>'
                 f'<td class="tkl hm">{html.escape(str(r["Top_Tickers"]))}</td>'
@@ -331,7 +332,7 @@ def _sector_table(sector_df: pd.DataFrame, hist: dict | None = None) -> tuple[st
     table = (
         '<h2>セクター別ランキング<span class="note">新高値（52週高値の1%以内）の銘柄数順 ・ 行をタップで下の銘柄を絞り込み</span></h2>'
         '<div class="wrap"><table><thead><tr>'
-        '<th>#</th><th>セクター</th><th class="r">新高値</th>'
+        '<th>順位</th><th>セクター</th><th class="r">新高値</th>'
         + (f'<th class="r">{TREND_LOOKBACK}日前比</th>' if deltas else "")
         + '<th class="r hm">高値5%以内</th>'
         '<th class="r hm">平均高値比</th><th class="hm">代表銘柄（上位5）</th>'
@@ -362,8 +363,8 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         rows.append({
             "t":  t,
             "n":  rh.clean_company(name_map.get(t, "")),
-            "s":  r.get("Sector") if isinstance(r.get("Sector"), str) else sector_data.UNKNOWN,
-            "i":  r.get("Industry") if isinstance(r.get("Industry"), str) else "",
+            "s":  sector_ja(r.get("Sector")),
+            "i":  industry_ja(r.get("Industry")),
             "p":  rh._num(r["Price"]),
             "d":  rh.day_change(close),
             "h":  rh._num(r["Pct_From_52W_High"], 1),
@@ -373,7 +374,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
 
     cfg = {
         "cols": [
-            {"k": "t", "label": "Ticker",   "type": "ticker"},
+            {"k": "t", "label": "ティッカー", "type": "ticker"},
             {"k": "n", "label": "会社名",   "type": "name", "hm": True},
             {"k": "s", "label": "セクター", "type": "sector"},
             {"k": "p", "label": "株価",     "type": "price", "num": True},

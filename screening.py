@@ -17,6 +17,7 @@ import pandas as pd
 import yfinance as yf
 
 import report_html as rh
+from labels_ja import industry_ja, sector_ja
 import sector_data
 
 logging.basicConfig(
@@ -275,8 +276,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         rows.append({
             "t":  t,
             "n":  rh.clean_company(r.get("Company", "")),
-            "s":  r.get("Sector") if isinstance(r.get("Sector"), str) else rh.UNKNOWN,
-            "i":  r.get("Industry") if isinstance(r.get("Industry"), str) else "",
+            "s":  sector_ja(r.get("Sector")),
+            "i":  industry_ja(r.get("Industry")),
             "p":  rh._num(r["Price"]),
             "d":  rh.day_change(close),
             "rs": rh._num(r["RS_Rank"], 1),
@@ -295,7 +296,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 
     cfg = {
         "cols": [
-            {"k": "t",  "label": "Ticker",   "type": "ticker"},
+            {"k": "t",  "label": "ティッカー", "type": "ticker"},
             {"k": "n",  "label": "会社名",   "type": "name", "hm": True},
             {"k": "s",  "label": "セクター", "type": "sector", "hm": True},
             {"k": "p",  "label": "株価",     "type": "price", "num": True},
@@ -314,12 +315,12 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             {"id": "rs90", "k": "rs",  "min": 90, "label": "RS 90以上"},
             {"id": "h5",   "k": "h",   "min": -5, "label": "高値から5%以内"},
             {"id": "p10",  "k": "p",   "min": 10, "label": "株価 $10以上"},
-        ] + ([{"id": "new", "k": "new", "flag": True, "label": "NEWのみ"}] if prev is not None else []),
+        ] + ([{"id": "new", "k": "new", "flag": True, "label": "新規のみ"}] if prev is not None else []),
     }
 
     return rh.render_page(
         page="index.html",
-        title="Minervini Trend Template Screener",
+        title="ミネルヴィニ・トレンドテンプレート",
         run_dt=run_dt,
         mkt_date=mkt_date,
         kpis=kpis,
@@ -327,7 +328,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         cfg=cfg,
         list_title="トレンドテンプレート通過銘柄",
         list_note="8条件すべてを満たす銘柄（RSランク80以上）",
-        footer="Minervini Trend Template Screener — 自動生成レポート",
+        footer="ミネルヴィニ（Mark Minervini）のトレンドテンプレートによる米国株スクリーニング — 自動生成レポート",
     )
 
 

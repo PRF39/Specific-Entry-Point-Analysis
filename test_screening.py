@@ -214,7 +214,7 @@ def test_html_generation(close_map: dict, rs_ranks: dict):
         html = generate_html(df, "2026-06-14 00:00 UTC")
 
         assert "<!DOCTYPE html>" in html
-        assert "Minervini" in html
+        assert "トレンドテンプレート" in html
         assert len(html) > 2000
 
         # ファイルとして保存（確認用）

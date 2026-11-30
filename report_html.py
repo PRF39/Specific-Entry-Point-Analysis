@@ -375,7 +375,7 @@ function card(r){
   var foot=CFG.card.map(function(k){var c=COLS[k];
     return '<span>'+esc(c.short||c.label)+' <b class="num '+tone(c.type,r[k])+'">'+esc(fmt(c.type,r[k]))+'</b></span>';}).join('');
   return '<a class="card" href="'+TV+encodeURIComponent(r.t)+'" target="_blank" rel="noopener">'
-    +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(r.new?'<span class="badge">NEW</span>':'')
+    +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(r.new?'<span class="badge">新規</span>':'')
     +'<span class="c-sec" title="'+esc(r.i||'')+'">'+esc(fmt('sector',r.s))+'</span></div>'
     +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
@@ -385,7 +385,7 @@ function card(r){
 
 function cell(c,r){
   var v=r[c.k],cl=(c.hm?'hm ':'')+(c.num?'r num ':'');
-  if(c.type==='ticker')return '<td class="tk '+cl+'"><a href="'+TV+encodeURIComponent(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>'+(r.new?' <span class="badge">NEW</span>':'')+'</td>';
+  if(c.type==='ticker')return '<td class="tk '+cl+'"><a href="'+TV+encodeURIComponent(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>'+(r.new?' <span class="badge">新規</span>':'')+'</td>';
   if(c.type==='name')return '<td class="nm '+cl+'" title="'+esc(v)+'">'+esc(v)+'</td>';
   if(c.type==='sector')return '<td class="sc '+cl+'" title="'+esc(r.i||'')+'">'+esc(fmt('sector',v))+'</td>';
   return '<td class="'+cl+tone(c.type,v)+'">'+esc(fmt(c.type,v))+'</td>';
