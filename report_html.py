@@ -202,6 +202,8 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .c-ch .lb.h{top:1px;left:2px}.c-ch .lb.l{bottom:1px;right:2px}
 .c-ft{display:flex;justify-content:space-between;font-size:.7rem;color:var(--m);gap:.4rem}
 .c-ft b{font-weight:700}
+.c-sk{font-size:.6rem;color:var(--m)}
+.chip[hidden]{display:none}
 .badge{font-size:.58rem;font-weight:800;color:#0d1117;background:var(--y);border-radius:.25rem;padding:0 .3rem;letter-spacing:.04em}
 .more{display:block;margin:0 auto 1.5rem;background:var(--s);color:var(--t);border:1px solid var(--b);
       border-radius:.5rem;padding:.55rem 1.4rem;font-size:.8rem;cursor:pointer}
@@ -233,6 +235,18 @@ tr.click:hover td{background:rgba(167,139,250,.08)}
 .bar span.f{display:block;height:100%;background:var(--up);border-radius:3px}
 .tkl{color:var(--m);font-size:.72rem}
 .notice{font-size:.72rem;color:var(--m);padding:0 1rem .9rem}
+
+/* 地合い */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;padding:0 1rem .5rem}
+.mk-c{background:var(--s);border:1px solid var(--b);border-radius:.6rem;padding:.5rem .7rem}
+.mk-h{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.mk-h b{font-size:.85rem}
+.mk-h .px{margin-left:auto;font-weight:700}
+.mk-t{display:flex;flex-wrap:wrap;gap:.25rem .7rem;margin-top:.3rem;font-size:.72rem}
+.mk-t .ok{color:var(--up)}.mk-t .ng{color:var(--dn)}
+.mk-s{font-size:.68rem;color:var(--m);margin-top:.15rem}
+.mk-big{font-size:1.15rem;font-weight:800}
+.mk-sum{font-size:.75rem;padding:0 1rem .8rem;color:var(--t)}
 
 /* セクター別 新高値数の推移（スモールマルチプル） */
 .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;padding:0 1rem .8rem}
@@ -280,6 +294,16 @@ footer{text-align:center;color:var(--m);font-size:.66rem;padding:1.5rem 1rem 2re
   td,thead th{padding-left:.35rem;padding-right:.35rem}
   .bar span.t{width:44px}
   .count{margin-left:0;width:100%}
+  .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .4rem}
+  .mk-c{padding:.4rem .5rem}
+  .mk-h{gap:0 .4rem}
+  .mk-h b{font-size:.74rem;width:100%}
+  .mk-h .px{margin-left:0;font-size:.78rem}
+  .mk-h .num{font-size:.72rem}
+  .mk-t{gap:.1rem .5rem;font-size:.62rem;margin-top:.2rem}
+  .mk-s{font-size:.6rem}
+  .mk-big{font-size:1rem}
+  .mk-sum{padding:0 .6rem .6rem;font-size:.7rem}
   .tr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .8rem}
   .tp{padding:.4rem .5rem .35rem}
   .tp-n{font-size:.72rem}
@@ -294,7 +318,7 @@ JS = r"""
 var D=JSON.parse(document.getElementById('stock-data').textContent);
 var CFG=D.cfg, ROWS=D.rows, PAGE=CFG.page||96;
 var COLS={};CFG.cols.forEach(function(c){COLS[c.k]=c;});
-var st={q:'',sec:'',f:{},sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
+var st={q:'',sec:'',ind:'',f:{},sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
 try{var v=localStorage.getItem('view');if(v==='card'||v==='table')st.view=v;}catch(e){}
 
 var $=function(id){return document.getElementById(id);};
@@ -309,6 +333,7 @@ function fmt(type,v){
     case 'rs':return v.toFixed(1);
     case 'high':return (v===0?'0.0':v.toFixed(1))+'%';
     case 'sector':return v==='Unknown'?'未取得':v;
+    case 'streak':return v+'日';
     default:return v;
   }
 }
@@ -326,6 +351,7 @@ function rows(){
   var q=st.q.toUpperCase();
   var out=ROWS.filter(function(r){
     if(st.sec&&r.s!==st.sec)return false;
+    if(st.ind&&r.i!==st.ind)return false;
     if(q&&r.t.indexOf(q)<0&&String(r.n||'').toUpperCase().indexOf(q)<0)return false;
     for(var i=0;i<CFG.filters.length;i++){
       var f=CFG.filters[i];if(!st.f[f.id])continue;
@@ -375,7 +401,7 @@ function card(r){
   var foot=CFG.card.map(function(k){var c=COLS[k];
     return '<span>'+esc(c.short||c.label)+' <b class="num '+tone(c.type,r[k])+'">'+esc(fmt(c.type,r[k]))+'</b></span>';}).join('');
   return '<a class="card" href="'+TV+encodeURIComponent(r.t)+'" target="_blank" rel="noopener">'
-    +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(r.new?'<span class="badge">新規</span>':'')
+    +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(r.new?'<span class="badge">新規</span>':r.sk>1?'<span class="c-sk num" title="トレンドテンプレートを連続で通過している日数">'+r.sk+'日連続</span>':'')
     +'<span class="c-sec" title="'+esc(r.i||'')+'">'+esc(fmt('sector',r.s))+'</span></div>'
     +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
@@ -404,6 +430,7 @@ function table(list){
 function render(){
   var list=rows(),out=$('list-body');
   $('list-count').textContent=list.length+' / '+ROWS.length+' 銘柄';
+  var ic=$('ind-chip');ic.hidden=!st.ind;ic.textContent=st.ind?'業種：'+st.ind+' ✕':'';
   $('legend').style.display=st.view==='card'?'':'none';
   if(st.view==='table'){out.innerHTML=table(list);}
   else if(!list.length){out.innerHTML='<div class="empty">条件に合う銘柄がありません</div>';}
@@ -450,11 +477,14 @@ $('list-body').addEventListener('click',function(e){
   if(st.sort===k)st.dir=st.dir==='asc'?'desc':'asc';
   else{st.sort=k;st.dir=COLS[k].num?'desc':'asc';}
   render();});
-/* セクターランキングの行クリック → 絞り込み */
-var sel=document.querySelectorAll('tr[data-sec]');
+/* セクター / 業種ランキングの行クリック → 絞り込み */
+var sel=document.querySelectorAll('tr[data-sec],tr[data-ind]');
 for(var i=0;i<sel.length;i++)sel[i].addEventListener('click',function(){
-  var s=this.getAttribute('data-sec');$('sec').value=s;st.sec=s;st.limit=PAGE;render();
+  if(this.hasAttribute('data-ind')){st.ind=this.getAttribute('data-ind');st.sec='';}
+  else{st.sec=this.getAttribute('data-sec');st.ind='';}
+  $('sec').value=st.sec;st.limit=PAGE;render();
   $('list').scrollIntoView({behavior:'smooth',block:'start'});});
+$('ind-chip').addEventListener('click',function(){st.ind='';st.limit=PAGE;render();});
 render();
 })();
 """
@@ -560,6 +590,78 @@ def trend_section(hist: dict | None, lookback: int = 5) -> str:
     )
 
 
+def market_html(env: dict | None, prev: dict | None = None) -> str:
+    """地合い（主要指数の位置関係 + 市場の広がり）。env は market_env.compute() の結果"""
+    if not env or not (env.get("indexes") or env.get("universe")):
+        return ""
+
+    def mark(ok: bool, yes: str, no: str) -> str:
+        # 色だけに頼らず ✓ / ✗ と文言でも区別する
+        return f'<span class="ok">✓ {yes}</span>' if ok else f'<span class="ng">✗ {no}</span>'
+
+    cards = []
+    for ix in env.get("indexes", []):
+        chg = ix["chg"]
+        cls = "up" if chg > 0 else "dn" if chg < 0 else "mu"
+        cards.append(
+            f'<div class="mk-c"><div class="mk-h"><b>{html.escape(ix["name"])}</b>'
+            f'<span class="px num">{ix["price"]:,.2f}</span><span class="num {cls}">{chg:+.2f}%</span></div>'
+            '<div class="mk-t">'
+            + mark(ix["above50"], "50日線の上", "50日線の下")
+            + mark(ix["above200"], "200日線の上", "200日線の下")
+            + mark(ix["ma200_rising"], "200日線 上向き", "200日線 下向き")
+            + mark(ix["ma50_gt_200"], "50日線＞200日線", "50日線＜200日線")
+            + f'</div><div class="mk-s">52週高値から {ix["pct_from_high"]:.1f}%</div></div>'
+        )
+
+    nh, nl = env.get("new_highs", 0), env.get("new_lows", 0)
+    net = nh - nl
+    net_cls = "up" if net > 0 else "dn" if net < 0 else "mu"
+    pd_txt = ""
+    if prev:
+        try:
+            pd_net = net - (int(prev["new_highs"]) - int(prev["new_lows"]))
+            pd_txt = f'（前回比 {pd_net:+d}）'
+        except (KeyError, TypeError, ValueError):
+            pass
+    a200 = env.get("above200_pct")
+    a200_txt = ""
+    if a200 is not None:
+        a200_txt = f'<div class="mk-s">200日線より上の銘柄: <b class="num">{a200:.0f}%</b>'
+        p200 = prev.get("above200_pct") if prev else None
+        if p200 is not None and pd.notna(p200):
+            a200_txt += f'（前回 {float(p200):.0f}%）'
+        a200_txt += '</div>'
+    cards.append(
+        '<div class="mk-c"><div class="mk-h"><b>市場の広がり（全米株）</b></div>'
+        f'<div class="mk-s">52週新高値 <b class="num up">{nh}</b> ／ 新安値 <b class="num dn">{nl}</b></div>'
+        f'<div>差 <span class="mk-big num {net_cls}">{net:+d}</span> <span class="mk-s">{pd_txt}</span></div>'
+        f'{a200_txt}</div>'
+    )
+
+    idx = env.get("indexes", [])
+    up200 = sum(1 for ix in idx if ix["above200"])
+    parts = []
+    if idx:
+        if up200 == len(idx):
+            parts.append(f"主要{len(idx)}指数はすべて200日線の上")
+        elif up200 == 0:
+            parts.append(f"主要{len(idx)}指数はすべて200日線の下")
+        else:
+            parts.append(f"主要{len(idx)}指数のうち{up200}つが200日線の上")
+    parts.append(f"新高値が新安値を{'上回る' if net > 0 else '下回る' if net < 0 else '同数'}")
+    summary = "・".join(parts)
+
+    return (
+        '<section id="market">'
+        f'<h2>地合い（市場環境）<span class="note">米国市場 {html.escape(env.get("date", ""))} 終値 ・ '
+        '新高値・新安値は52週高値（安値）の1%以内</span></h2>'
+        f'<div class="mk-grid">{"".join(cards)}</div>'
+        f'<p class="mk-sum">{html.escape(summary)}</p>'
+        '</section>'
+    )
+
+
 def _kpi_html(kpis) -> str:
     out = []
     for k in kpis:
@@ -583,7 +685,7 @@ def delta_html(cur, prev) -> str:
 
 def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list,
                 rows: list, cfg: dict, list_title: str, list_note: str = "",
-                before_list: str = "", footer: str = "") -> str:
+                before_list: str = "", footer: str = "", market: str = "") -> str:
     on = ' class="on"'
     nav = "".join(
         f'<a href="{href}"{on if href == page else ""}>{html.escape(label)}</a>'
@@ -610,6 +712,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
   <nav>{nav}</nav>
 </header>
 <main>
+{market}
 {_kpi_html(kpis)}
 {before_list}
 <section id="list">
@@ -619,6 +722,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
     <select id="sec" aria-label="セクター"></select>
     <select id="sort" aria-label="並べ替え"></select>
     <span id="chips" style="display:contents"></span>
+    <span class="chip on" id="ind-chip" hidden title="クリックで業種の絞り込みを解除"></span>
     <span class="seg" id="view"><button data-v="card">カード</button><button data-v="table">表</button></span>
     <span class="count num" id="list-count"></span>
   </div>

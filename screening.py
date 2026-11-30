@@ -5,20 +5,19 @@ Minervini Trend Template Screener
 """
 
 import glob
-import io
 import os
-import time
 import logging
 from datetime import datetime
-from urllib.request import urlopen
 
 import numpy as np
 import pandas as pd
-import yfinance as yf
 
+import market_data
+import market_env
 import report_html as rh
-from labels_ja import industry_ja, sector_ja
 import sector_data
+from labels_ja import industry_ja, sector_ja
+from market_data import get_tickers  # noqa: F401  互換用（test_screening.py が import する）
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,117 +30,15 @@ log = logging.getLogger(__name__)
 # 定数
 # ─────────────────────────────────────────────────────────────
 
-NASDAQ_LIST_URL = "ftp://ftp.nasdaqtrader.com/SymbolDirectory/nasdaqlisted.txt"
-OTHER_LIST_URL  = "ftp://ftp.nasdaqtrader.com/symboldirectory/otherlisted.txt"
+MIN_BARS       = 253        # C252 の計算に最低限必要なバー数
 
-MIN_BARS   = 253   # C252 の計算に最低限必要なバー数
-BATCH_SIZE = 100   # yfinance 一括取得のバッチサイズ
-
-
-# ─────────────────────────────────────────────────────────────
-# 1. ティッカー取得（Nasdaq FTP → HTTP）
-# ─────────────────────────────────────────────────────────────
-
-def _fetch_url(url: str) -> str:
-    """HTTP/FTP から文字列を取得"""
-    with urlopen(url, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+# 流動性フィルタ（ミネルヴィニは低位株・出来高の少ない銘柄を避ける）
+MIN_PRICE      = 10.0       # 株価 $10 以上
+MIN_AVG_VOLUME = 200_000    # 50日平均出来高 20 万株以上
+VOLUME_DAYS    = 50
 
 
-def get_tickers() -> pd.DataFrame:
-    """
-    Nasdaq の銘柄リストを取得してフィルタリング。
-    返り値: DataFrame['symbol', 'name']
-    """
-    sources = [
-        (NASDAQ_LIST_URL, "Symbol"),
-        (OTHER_LIST_URL,  "ACT Symbol"),
-    ]
-
-    frames = []
-    for url, sym_col in sources:
-        log.info(f"ティッカー取得中: {url}")
-        raw = _fetch_url(url)
-        df  = pd.read_csv(io.StringIO(raw), sep="|", dtype=str)
-
-        # 末尾のファイル生成時刻行を除去
-        df = df[df[sym_col].notna()]
-        df = df[~df[sym_col].str.startswith("File Creation", na=True)]
-        df = df[[sym_col, "Security Name"]].rename(
-            columns={sym_col: "symbol", "Security Name": "name"}
-        )
-        frames.append(df)
-
-    tickers = pd.concat(frames, ignore_index=True)
-
-    # ① 記号（ハイフン・ドット等）を含まない → アルファベットのみ
-    tickers = tickers[tickers["symbol"].str.match(r"^[A-Z]+$", na=False)]
-
-    # ② 1〜5 文字
-    tickers = tickers[tickers["symbol"].str.len().between(1, 5)]
-
-    # ③ Security Name 条件
-    include = r"Common Stock|Ordinary Shares|ADR"
-    exclude = r"\bETF\b|\bETN\b|Fund|Warrant|Preferred"
-    tickers = tickers[
-        tickers["name"].str.contains(include, case=False, regex=True, na=False)
-        & ~tickers["name"].str.contains(exclude, case=False, regex=True, na=False)
-    ]
-
-    tickers = tickers.drop_duplicates("symbol").reset_index(drop=True)
-    log.info(f"フィルタリング後の銘柄数: {len(tickers)}")
-    return tickers
-
-
-# ─────────────────────────────────────────────────────────────
-# 2. 株価一括取得
-# ─────────────────────────────────────────────────────────────
-
-def fetch_all_prices(symbols: list) -> dict:
-    """
-    全銘柄の終値(過去約2年分)をバッチ単位で取得。
-    返り値: {symbol: pd.Series(close)}
-    """
-    all_close: dict[str, pd.Series] = {}
-    total = len(symbols)
-
-    for i in range(0, total, BATCH_SIZE):
-        batch = symbols[i : i + BATCH_SIZE]
-        log.info(f"  株価取得: {i + len(batch)}/{total} 銘柄完了")
-
-        try:
-            raw = yf.download(
-                batch,
-                period="2y",
-                auto_adjust=True,
-                progress=False,
-                threads=True,
-            )
-            if raw.empty:
-                continue
-
-            if isinstance(raw.columns, pd.MultiIndex):
-                # 複数ティッカー: ('Close', 'AAPL') 形式
-                close_df = raw["Close"]
-                for sym in batch:
-                    if sym not in close_df.columns:
-                        continue
-                    s = close_df[sym].dropna()
-                    if len(s) >= MIN_BARS:
-                        all_close[sym] = s
-            else:
-                # 単一ティッカー
-                s = raw["Close"].dropna()
-                if len(s) >= MIN_BARS:
-                    all_close[batch[0]] = s
-
-        except Exception as exc:
-            log.warning(f"バッチ取得エラー (offset={i}): {exc}")
-
-        time.sleep(0.5)  # レート制限対策
-
-    log.info(f"株価取得完了: {len(all_close)}/{total} 銘柄")
-    return all_close
+# 1〜2. ティッカー・株価の取得 → market_data.py（new_highs_sector.py と共通、1 回だけ取得）
 
 
 # ─────────────────────────────────────────────────────────────
@@ -242,81 +139,131 @@ def screen_ticker(symbol: str, close: pd.Series, rs_rank: float) -> dict | None:
 
 
 # ─────────────────────────────────────────────────────────────
-# 5. HTML レポート生成（カード + ミニチャート / 表）
+# 5. 流動性フィルタ・過去の通過履歴（新規 / 連続通過日数）
 # ─────────────────────────────────────────────────────────────
 
-def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
-    """date_str より前の直近のスクリーニング結果の銘柄集合（NEW 判定用）。無ければ None"""
-    files = sorted(glob.glob(os.path.join(results_dir, "screening_[0-9]*.csv")))
-    files = [f for f in files if os.path.basename(f)[10:18] < date_str]
-    if not files:
-        return None
-    try:
-        return set(pd.read_csv(files[-1], usecols=["Ticker"])["Ticker"].astype(str))
-    except Exception as exc:
-        log.warning(f"前回結果を読めません ({files[-1]}): {exc}")
-        return None
+def liquidity(close: pd.Series, volume: pd.Series | None) -> tuple[bool, float | None]:
+    """流動性フィルタ。返り値: (合格か, 50日平均出来高)"""
+    avg_vol = None
+    if volume is not None and len(volume):
+        avg_vol = float(volume.iloc[-VOLUME_DAYS:].mean())
+    ok = float(close.iloc[-1]) >= MIN_PRICE and avg_vol is not None and avg_vol >= MIN_AVG_VOLUME
+    return ok, avg_vol
 
+
+def past_passes(date_str: str, results_dir: str = "results") -> list[set]:
+    """
+    date_str より前のスクリーニング結果の銘柄集合を新しい順に返す。
+    休場日などで前回と銘柄・株価が完全に同じ結果は 1 日として数える。
+    """
+    files = sorted(glob.glob(os.path.join(results_dir, "screening_[0-9]*.csv")), reverse=True)
+    out, prev_key = [], None
+    for f in files:
+        d = os.path.basename(f)[10:18]
+        if not d.isdigit() or d >= date_str:
+            continue
+        try:
+            df = pd.read_csv(f, usecols=lambda c: c in ("Ticker", "Price"))
+        except Exception as exc:
+            log.warning(f"過去の結果を読めません ({f}): {exc}")
+            break   # 途中が欠けると連続日数を正しく数えられないので打ち切る
+        prices = df["Price"] if "Price" in df.columns else [None] * len(df)
+        key = tuple(sorted(zip(df["Ticker"].astype(str), prices)))
+        if key == prev_key:
+            continue
+        prev_key = key
+        out.append(set(df["Ticker"].astype(str)))
+    return out
+
+
+def pass_streak(ticker: str, past: list[set]) -> int:
+    """今日を含めた連続通過日数"""
+    n = 1
+    for s in past:
+        if ticker not in s:
+            break
+        n += 1
+    return n
+
+
+def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
+    """直近の過去結果の銘柄集合（互換用）。無ければ None"""
+    past = past_passes(date_str, results_dir)
+    return past[0] if past else None
+
+
+# ─────────────────────────────────────────────────────────────
+# 6. HTML レポート生成（カード + ミニチャート / 表）
+# ─────────────────────────────────────────────────────────────
 
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
-                  prev: set | None = None, mkt_date: str = "") -> str:
+                  prev: set | None = None, mkt_date: str = "",
+                  past: list[set] | None = None, market: str = "") -> str:
     """
     GitHub Pages 用のダークテーマ HTML。
     カード表示（ミニチャート付き）と表表示を切り替えられる。
+    past（過去の通過銘柄の集合、新しい順）を渡すと「新規」と連続通過日数を表示する。
     """
     close_map = close_map or {}
-    count  = len(df)
-    rs90   = int((df["RS_Rank"] >= 90).sum()) if count else 0
-    near5  = int((df["Pct_From_52W_High"] >= -5).sum()) if count else 0
+    if past is None and prev is not None:
+        past = [prev]
+    has_past = bool(past)
+    prev = past[0] if has_past else None
+    count = len(df)
+    rs90  = int((df["RS_Rank"] >= 90).sum()) if count else 0
+    near5 = int((df["Pct_From_52W_High"] >= -5).sum()) if count else 0
 
     rows = []
     for _, r in df.iterrows():
         t = str(r["Ticker"])
         close = close_map.get(t)
         rows.append({
-            "t":  t,
-            "n":  rh.clean_company(r.get("Company", "")),
-            "s":  sector_ja(r.get("Sector")),
-            "i":  industry_ja(r.get("Industry")),
-            "p":  rh._num(r["Price"]),
-            "d":  rh.day_change(close),
-            "rs": rh._num(r["RS_Rank"], 1),
-            "h":  rh._num(r["Pct_From_52W_High"], 1),
-            "new": bool(prev is not None and t not in prev),
-            "ch": rh.chart_payload(close),
+            "t":   t,
+            "n":   rh.clean_company(r.get("Company", "")),
+            "s":   sector_ja(r.get("Sector")),
+            "i":   industry_ja(r.get("Industry")),
+            "p":   rh._num(r["Price"]),
+            "d":   rh.day_change(close),
+            "rs":  rh._num(r["RS_Rank"], 1),
+            "h":   rh._num(r["Pct_From_52W_High"], 1),
+            "sk":  pass_streak(t, past) if has_past else None,
+            "new": bool(has_past and t not in prev),
+            "ch":  rh.chart_payload(close),
         })
 
-    kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if prev is not None else "")]
-    if prev is not None:
+    kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
+    if has_past:
         kpis.append((sum(1 for x in rows if x["new"]), "新規通過（前回比）"))
     kpis += [
         (rs90,  "RS 90以上"),
         (near5, "高値から5%以内"),
     ]
 
-    cfg = {
-        "cols": [
-            {"k": "t",  "label": "ティッカー", "type": "ticker"},
-            {"k": "n",  "label": "会社名",   "type": "name", "hm": True},
-            {"k": "s",  "label": "セクター", "type": "sector", "hm": True},
-            {"k": "p",  "label": "株価",     "type": "price", "num": True},
-            {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
-            {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
-            {"k": "h",  "label": "高値比",   "type": "high",  "num": True},
-        ],
-        "card":  ["rs", "h"],
-        "sorts": [
-            ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
-            ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
-            ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
-        ],
-        "sort": "rs", "dir": "desc",
-        "filters": [
-            {"id": "rs90", "k": "rs",  "min": 90, "label": "RS 90以上"},
-            {"id": "h5",   "k": "h",   "min": -5, "label": "高値から5%以内"},
-            {"id": "p10",  "k": "p",   "min": 10, "label": "株価 $10以上"},
-        ] + ([{"id": "new", "k": "new", "flag": True, "label": "新規のみ"}] if prev is not None else []),
-    }
+    cols = [
+        {"k": "t",  "label": "ティッカー", "type": "ticker"},
+        {"k": "n",  "label": "会社名",   "type": "name", "hm": True},
+        {"k": "s",  "label": "セクター", "type": "sector", "hm": True},
+        {"k": "p",  "label": "株価",     "type": "price", "num": True},
+        {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
+        {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
+        {"k": "h",  "label": "高値比",   "type": "high",  "num": True},
+    ]
+    sorts = [
+        ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
+        ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
+        ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
+    ]
+    filters = [
+        {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
+        {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
+    ]
+    if has_past:
+        cols.insert(6, {"k": "sk", "label": "連続通過", "type": "streak", "num": True, "hm": True})
+        sorts[2:2] = [["sk", "連続通過日数 長い順", "desc"], ["sk", "連続通過日数 短い順", "asc"]]
+        filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
+
+    cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "rs", "dir": "desc",
+           "filters": filters}
 
     return rh.render_page(
         page="index.html",
@@ -326,8 +273,10 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         kpis=kpis,
         rows=rows,
         cfg=cfg,
+        market=market,
         list_title="トレンドテンプレート通過銘柄",
-        list_note="8条件すべてを満たす銘柄（RSランク80以上）",
+        list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
+                   f"{VOLUME_DAYS}日平均出来高 {MIN_AVG_VOLUME // 10000} 万株以上"),
         footer="ミネルヴィニ（Mark Minervini）のトレンドテンプレートによる米国株スクリーニング — 自動生成レポート",
     )
 
@@ -336,35 +285,44 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 # main
 # ─────────────────────────────────────────────────────────────
 
-def main():
-    run_dt   = rh.now_jst()
-    date_str = datetime.utcnow().strftime("%Y%m%d")
+def main(md=None, env: dict | None = None, date_str: str | None = None):
+    """
+    md（market_data.MarketData）/ env（market_env.compute の結果）を渡すと
+    株価を取り直さずに使う（run_daily.py から呼ぶ場合）。単体で実行した場合は自分で取得する。
+    """
+    run_dt = rh.now_jst()
+    if md is None:
+        md = market_data.load()
+    if env is None:
+        env = market_env.compute(md)
+    close_map, volume_map, name_map = md.close, md.volume, md.names
+    mkt_date = rh.market_date(close_map)
+    # ファイルの日付は米国市場の取引日（実行が日付をまたいでもずれない）
+    date_str = date_str or (mkt_date.replace("-", "") or datetime.utcnow().strftime("%Y%m%d"))
 
-    # ── 1. ティッカー取得 ────────────────────────────────────
-    tickers_df = get_tickers()
-    name_map   = dict(zip(tickers_df["symbol"], tickers_df["name"]))
-    symbols    = tickers_df["symbol"].tolist()
-
-    # ── 2. 株価一括取得 ──────────────────────────────────────
-    log.info(f"株価データ取得開始 ({len(symbols)} 銘柄)...")
-    close_map = fetch_all_prices(symbols)
-
-    # ── 3. RS ランク算出 ─────────────────────────────────────
+    # ── RS ランク算出（流動性に関係なく全銘柄の中で順位付け）──
     log.info("RSランクを計算中...")
     rs_ranks = compute_rs_ranks(close_map)
     log.info(f"RSランク算出: {len(rs_ranks)} 銘柄")
 
-    # ── 4. スクリーニング ────────────────────────────────────
+    # ── スクリーニング（8 条件 → 流動性フィルタ）──────────────
     log.info("トレンドテンプレートでスクリーニング中...")
-    results = []
+    results, illiquid = [], 0
     for sym, close in close_map.items():
         rs_rank = rs_ranks.get(sym)
         if rs_rank is None:
             continue
         row = screen_ticker(sym, close, rs_rank)
-        if row:
-            row["Company"] = name_map.get(sym, "")
-            results.append(row)
+        if not row:
+            continue
+        ok, avg_vol = liquidity(close, volume_map.get(sym))
+        if not ok:
+            illiquid += 1
+            continue
+        row["Company"] = name_map.get(sym, "")
+        row["Avg_Volume_50"] = int(avg_vol)
+        results.append(row)
+    log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
 
     # ── セクター / 業種（キャッシュ共有: results/sector_cache.json）──
     if results:
@@ -375,11 +333,11 @@ def main():
             r["Sector"], r["Industry"] = sector_map[r["Ticker"]]
 
     # ── 結果 DataFrame 整形 ──────────────────────────────────
-    # 既存列の並びは変えず、Sector / Industry は末尾に追加（CSV 利用側の互換性維持）
+    # 既存列の並びは変えず、追加列は末尾に足す（CSV 利用側の互換性維持）
     cols = [
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
-        "52W_High", "52W_Low", "Sector", "Industry",
+        "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
     ]
     df = (
         pd.DataFrame(results, columns=cols)
@@ -390,22 +348,20 @@ def main():
     )
     log.info(f"スクリーニング通過銘柄数: {len(df)}")
 
-    # ── 5. ファイル出力 ──────────────────────────────────────
+    # ── ファイル出力 ─────────────────────────────────────────
     os.makedirs("results", exist_ok=True)
     os.makedirs("docs",    exist_ok=True)
 
-    # 前回の通過銘柄（NEW バッジ用）は今回の CSV を書く前に読む
-    prev = previous_tickers(date_str)
+    # 過去の通過履歴（新規・連続日数）は今回の CSV を書く前に読む
+    past = past_passes(date_str)
 
-    # CSV（日付付き + 最新版）
     csv_path = f"results/screening_{date_str}.csv"
     df.to_csv(csv_path,            index=False)
     df.to_csv("results/latest.csv", index=False)
     log.info(f"CSV 保存: {csv_path}")
 
-    # HTML（GitHub Pages でスマホ表示）
-    html = generate_html(df, run_dt, close_map=close_map, prev=prev,
-                         mkt_date=rh.market_date(close_map))
+    html = generate_html(df, run_dt, close_map=close_map, mkt_date=mkt_date, past=past,
+                         market=rh.market_html(env, market_env.previous(env)))
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""
+銘柄リストと株価の取得（screening.py / new_highs_sector.py 共通）
+
+全米株の株価（2年分の終値・出来高）を 1 回だけ取得し、両方の分析で使い回す。
+以前は 2 つのスクリプトがそれぞれ全銘柄をダウンロードしていた。
+"""
+
+import io
+import logging
+import time
+from dataclasses import dataclass, field
+from urllib.request import urlopen
+
+import pandas as pd
+import yfinance as yf
+
+log = logging.getLogger(__name__)
+
+NASDAQ_LIST_URL = "ftp://ftp.nasdaqtrader.com/SymbolDirectory/nasdaqlisted.txt"
+OTHER_LIST_URL  = "ftp://ftp.nasdaqtrader.com/symboldirectory/otherlisted.txt"
+
+PERIOD     = "2y"   # RS 計算（252 営業日前）と 200 日線のチャート表示に必要
+MIN_BARS   = 200    # これ未満の銘柄は捨てる（各分析側でさらに厳しい条件を見る）
+BATCH_SIZE = 100
+
+# 地合い表示に使う指数
+INDEXES = {
+    "^GSPC": "S&P500",
+    "^IXIC": "NASDAQ総合",
+    "^RUT":  "ラッセル2000",
+}
+
+
+@dataclass
+class MarketData:
+    tickers: pd.DataFrame                              # ['symbol', 'name']
+    close:   dict = field(default_factory=dict)        # {symbol: Series}
+    volume:  dict = field(default_factory=dict)        # {symbol: Series}
+    index_close: dict = field(default_factory=dict)    # {"^GSPC": Series, ...}
+
+    @property
+    def names(self) -> dict:
+        return dict(zip(self.tickers["symbol"], self.tickers["name"]))
+
+
+# ────────────────────────────────────────────────────────────
+# 銘柄リスト（Nasdaq FTP）
+# ────────────────────────────────────────────────────────────
+
+def _fetch_url(url: str) -> str:
+    with urlopen(url, timeout=30) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def get_tickers() -> pd.DataFrame:
+    """Nasdaq の銘柄リストを取得してフィルタリング。返り値: DataFrame['symbol', 'name']"""
+    frames = []
+    for url, sym_col in ((NASDAQ_LIST_URL, "Symbol"), (OTHER_LIST_URL, "ACT Symbol")):
+        log.info(f"ティッカー取得中: {url}")
+        df = pd.read_csv(io.StringIO(_fetch_url(url)), sep="|", dtype=str)
+        df = df[df[sym_col].notna()]
+        df = df[~df[sym_col].str.startswith("File Creation", na=True)]   # 末尾の生成時刻行
+        frames.append(df[[sym_col, "Security Name"]].rename(
+            columns={sym_col: "symbol", "Security Name": "name"}))
+
+    tickers = pd.concat(frames, ignore_index=True)
+    tickers = tickers[tickers["symbol"].str.match(r"^[A-Z]+$", na=False)]    # 記号を含まない
+    tickers = tickers[tickers["symbol"].str.len().between(1, 5)]              # 1〜5 文字
+    include = r"Common Stock|Ordinary Shares|ADR"
+    exclude = r"\bETF\b|\bETN\b|Fund|Warrant|Preferred"
+    tickers = tickers[
+        tickers["name"].str.contains(include, case=False, regex=True, na=False)
+        & ~tickers["name"].str.contains(exclude, case=False, regex=True, na=False)
+    ]
+    tickers = tickers.drop_duplicates("symbol").reset_index(drop=True)
+    log.info(f"フィルタリング後の銘柄数: {len(tickers)}")
+    return tickers
+
+
+# ────────────────────────────────────────────────────────────
+# 株価（終値・出来高）
+# ────────────────────────────────────────────────────────────
+
+def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict]:
+    """全銘柄の終値・出来高をバッチ取得。返り値: ({symbol: close}, {symbol: volume})"""
+    closes: dict[str, pd.Series] = {}
+    volumes: dict[str, pd.Series] = {}
+    total = len(symbols)
+
+    for i in range(0, total, BATCH_SIZE):
+        batch = symbols[i : i + BATCH_SIZE]
+        log.info(f"  株価取得: {i + len(batch)}/{total} 銘柄完了")
+        try:
+            raw = yf.download(batch, period=PERIOD, auto_adjust=True,
+                              progress=False, threads=True)
+            if raw.empty:
+                continue
+            multi = isinstance(raw.columns, pd.MultiIndex)
+            for sym in batch:
+                if multi:
+                    if sym not in raw["Close"].columns:
+                        continue
+                    c, v = raw["Close"][sym], raw["Volume"][sym]
+                elif len(batch) == 1:
+                    c, v = raw["Close"], raw["Volume"]
+                else:
+                    continue
+                c = c.dropna()
+                if len(c) >= min_bars:
+                    closes[sym] = c
+                    volumes[sym] = v.reindex(c.index).fillna(0)
+        except Exception as exc:
+            log.warning(f"バッチ取得エラー (offset={i}): {exc}")
+        time.sleep(0.5)  # レート制限対策
+
+    log.info(f"株価取得完了: {len(closes)}/{total} 銘柄")
+    return closes, volumes
+
+
+def fetch_indexes() -> dict:
+    """地合い表示用の指数の終値"""
+    out = {}
+    try:
+        raw = yf.download(list(INDEXES), period=PERIOD, auto_adjust=True,
+                          progress=False, threads=True)
+        for sym in INDEXES:
+            if sym in raw["Close"].columns:
+                s = raw["Close"][sym].dropna()
+                if len(s) >= MIN_BARS:
+                    out[sym] = s
+    except Exception as exc:
+        log.warning(f"指数の取得に失敗しました: {exc}")
+    return out
+
+
+def load() -> MarketData:
+    """銘柄リスト + 全銘柄の株価 + 指数をまとめて取得"""
+    tickers = get_tickers()
+    log.info(f"株価データ取得開始 ({len(tickers)} 銘柄)...")
+    close, volume = fetch_prices(tickers["symbol"].tolist())
+    return MarketData(tickers=tickers, close=close, volume=volume, index_close=fetch_indexes())

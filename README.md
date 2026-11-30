@@ -21,10 +21,11 @@ https://<あなたのユーザー名>.github.io/<リポジトリ名>/
 |------|------|
 | **銘柄取得** | Nasdaq 公式リストから全米株を自動取得・フィルタリング |
 | **RS 計算** | Minervini 式のレラティブストレングス（RS）をパーセンタイルランク化 |
-| **8 条件スクリーニング** | トレンドテンプレートの全条件を自動チェック |
-| **52週新高値セクター分析** | 高値更新銘柄が集中するセクターを自動ランキング。セクター別の新高値数の推移グラフ（直近90営業日）と5日前比で、リーダーセクターの立ち上がりを確認 |
+| **8 条件スクリーニング** | トレンドテンプレートの全条件を自動チェック。低位株・出来高の少ない銘柄は除外（株価 $10 以上・50日平均出来高 20 万株以上） |
+| **52週新高値セクター分析** | 高値更新銘柄が集中するセクター・業種を自動ランキング。セクター別の新高値数の推移グラフ（直近90営業日）と5日前比で、リーダーセクターの立ち上がりを確認 |
+| **地合い（市場環境）** | S&P500・NASDAQ総合・ラッセル2000と50日線・200日線の位置関係、52週新高値・新安値の数、200日線より上の銘柄の割合を両ページ上部に表示 |
 | **毎日自動実行** | GitHub Actions で JST 火〜土 8:00 に自動実行（PCは不要） |
-| **スマホ対応レポート** | 銘柄ごとのミニチャート（株価・50日線・200日線）付きカード表示 / 表表示を切替。検索・セクター絞り込み・並べ替え・前回からの新規通過（NEW）表示。GitHub Pages で公開 |
+| **スマホ対応レポート** | 銘柄ごとのミニチャート（株価・50日線・200日線）付きカード表示 / 表表示を切替。検索・セクター/業種絞り込み・並べ替え・前回からの新規通過と連続通過日数を表示。GitHub Pages で公開 |
 | **CSV 出力** | 日付付き CSV と最新版を `results/` に保存 |
 
 ---
@@ -36,15 +37,20 @@ https://<あなたのユーザー名>.github.io/<リポジトリ名>/
 ├── .github/
 │   └── workflows/
 │       └── main.yml                  # GitHub Actions ワークフロー
-├── docs/
+├── docs/                             # 生成 HTML の出力先（コミットせず Actions から Pages へ直接デプロイ）
 │   ├── index.html                    # トレンドテンプレート結果（自動生成）
 │   └── new_highs_sector.html         # 52週新高値セクター分析（自動生成）
 ├── results/
 │   ├── latest.csv                    # 最新トレンドテンプレート結果
 │   ├── screening_YYYYMMDD.csv
 │   ├── new_highs_sector.csv          # 最新セクター集計
+│   ├── new_highs_industry.csv        # 最新業種集計
 │   ├── new_highs_stocks.csv          # 最新高値近接銘柄リスト
+│   ├── market_breadth.csv            # 日々の新高値・新安値数、200日線より上の銘柄割合
 │   └── sector_cache.json             # セクター情報キャッシュ
+├── run_daily.py                      # 毎日の実行入口（株価を 1 回だけ取得して両方の分析に渡す）
+├── market_data.py                    # 銘柄リスト・株価（終値・出来高）・指数の取得
+├── market_env.py                     # 地合い（主要指数・市場の広がり）の集計
 ├── screening.py                      # トレンドテンプレート スクリーニング
 ├── new_highs_sector.py               # 52週新高値セクター分析
 ├── sector_data.py                    # セクター/業種の取得とキャッシュ（両スクリプト共通）
@@ -149,17 +155,15 @@ git push -u origin main
 ### 2. GitHub Pages を有効化
 
 1. リポジトリの **Settings → Pages**
-2. Source: `Deploy from a branch`
-3. Branch: `main` / Folder: `/docs`
-4. **Save**
+2. **Build and deployment → Source** を **`GitHub Actions`** にする
 
-数分後に GitHub Pages URL でアクセス可能になります。
+生成した HTML はリポジトリにコミットせず、ワークフローから直接 Pages にデプロイします（毎日のコミットでリポジトリが太らないようにするため）。
 
 ### 3. 初回動作確認（手動実行）
 
 1. **Actions** タブ → **Daily Stock Screening**
 2. **Run workflow** をクリック
-3. 30〜90 分で完了後、GitHub Pages で結果を確認
+3. 完了後（1〜2 時間程度）、GitHub Pages で結果を確認
 
 ---
 
@@ -168,10 +172,11 @@ git push -u origin main
 ```bash
 pip install -r requirements.txt
 
-# トレンドテンプレート
-python screening.py
+# 両方まとめて（株価の取得は 1 回。GitHub Actions と同じ）
+python run_daily.py
 
-# 52週新高値セクター分析
+# 個別に実行する場合（それぞれ株価を取得する）
+python screening.py
 python new_highs_sector.py
 ```
 

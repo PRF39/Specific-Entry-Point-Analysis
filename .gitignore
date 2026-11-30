@@ -10,6 +10,10 @@ env/
 results/test_output.csv
 docs/test_report.html
 
+# 生成 HTML（GitHub Actions から Pages へ直接デプロイするのでコミットしない）
+docs/index.html
+docs/new_highs_sector.html
+
 # code33 関連
 code33_filter.py
 docs/code33.html

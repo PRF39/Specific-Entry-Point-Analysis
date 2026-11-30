@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 """
 52週新高値セクター分析スクリプト
-強気相場の初期にリーダーとなるセクターを特定する
+強気相場の初期にリーダーとなるセクター・業種を特定する
 """
 
 import glob
 import html
-import io
 import os
 import sys
-import time
 import logging
+from collections import Counter
 from datetime import datetime
-from urllib.request import urlopen
 
 import pandas as pd
-import yfinance as yf
 
+import market_data
+import market_env
 import report_html as rh
-from labels_ja import industry_ja, sector_ja
 import sector_data
+from labels_ja import industry_ja, sector_ja
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,100 +30,18 @@ log = logging.getLogger(__name__)
 # ────────────────────────────────────────────────────────────
 # 定数
 # ────────────────────────────────────────────────────────────
-NASDAQ_LIST_URL   = "ftp://ftp.nasdaqtrader.com/SymbolDirectory/nasdaqlisted.txt"
-OTHER_LIST_URL    = "ftp://ftp.nasdaqtrader.com/symboldirectory/otherlisted.txt"
+AT_HIGH_PCT     = -1.0   # 「新高値」閾値（52週高値の1%以内）
+NEAR_HIGH_PCT   = -5.0   # 「高値近接」閾値（52週高値の5%以内）
+HISTORY_DAYS    = 90     # 推移グラフに使う日数（日付付き CSV は 90 日で自動削除される）
+TREND_LOOKBACK  = 5      # ランキングの「5日前比」
+INDUSTRY_TOP    = 15     # 業種ランキングで最初に表示する件数
 
-MIN_BARS          = 200    # 52週高値計算に必要な最小バー数
-BATCH_SIZE        = 100    # yfinance バッチサイズ
-AT_HIGH_PCT       = -1.0   # 「新高値」閾値（52週高値の1%以内）
-NEAR_HIGH_PCT     = -5.0   # 「高値近接」閾値（52週高値の5%以内）
-HISTORY_DAYS      = 90     # 推移グラフに使う日数（日付付き CSV は 90 日で自動削除される）
-TREND_LOOKBACK    = 5      # ランキングの「5日前比」
+AGG_COLUMNS = ["AT_High_Count", "Near_High_Count", "Avg_Pct_From_High", "Top_Tickers"]
 
 
 # ────────────────────────────────────────────────────────────
-# 1. ティッカー取得（screening.py と同じロジック）
+# 1〜2. ティッカー・株価の取得 → market_data.py（screening.py と共通、1 回だけ取得）
 # ────────────────────────────────────────────────────────────
-
-def _fetch_url(url: str) -> str:
-    with urlopen(url, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def get_tickers() -> pd.DataFrame:
-    sources = [
-        (NASDAQ_LIST_URL, "Symbol"),
-        (OTHER_LIST_URL,  "ACT Symbol"),
-    ]
-    frames = []
-    for url, sym_col in sources:
-        log.info(f"ティッカー取得中: {url}")
-        raw = _fetch_url(url)
-        df  = pd.read_csv(io.StringIO(raw), sep="|", dtype=str)
-        df  = df[df[sym_col].notna()]
-        df  = df[~df[sym_col].str.startswith("File Creation", na=True)]
-        df  = df[[sym_col, "Security Name"]].rename(
-            columns={sym_col: "symbol", "Security Name": "name"}
-        )
-        frames.append(df)
-
-    tickers = pd.concat(frames, ignore_index=True)
-    tickers = tickers[tickers["symbol"].str.match(r"^[A-Z]+$", na=False)]
-    tickers = tickers[tickers["symbol"].str.len().between(1, 5)]
-    include = r"Common Stock|Ordinary Shares|ADR"
-    exclude = r"\bETF\b|\bETN\b|Fund|Warrant|Preferred"
-    tickers = tickers[
-        tickers["name"].str.contains(include, case=False, regex=True, na=False)
-        & ~tickers["name"].str.contains(exclude, case=False, regex=True, na=False)
-    ]
-    tickers = tickers.drop_duplicates("symbol").reset_index(drop=True)
-    log.info(f"フィルタリング後の銘柄数: {len(tickers)}")
-    return tickers
-
-
-# ────────────────────────────────────────────────────────────
-# 2. 株価データ取得（過去2年分。52週高値は直近252営業日、200日線はチャート用）
-# ────────────────────────────────────────────────────────────
-
-def fetch_prices(symbols: list) -> dict:
-    all_close: dict[str, pd.Series] = {}
-    total = len(symbols)
-
-    for i in range(0, total, BATCH_SIZE):
-        batch = symbols[i : i + BATCH_SIZE]
-        log.info(f"  株価取得: {i + len(batch)}/{total} 銘柄完了")
-        try:
-            raw = yf.download(
-                batch,
-                period="2y",
-                auto_adjust=True,
-                progress=False,
-                threads=True,
-            )
-            if raw.empty:
-                continue
-
-            if isinstance(raw.columns, pd.MultiIndex):
-                close_df = raw["Close"]
-                for sym in batch:
-                    if sym not in close_df.columns:
-                        continue
-                    s = close_df[sym].dropna()
-                    if len(s) >= MIN_BARS:
-                        all_close[sym] = s
-            else:
-                s = raw["Close"].dropna()
-                if len(s) >= MIN_BARS:
-                    all_close[batch[0]] = s
-
-        except Exception as exc:
-            log.warning(f"バッチ取得エラー (offset={i}): {exc}")
-
-        time.sleep(0.5)
-
-    log.info(f"株価取得完了: {len(all_close)}/{total} 銘柄")
-    return all_close
-
 
 # ────────────────────────────────────────────────────────────
 # 3. 52週高値圏の銘柄を特定
@@ -160,37 +77,33 @@ def find_near_highs(close_map: dict) -> pd.DataFrame:
 
 # ────────────────────────────────────────────────────────────
 # 4. セクター情報取得 → sector_data.py（screening.py と共通キャッシュ）
+# 5. セクター / 業種別の集計
 # ────────────────────────────────────────────────────────────
 
-# ────────────────────────────────────────────────────────────
-# 5. セクター集計
-# ────────────────────────────────────────────────────────────
-
-def aggregate_sectors(stocks_df: pd.DataFrame) -> pd.DataFrame:
-    if stocks_df.empty or "Sector" not in stocks_df.columns:
-        return pd.DataFrame(columns=[
-            "Sector", "AT_High_Count", "Near_High_Count",
-            "Avg_Pct_From_High", "Top_Tickers",
-        ])
+def aggregate_groups(stocks_df: pd.DataFrame, col: str) -> pd.DataFrame:
+    """col（Sector / Industry）ごとの新高値数・高値近接数など"""
+    extra = ["Sector"] if col == "Industry" else []
+    if stocks_df.empty or col not in stocks_df.columns:
+        return pd.DataFrame(columns=[col] + extra + AGG_COLUMNS)
 
     rows = []
-    for sector, grp in stocks_df.groupby("Sector"):
-        at_count   = int((grp["Pct_From_52W_High"] >= AT_HIGH_PCT).sum())
-        near_count = len(grp)
-        avg_pct    = round(grp["Pct_From_52W_High"].mean(), 1)
-        top5       = (
-            grp.sort_values("Pct_From_52W_High", ascending=False)
-               .head(5)["Ticker"]
-               .tolist()
-        )
-        rows.append({
-            "Sector":            sector,
-            "AT_High_Count":     at_count,
-            "Near_High_Count":   near_count,
-            "Avg_Pct_From_High": avg_pct,
-            "Top_Tickers":       ", ".join(top5),
+    for name, grp in stocks_df.groupby(col):
+        if not isinstance(name, str) or not name:
+            continue
+        row = {col: name}
+        if extra:
+            row["Sector"] = Counter(grp["Sector"]).most_common(1)[0][0]
+        row.update({
+            "AT_High_Count":     int((grp["Pct_From_52W_High"] >= AT_HIGH_PCT).sum()),
+            "Near_High_Count":   len(grp),
+            "Avg_Pct_From_High": round(grp["Pct_From_52W_High"].mean(), 1),
+            "Top_Tickers":       ", ".join(
+                grp.sort_values("Pct_From_52W_High", ascending=False).head(5)["Ticker"]),
         })
+        rows.append(row)
 
+    if not rows:
+        return pd.DataFrame(columns=[col] + extra + AGG_COLUMNS)
     return (
         pd.DataFrame(rows)
         .sort_values(["AT_High_Count", "Near_High_Count"], ascending=False)
@@ -198,8 +111,16 @@ def aggregate_sectors(stocks_df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def aggregate_sectors(stocks_df: pd.DataFrame) -> pd.DataFrame:
+    return aggregate_groups(stocks_df, "Sector")
+
+
+def aggregate_industries(stocks_df: pd.DataFrame) -> pd.DataFrame:
+    return aggregate_groups(stocks_df, "Industry")
+
+
 # ────────────────────────────────────────────────────────────
-# 5b. セクター別 新高値数の推移（日付付き CSV から再集計）
+# 5b. 新高値数の推移（日付付き CSV から再集計）
 # ────────────────────────────────────────────────────────────
 
 def load_history(today_str: str, today_df: pd.DataFrame | None = None,
@@ -225,7 +146,8 @@ def load_history(today_str: str, today_df: pd.DataFrame | None = None,
     for d, df in items:
         if not {"Ticker", "Pct_From_52W_High"} <= set(df.columns):
             continue
-        key = tuple(sorted(zip(df["Ticker"].astype(str), df.get("Price", pd.Series(dtype=float)))))
+        prices = df["Price"] if "Price" in df.columns else [None] * len(df)
+        key = tuple(sorted(zip(df["Ticker"].astype(str), prices)))
         if key == prev_key:
             continue
         prev_key = key
@@ -233,41 +155,51 @@ def load_history(today_str: str, today_df: pd.DataFrame | None = None,
     return out[-days:]
 
 
-def sector_history(history: list, sector_lookup: dict) -> dict | None:
+def group_history(history: list, lookup: dict, col: str, label) -> dict | None:
     """
-    日ごとのセクター別 新高値（1%以内）銘柄数。
-    過去 CSV の Sector 列は取得失敗で Unknown が多いため、現在のキャッシュで付け直す。
+    日ごとのグループ（セクター / 業種）別 新高値（1%以内）銘柄数。
+    過去 CSV の分類は取得失敗で Unknown が多いため、現在のキャッシュ（lookup）で付け直す。
+    戻り値: {"dates", "total", "known", "groups": [[表示名, [日ごとの数]], ...]}
     """
     if len(history) < 2:
         return None
 
+    unknown = sector_data.UNKNOWN
     dates, total, known_ratio, daily = [], [], [], []
     for d, df in history:
         at = df[df["Pct_From_52W_High"] >= AT_HIGH_PCT]
-        old = at["Sector"] if "Sector" in at.columns else pd.Series([None] * len(at), index=at.index)
+        old = at[col] if col in at.columns else pd.Series([None] * len(at), index=at.index)
         counts: dict[str, int] = {}
         for t, s in zip(at["Ticker"].astype(str), old):
-            sec = sector_lookup.get(t)
-            if not sec and isinstance(s, str) and s != sector_data.UNKNOWN:
-                sec = s
-            sec = sec or sector_data.UNKNOWN
-            counts[sec] = counts.get(sec, 0) + 1
+            g = lookup.get(t)
+            if not g and isinstance(s, str) and s and s != unknown:
+                g = s
+            g = g or unknown
+            counts[g] = counts.get(g, 0) + 1
         n = len(at)
         dates.append(d)
         total.append(n)
-        known_ratio.append(round(1 - counts.get(sector_data.UNKNOWN, 0) / n, 3) if n else 1.0)
+        known_ratio.append(round(1 - counts.get(unknown, 0) / n, 3) if n else 1.0)
         daily.append(counts)
 
-    names = {s for c in daily for s in c} - {sector_data.UNKNOWN}
-    sectors = {s: [c.get(s, 0) for c in daily] for s in names}
+    names = {g for c in daily for g in c} - {unknown}
+    series = {g: [c.get(g, 0) for c in daily] for g in names}
     # 表示順: 直近の新高値数 → 期間合計
-    order = sorted(sectors, key=lambda s: (-sectors[s][-1], -sum(sectors[s]), s))
+    order = sorted(series, key=lambda g: (-series[g][-1], -sum(series[g]), g))
     return {
-        "dates":   dates,
-        "total":   total,
-        "known":   known_ratio,
-        "sectors": [[sector_ja(s), sectors[s]] for s in order],
+        "dates":  dates,
+        "total":  total,
+        "known":  known_ratio,
+        "groups": [[label(g), series[g]] for g in order],
     }
+
+
+def sector_history(history: list, sector_lookup: dict) -> dict | None:
+    """セクター別の推移（推移グラフ用に "sectors" キーで返す）"""
+    h = group_history(history, sector_lookup, "Sector", sector_ja)
+    if h:
+        h["sectors"] = h.pop("groups")
+    return h
 
 
 def history_tickers(history: list) -> list:
@@ -280,14 +212,14 @@ def history_tickers(history: list) -> list:
 
 
 # ────────────────────────────────────────────────────────────
-# 6. HTML 生成（セクターランキング + 銘柄カード/表）
+# 6. HTML 生成（地合い + セクター / 業種ランキング + 推移 + 銘柄カード/表）
 # ────────────────────────────────────────────────────────────
 
-def _sector_deltas(hist: dict | None, lookback: int = TREND_LOOKBACK) -> dict:
-    """{セクター: 新高値数の lookback 日前比}。履歴が足りなければ空"""
-    if not hist or len(hist["dates"]) <= lookback:
+def _deltas(groups: list | None, n_dates: int, lookback: int = TREND_LOOKBACK) -> dict:
+    """{表示名: 新高値数の lookback 日前比}。履歴が足りなければ空"""
+    if not groups or n_dates <= lookback:
         return {}
-    return {s: v[-1] - v[-1 - lookback] for s, v in hist["sectors"]}
+    return {g: v[-1] - v[-1 - lookback] for g, v in groups}
 
 
 def _delta_cell(d) -> str:
@@ -298,45 +230,62 @@ def _delta_cell(d) -> str:
     return f'<td class="r num {cls}">{txt}</td>'
 
 
+def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
+                with_sector: bool = False, top: int | None = None) -> str:
+    """ランキング表（セクター / 業種共通）。top を超える行は「すべて表示」で開く"""
+    known = df[df[col].map(lambda x: isinstance(x, str) and x and x != sector_data.UNKNOWN)] \
+        if not df.empty else df
+    ncol = 6 + bool(deltas) + with_sector
+    if known.empty:
+        return f'<div class="wrap"><table><tbody><tr><td colspan="{ncol}" class="empty">データなし</td></tr></tbody></table></div>'
+
+    max_at = max(int(known["AT_High_Count"].max()), 1)
+    tid = f"rank-{attr}"
+    parts = []
+    for rank, (_, r) in enumerate(known.iterrows(), start=1):
+        name  = html.escape(label(r[col]))
+        width = int(r["AT_High_Count"] / max_at * 100)
+        hidden = ' hidden' if top and rank > top else ''
+        parts.append(
+            f'<tr class="click" data-{attr}="{name}" title="クリックで下の銘柄をこの分類に絞り込み"{hidden}>'
+            f'<td class="rk num">{rank}</td>'
+            f'<td class="sc">{name}</td>'
+            + (f'<td class="sc mu hm">{html.escape(sector_ja(r["Sector"]))}</td>' if with_sector else "")
+            + f'<td class="r num"><div class="bar"><span class="t"><span class="f" style="width:{width}%"></span></span>'
+            f'<b class="at">{int(r["AT_High_Count"])}</b></div></td>'
+            + (_delta_cell(deltas.get(label(r[col]))) if deltas else "")
+            + f'<td class="r num hm">{int(r["Near_High_Count"])}</td>'
+            f'<td class="r num mu hm">{r["Avg_Pct_From_High"]:.1f}%</td>'
+            f'<td class="tkl hm">{html.escape(str(r["Top_Tickers"]))}</td>'
+            f'</tr>'
+        )
+    head = (
+        '<th>順位</th><th>' + ("業種" if col == "Industry" else "セクター") + '</th>'
+        + ('<th class="hm">セクター</th>' if with_sector else "")
+        + '<th class="r">新高値</th>'
+        + (f'<th class="r">{TREND_LOOKBACK}日前比</th>' if deltas else "")
+        + '<th class="r hm">高値5%以内</th><th class="r hm">平均高値比</th><th class="hm">代表銘柄（上位5）</th>'
+    )
+    out = (f'<div class="wrap"><table id="{tid}"><thead><tr>{head}</tr></thead>'
+           f'<tbody>{"".join(parts)}</tbody></table></div>')
+    rest = len(known) - top if top else 0
+    if rest > 0:
+        out += (f'<button class="more" onclick="this.remove();'
+                f'document.querySelectorAll(\'#{tid} tr[hidden]\').forEach(function(r){{r.hidden=false;}})">'
+                f'すべての業種を表示（残り {rest}）</button>')
+    return out
+
+
 def _sector_table(sector_df: pd.DataFrame, hist: dict | None = None) -> tuple[str, int]:
     """セクターランキング表。Unknown（セクター未取得）は順位から除外する。戻り値: (html, 除外銘柄数)"""
-    deltas = _sector_deltas(hist)
-    known   = sector_df[sector_df["Sector"] != sector_data.UNKNOWN] if not sector_df.empty else sector_df
+    deltas = _deltas(hist and hist.get("sectors"), len(hist["dates"]) if hist else 0)
     unknown = (
         int(sector_df.loc[sector_df["Sector"] == sector_data.UNKNOWN, "Near_High_Count"].sum())
         if not sector_df.empty else 0
     )
-
-    if known.empty:
-        body = '<tr><td colspan="7" class="empty">データなし</td></tr>'
-    else:
-        max_at = max(int(known["AT_High_Count"].max()), 1)
-        parts = []
-        for rank, (_, r) in enumerate(known.iterrows(), start=1):
-            sec   = html.escape(sector_ja(r["Sector"]))
-            width = int(r["AT_High_Count"] / max_at * 100)
-            parts.append(
-                f'<tr class="click" data-sec="{sec}" title="クリックでこのセクターの銘柄に絞り込み">'
-                f'<td class="rk num">{rank}</td>'
-                f'<td class="sc">{sec}</td>'
-                f'<td class="r num"><div class="bar"><span class="t"><span class="f" style="width:{width}%"></span></span>'
-                f'<b class="at">{int(r["AT_High_Count"])}</b></div></td>'
-                + (_delta_cell(deltas.get(sector_ja(r["Sector"]))) if deltas else "")
-                + f'<td class="r num hm">{int(r["Near_High_Count"])}</td>'
-                f'<td class="r num mu hm">{r["Avg_Pct_From_High"]:.1f}%</td>'
-                f'<td class="tkl hm">{html.escape(str(r["Top_Tickers"]))}</td>'
-                f'</tr>'
-            )
-        body = "\n".join(parts)
-
     table = (
         '<h2>セクター別ランキング<span class="note">新高値（52週高値の1%以内）の銘柄数順 ・ 行をタップで下の銘柄を絞り込み</span></h2>'
-        '<div class="wrap"><table><thead><tr>'
-        '<th>順位</th><th>セクター</th><th class="r">新高値</th>'
-        + (f'<th class="r">{TREND_LOOKBACK}日前比</th>' if deltas else "")
-        + '<th class="r hm">高値5%以内</th>'
-        '<th class="r hm">平均高値比</th><th class="hm">代表銘柄（上位5）</th>'
-        f'</tr></thead><tbody>{body}</tbody></table></div>'
+        + _rank_table(sector_df, "Sector", sector_ja, deltas, "sec")
     )
     if unknown:
         table += (f'<p class="notice">※ セクター情報を取得できなかった {unknown} 銘柄はランキングから除外しています'
@@ -344,17 +293,31 @@ def _sector_table(sector_df: pd.DataFrame, hist: dict | None = None) -> tuple[st
     return table, unknown
 
 
+def _industry_table(industry_df: pd.DataFrame, ind_hist: dict | None = None) -> str:
+    deltas = _deltas(ind_hist and ind_hist.get("groups"), len(ind_hist["dates"]) if ind_hist else 0)
+    return (
+        '<h2>業種別ランキング<span class="note">リーダーはセクターより細かい業種単位で現れやすい ・ '
+        '行をタップで下の銘柄を絞り込み</span></h2>'
+        + _rank_table(industry_df, "Industry", industry_ja, deltas, "ind",
+                      with_sector=True, top=INDUSTRY_TOP)
+    )
+
+
 def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
                   close_map: dict | None = None, name_map: dict | None = None,
-                  mkt_date: str = "", hist: dict | None = None) -> str:
+                  mkt_date: str = "", hist: dict | None = None,
+                  industry_df: pd.DataFrame | None = None, ind_hist: dict | None = None,
+                  market: str = "") -> str:
     close_map = close_map or {}
     name_map  = name_map or {}
     total_near  = len(stocks_df)
     total_at    = int((stocks_df["Pct_From_52W_High"] >= AT_HIGH_PCT).sum()) if not stocks_df.empty else 0
     num_sectors = int((sector_df["Sector"] != sector_data.UNKNOWN).sum()) if not sector_df.empty else 0
 
-    sector_html, _ = _sector_table(sector_df, hist)
-    sector_html += rh.trend_section(hist, TREND_LOOKBACK)
+    sections, _ = _sector_table(sector_df, hist)
+    if industry_df is not None:
+        sections += _industry_table(industry_df, ind_hist)
+    sections += rh.trend_section(hist, TREND_LOOKBACK)
 
     rows = []
     for _, r in stocks_df.iterrows():
@@ -405,7 +368,8 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         ],
         rows=rows,
         cfg=cfg,
-        before_list=sector_html,
+        market=market,
+        before_list=sections,
         list_title="高値近接銘柄",
         list_note="52週高値から5%以内",
         footer="52週新高値セクター分析 — 自動生成レポート",
@@ -416,22 +380,24 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
 # main
 # ────────────────────────────────────────────────────────────
 
-def main():
-    refresh_cache = "--refresh-cache" in sys.argv
-    run_dt   = rh.now_jst()
-    date_str = datetime.utcnow().strftime("%Y%m%d")
+def main(md=None, env: dict | None = None, date_str: str | None = None,
+         refresh_cache: bool = False):
+    """
+    md（market_data.MarketData）/ env（market_env.compute の結果）を渡すと
+    株価を取り直さずに使う（run_daily.py から呼ぶ場合）。単体で実行した場合は自分で取得する。
+    """
+    run_dt = rh.now_jst()
+    if md is None:
+        md = market_data.load()
+    if env is None:
+        env = market_env.compute(md)
+    close_map, name_map = md.close, md.names
+    mkt_date = rh.market_date(close_map)
+    # ファイルの日付は米国市場の取引日（実行が日付をまたいでもずれない）
+    date_str = date_str or (mkt_date.replace("-", "") or datetime.utcnow().strftime("%Y%m%d"))
 
     os.makedirs("results", exist_ok=True)
     os.makedirs("docs",    exist_ok=True)
-
-    # 1. ティッカー取得
-    tickers_df = get_tickers()
-    symbols    = tickers_df["symbol"].tolist()
-    name_map   = dict(zip(tickers_df["symbol"], tickers_df["name"]))
-
-    # 2. 株価データ取得（2年分）
-    log.info(f"株価データ取得開始 ({len(symbols)} 銘柄)...")
-    close_map = fetch_prices(symbols)
 
     # 3. 52週高値圏の銘柄を特定
     log.info("52週高値圏の銘柄を特定中...")
@@ -453,23 +419,29 @@ def main():
         stocks_df["Sector"]   = stocks_df["Ticker"].map(lambda t: sector_map[t][0])
         stocks_df["Industry"] = stocks_df["Ticker"].map(lambda t: sector_map[t][1])
 
-    # 5. セクター集計 + 推移
-    log.info("セクター別に集計中...")
-    sector_df = aggregate_sectors(stocks_df)
-    log.info(f"セクター数: {len(sector_df)}")
-    lookup = {t: e["sector"] for t, e in sector_data.load_cache().items() if e.get("sector")}
-    hist   = sector_history(load_history(date_str, stocks_df), lookup)
+    # 5. セクター / 業種の集計 + 推移
+    log.info("セクター・業種別に集計中...")
+    sector_df   = aggregate_sectors(stocks_df)
+    industry_df = aggregate_industries(stocks_df)
+    log.info(f"セクター数: {len(sector_df)} / 業種数: {len(industry_df)}")
+    cache    = sector_data.load_cache()
+    history  = load_history(date_str, stocks_df)
+    hist     = sector_history(history, {t: e["sector"] for t, e in cache.items() if e.get("sector")})
+    ind_hist = group_history(history, {t: e["industry"] for t, e in cache.items() if e.get("industry")},
+                             "Industry", industry_ja)
     log.info(f"推移データ: {len(hist['dates']) if hist else 0} 日分")
 
     # 6. 出力
-    sector_df.to_csv(f"results/new_highs_sector_{date_str}.csv", index=False)
-    sector_df.to_csv("results/new_highs_sector.csv", index=False)
-    stocks_df.to_csv(f"results/new_highs_stocks_{date_str}.csv", index=False)
-    stocks_df.to_csv("results/new_highs_stocks.csv", index=False)
+    for name, df in (("new_highs_sector", sector_df), ("new_highs_industry", industry_df),
+                     ("new_highs_stocks", stocks_df)):
+        df.to_csv(f"results/{name}_{date_str}.csv", index=False)
+        df.to_csv(f"results/{name}.csv", index=False)
     log.info("CSV 保存完了")
 
     page_html = generate_html(sector_df, stocks_df, run_dt, close_map=close_map,
-                              name_map=name_map, mkt_date=rh.market_date(close_map), hist=hist)
+                              name_map=name_map, mkt_date=mkt_date, hist=hist,
+                              industry_df=industry_df, ind_hist=ind_hist,
+                              market=rh.market_html(env, market_env.previous(env)))
     with open("docs/new_highs_sector.html", "w", encoding="utf-8") as fh:
         fh.write(page_html)
     log.info("HTML レポート保存: docs/new_highs_sector.html")
@@ -478,4 +450,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(refresh_cache="--refresh-cache" in sys.argv)
