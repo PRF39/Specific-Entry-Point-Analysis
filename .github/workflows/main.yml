@@ -40,6 +40,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # ── VCP 判定のテスト（ネットワーク不要・数秒）。壊れていたら分析の前に止める ──
+      - name: Run offline tests
+        run: python test_vcp.py
+
       # ── スクリーニング + 52週新高値セクター分析（株価の取得は 1 回）──
       - name: Run daily analysis
         run: python run_daily.py

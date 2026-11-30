@@ -2,7 +2,7 @@
 """
 銘柄リストと株価の取得（screening.py / new_highs_sector.py 共通）
 
-全米株の株価（2年分の終値・出来高）を 1 回だけ取得し、両方の分析で使い回す。
+全米株の株価（2年分の終値・高値・安値・出来高）を 1 回だけ取得し、両方の分析で使い回す。
 以前は 2 つのスクリプトがそれぞれ全銘柄をダウンロードしていた。
 """
 
@@ -37,6 +37,8 @@ class MarketData:
     tickers: pd.DataFrame                              # ['symbol', 'name']
     close:   dict = field(default_factory=dict)        # {symbol: Series}
     volume:  dict = field(default_factory=dict)        # {symbol: Series}
+    high:    dict = field(default_factory=dict)        # {symbol: Series}（VCP 判定用、日中の高値）
+    low:     dict = field(default_factory=dict)        # {symbol: Series}（同、日中の安値）
     index_close: dict = field(default_factory=dict)    # {"^GSPC": Series, ...}
 
     @property
@@ -79,13 +81,19 @@ def get_tickers() -> pd.DataFrame:
 
 
 # ────────────────────────────────────────────────────────────
-# 株価（終値・出来高）
+# 株価（終値・高値・安値・出来高）
 # ────────────────────────────────────────────────────────────
 
-def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict]:
-    """全銘柄の終値・出来高をバッチ取得。返り値: ({symbol: close}, {symbol: volume})"""
+def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict, dict, dict]:
+    """
+    全銘柄の株価をバッチ取得。
+    返り値: ({symbol: close}, {symbol: volume}, {symbol: high}, {symbol: low})
+    高値・安値は終値と同じ日付にそろえ、欠けている日は終値で埋める。
+    """
     closes: dict[str, pd.Series] = {}
     volumes: dict[str, pd.Series] = {}
+    highs: dict[str, pd.Series] = {}
+    lows: dict[str, pd.Series] = {}
     total = len(symbols)
 
     for i in range(0, total, BATCH_SIZE):
@@ -102,20 +110,23 @@ def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict]:
                     if sym not in raw["Close"].columns:
                         continue
                     c, v = raw["Close"][sym], raw["Volume"][sym]
+                    h, lo = raw["High"][sym], raw["Low"][sym]
                 elif len(batch) == 1:
-                    c, v = raw["Close"], raw["Volume"]
+                    c, v, h, lo = raw["Close"], raw["Volume"], raw["High"], raw["Low"]
                 else:
                     continue
                 c = c.dropna()
                 if len(c) >= min_bars:
                     closes[sym] = c
                     volumes[sym] = v.reindex(c.index).fillna(0)
+                    highs[sym] = h.reindex(c.index).fillna(c).astype("float32")
+                    lows[sym] = lo.reindex(c.index).fillna(c).astype("float32")
         except Exception as exc:
             log.warning(f"バッチ取得エラー (offset={i}): {exc}")
         time.sleep(0.5)  # レート制限対策
 
     log.info(f"株価取得完了: {len(closes)}/{total} 銘柄")
-    return closes, volumes
+    return closes, volumes, highs, lows
 
 
 def fetch_indexes() -> dict:
@@ -138,5 +149,6 @@ def load() -> MarketData:
     """銘柄リスト + 全銘柄の株価 + 指数をまとめて取得"""
     tickers = get_tickers()
     log.info(f"株価データ取得開始 ({len(tickers)} 銘柄)...")
-    close, volume = fetch_prices(tickers["symbol"].tolist())
-    return MarketData(tickers=tickers, close=close, volume=volume, index_close=fetch_indexes())
+    close, volume, high, low = fetch_prices(tickers["symbol"].tolist())
+    return MarketData(tickers=tickers, close=close, volume=volume, high=high, low=low,
+                      index_close=fetch_indexes())

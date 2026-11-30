@@ -16,6 +16,7 @@ import market_data
 import market_env
 import report_html as rh
 import sector_data
+import vcp
 from labels_ja import industry_ja, sector_ja
 from market_data import get_tickers  # noqa: F401  互換用（test_screening.py が import する）
 
@@ -186,6 +187,32 @@ def pass_streak(ticker: str, past: list[set]) -> int:
     return n
 
 
+# CSV に追加する VCP 判定の列（英語。表示は generate_html で日本語にする）
+VCP_COLUMNS = ["VCP_Status", "Pivot", "Pivot_Pct", "Contractions", "Base_Weeks",
+               "Dryup_Pct", "Breakout_Vol_Pct", "VCP_Checks"]
+
+
+def vcp_columns(close: pd.Series, high, low, volume) -> dict:
+    """VCP 判定（vcp.py）の結果を CSV の列にする。判定できなければ空"""
+    try:
+        res = vcp.analyze(close, high, low, volume)
+    except Exception as exc:   # 1 銘柄の判定失敗で全体を止めない
+        log.warning(f"VCP 判定に失敗: {exc}")
+        res = None
+    if not res:
+        return {c: None for c in VCP_COLUMNS}
+    return {
+        "VCP_Status":       vcp.STATUS_KEY[res["status"]],
+        "Pivot":            res["pivot"],
+        "Pivot_Pct":        res["pivot_pct"],
+        "Contractions":     "/".join(f"{d:g}" for d in res["depths"]),
+        "Base_Weeks":       res["base_weeks"],
+        "Dryup_Pct":        res["dryup_pct"],
+        "Breakout_Vol_Pct": res["breakout_vol_pct"],
+        "VCP_Checks":       vcp.checks_str(res["checks"]),
+    }
+
+
 def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
     """直近の過去結果の銘柄集合（互換用）。無ければ None"""
     past = past_passes(date_str, results_dir)
@@ -195,6 +222,57 @@ def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
 # ─────────────────────────────────────────────────────────────
 # 6. HTML レポート生成（カード + ミニチャート / 表）
 # ─────────────────────────────────────────────────────────────
+
+VCP_NOTE = f"""
+<details class="vcp-note">
+  <summary>VCP（買い場）自動判定の基準</summary>
+  <ul>
+    <li><b>期</b> ベース期間 {vcp.MIN_BASE_DAYS // 5} 週間以上、収縮 {vcp.MIN_CONTRACTIONS} 回以上
+      （ベースの始点は直近1年の最高値。最も深い収縮から右側を数える）</li>
+    <li><b>収</b> 最後の収縮が最初の収縮の半分以下で、回を追うごとにおおむね小さくなっている</li>
+    <li><b>枯</b> 直近 {vcp.DRYUP_DAYS} 日の平均出来高が 50 日平均の {vcp.DRYUP_RATIO:.0%} 以下（出来高の枯渇）</li>
+    <li><b>深</b> 最初の収縮が {vcp.MAX_FIRST_DEPTH:.0f}% 以下、最後の収縮が {vcp.MAX_LAST_DEPTH:.0f}% 以下</li>
+    <li><b>出</b> ブレイク日の出来高が 50 日平均の {vcp.BREAKOUT_VOL:.1f} 倍以上（ブレイクした日だけ判定）</li>
+  </ul>
+  <p><span class="vb vs4">本日ブレイク</span> 4条件を満たしたベースを、今日の終値でピボット（最後の収縮の高値）を上抜け、出来高も条件を満たした。
+     ピボットから +{vcp.NEAR_PIVOT_PCT:.0f}% までが買える範囲の目安</p>
+  <p><span class="vb vs3">ブレイク待ち</span> 4条件を満たし、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 以内。場中にピボットを抜けたら買い候補</p>
+  <p><span class="vb vs2">出来高不足のブレイク</span> ピボットを抜けたが出来高が足りない（だましに注意）
+     ・ <span class="vb vs1">VCP形成中</span> 4条件は満たすが、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 超</p>
+  <p class="mu">日足の高値・安値・出来高から機械的に判定した目安です。形がいびつなチャートは見落とし・誤検出があるので、
+     最終判断は TradingView のチャートで確認してください。</p>
+</details>
+"""
+
+
+def _vcp_fields(r) -> dict:
+    """CSV の VCP 列 → HTML 用の値（列が無い古い CSV でも動くようにする）"""
+    key = r.get("VCP_Status")
+    status = vcp.STATUS_FROM_KEY.get(key if isinstance(key, str) else "", vcp.NONE)
+    ck = r.get("VCP_Checks")
+    ck = ck if isinstance(ck, str) else ""
+    pp = rh._num(r.get("Pivot_Pct"), 1)
+    n_ok = ck[:4].count("1")
+    vd = r.get("Contractions")
+    if isinstance(vd, str):
+        parts = vd.split("/")
+        # 収縮が多いと表がはみ出すので「最初 → … → 最後の 2 回」に省略
+        vd = "→".join(parts if len(parts) <= 4 else [parts[0], "…", *parts[-2:]])
+    else:
+        vd = None
+    return {
+        "vs": status,
+        "vk": vcp.sort_key(status, pp, n_ok),
+        "pv": rh._num(r.get("Pivot")),
+        "pp": pp,
+        "vd": vd,
+        "bw": rh._num(r.get("Base_Weeks"), 1),
+        "dy": rh._num(r.get("Dryup_Pct"), 0),
+        "bv": rh._num(r.get("Breakout_Vol_Pct"), 0),
+        "ck": ck,
+        "cn": n_ok if ck else None,
+    }
+
 
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
                   prev: set | None = None, mkt_date: str = "",
@@ -217,7 +295,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     for _, r in df.iterrows():
         t = str(r["Ticker"])
         close = close_map.get(t)
-        rows.append({
+        rows.append(dict({
             "t":   t,
             "n":   rh.clean_company(r.get("Company", "")),
             "s":   sector_ja(r.get("Sector")),
@@ -229,14 +307,18 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "sk":  pass_streak(t, past) if has_past else None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
-        })
+        }, **_vcp_fields(r)))
+    n_bo   = sum(1 for x in rows if x["vs"] == vcp.BREAKOUT)
+    n_near = sum(1 for x in rows if x["vs"] == vcp.NEAR)
 
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
     if has_past:
         kpis.append((sum(1 for x in rows if x["new"]), "新規通過（前回比）"))
     kpis += [
-        (rs90,  "RS 90以上"),
-        (near5, "高値から5%以内"),
+        (n_bo,   "本日ブレイク（VCP）"),
+        (n_near, "ブレイク待ち（VCP）"),
+        (rs90,   "RS 90以上"),
+        (near5,  "高値から5%以内"),
     ]
 
     cols = [
@@ -247,13 +329,24 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
         {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
         {"k": "h",  "label": "高値比",   "type": "high",  "num": True},
+        # VCP（買い場）の自動判定
+        {"k": "vk", "label": "VCP",      "type": "vcp",   "num": True},
+        {"k": "pp", "label": "ピボットまで", "short": "ピボット", "type": "pivot", "num": True},
+        {"k": "pv", "label": "ピボット", "type": "price", "num": True, "hm": True},
+        {"k": "vd", "label": "収縮（%）", "type": "text",  "hm": True},
+        {"k": "bw", "label": "ベース",   "type": "weeks", "num": True, "hm": True},
+        {"k": "dy", "label": "出来高 5日/50日", "type": "pct0", "num": True, "hm": True},
+        {"k": "cn", "label": "VCP条件",  "type": "checks", "num": True, "hm": True},
     ]
     sorts = [
+        ["vk", "買い場に近い順（VCP）", "desc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
     ]
     filters = [
+        {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "ブレイク待ち・本日ブレイク"},
+        {"id": "vcp1", "k": "vs", "min": vcp.FORMING, "label": "VCPの形あり"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
     ]
@@ -262,8 +355,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         sorts[2:2] = [["sk", "連続通過日数 長い順", "desc"], ["sk", "連続通過日数 短い順", "asc"]]
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
-    cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "rs", "dir": "desc",
-           "filters": filters}
+    cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
+           "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()}}
 
     return rh.render_page(
         page="index.html",
@@ -274,6 +367,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         rows=rows,
         cfg=cfg,
         market=market,
+        before_list=VCP_NOTE,
         list_title="トレンドテンプレート通過銘柄",
         list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
                    f"{VOLUME_DAYS}日平均出来高 {MIN_AVG_VOLUME // 10000} 万株以上"),
@@ -321,8 +415,11 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
             continue
         row["Company"] = name_map.get(sym, "")
         row["Avg_Volume_50"] = int(avg_vol)
+        row.update(vcp_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
         results.append(row)
     log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
+    n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "near_pivot"))
+    log.info(f"VCP: 本日ブレイク・ブレイク待ち {n_vcp} 銘柄")
 
     # ── セクター / 業種（キャッシュ共有: results/sector_cache.json）──
     if results:
@@ -338,6 +435,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
+        *VCP_COLUMNS,
     ]
     df = (
         pd.DataFrame(results, columns=cols)

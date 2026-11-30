@@ -128,7 +128,7 @@ CSS = """
   --t:#e6edf3;--m:#8b949e;--p:#a78bfa;
   --up:#22c55e;--up-bg:rgba(34,197,94,.14);
   --dn:#f87171;--dn-bg:rgba(248,113,113,.14);
-  --y:#eab308;--ma50:#f59e0b;--ma200:#a78bfa;--line:#e6edf3
+  --y:#eab308;--ma50:#f59e0b;--ma200:#a78bfa;--line:#e6edf3;--pv:#38bdf8
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -206,6 +206,22 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .c-ft b{font-weight:700}
 .c-sk{font-size:.6rem;color:var(--m)}
 .chip[hidden]{display:none}
+/* VCP */
+.vb{display:inline-block;font-size:.6rem;font-weight:700;border-radius:.25rem;padding:.02rem .35rem;white-space:nowrap}
+.vs4{background:var(--up);color:#0d1117}
+.vs3{background:rgba(56,189,248,.18);color:var(--pv);border:1px solid rgba(56,189,248,.5)}
+.vs2{background:rgba(234,179,8,.15);color:var(--y)}
+.vs1{background:var(--s2);color:var(--m)}
+.c-vcp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
+.ckx i{font-style:normal;font-size:.62rem;display:inline-block;width:1.25em;text-align:center;border-radius:.2rem;margin-right:2px}
+.ckx i.ok{background:var(--up-bg);color:var(--up)}
+.ckx i.ng{background:var(--b2);color:var(--m);text-decoration:line-through}
+.vcp-note{margin:0 1rem .9rem;background:var(--s);border:1px solid var(--b);border-radius:.6rem;padding:.5rem .8rem;font-size:.72rem}
+.vcp-note summary{cursor:pointer;color:var(--t);font-weight:600}
+.vcp-note ul{margin:.4rem 0 .4rem 1.1rem}
+.vcp-note li{margin:.15rem 0}
+.vcp-note li b{display:inline-block;width:1.3em;text-align:center;background:var(--up-bg);color:var(--up);border-radius:.2rem;margin-right:.3rem;font-size:.66rem}
+.vcp-note p{margin:.3rem 0;line-height:1.6}
 .badge{font-size:.58rem;font-weight:800;color:#0d1117;background:var(--y);border-radius:.25rem;padding:0 .3rem;letter-spacing:.04em}
 .more{display:block;margin:0 auto 1.5rem;background:var(--s);color:var(--t);border:1px solid var(--b);
       border-radius:.5rem;padding:.55rem 1.4rem;font-size:.8rem;cursor:pointer}
@@ -296,6 +312,8 @@ footer{text-align:center;color:var(--m);font-size:.66rem;padding:1.5rem 1rem 2re
   td,thead th{padding-left:.35rem;padding-right:.35rem}
   .bar span.t{width:44px}
   .count{margin-left:0;width:100%}
+  .vcp-note{margin:0 .6rem .7rem}
+  .c-vcp{font-size:.62rem}
   .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .4rem}
   .mk-c{padding:.4rem .5rem}
   .mk-h{gap:0 .4rem}
@@ -336,6 +354,9 @@ function fmt(type,v){
     case 'high':return (v===0?'0.0':v.toFixed(1))+'%';
     case 'sector':return v==='Unknown'?'未取得':v;
     case 'streak':return v+'日';
+    case 'pivot':return v<0?'あと'+(-v).toFixed(1)+'%':'+'+v.toFixed(1)+'%';
+    case 'weeks':return v+'週';
+    case 'pct0':return Math.round(v)+'%';
     default:return v;
   }
 }
@@ -344,6 +365,7 @@ function tone(type,v){
   if(type==='chg')return v>0?'up':v<0?'dn':'mu';
   if(type==='rs')return v>=90?'rs-hi':v>=85?'rs-mid':'';
   if(type==='high')return v>=-1?'at':v>=-5?'near':'mu';
+  if(type==='pivot')return v>=0&&v<=5?'at':v<0&&v>=-5?'near':'mu';
   return '';
 }
 var TV='https://www.tradingview.com/chart/?symbol=';
@@ -386,7 +408,7 @@ function pts(a){
     s.push((i/(n-1)*100).toFixed(2)+','+(38-a[i]/1023*36).toFixed(2));}
   return s;
 }
-function spark(ch){
+function spark(ch,pv){
   if(!ch||!ch.c)return '<div class="c-ch"></div>';
   var cv=dec(ch.c),c=pts(cv),up=cv[cv.length-1]>=cv[0];
   var col=up?'var(--up)':'var(--dn)';
@@ -395,10 +417,29 @@ function spark(ch){
     +'<path d="'+area+'" fill="'+col+'" fill-opacity=".13"/>';
   if(ch.m200)svg+='<polyline points="'+pts(dec(ch.m200)).join(' ')+'" fill="none" stroke="var(--ma200)" stroke-width="1" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>';
   if(ch.m50)svg+='<polyline points="'+pts(dec(ch.m50)).join(' ')+'" fill="none" stroke="var(--ma50)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
-  svg+='<polyline points="'+c.join(' ')+'" fill="none" stroke="var(--line)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+  svg+='<polyline points="'+c.join(' ')+'" fill="none" stroke="var(--line)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>';
+  if(pv!=null&&ch.hi>ch.lo){  // ピボット（VCP の買いの目安）の水平線
+    var py=Math.max(1,Math.min(39,38-(pv-ch.lo)/(ch.hi-ch.lo)*36)).toFixed(2);
+    svg+='<line x1="0" x2="100" y1="'+py+'" y2="'+py+'" stroke="var(--pv)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>';}
+  svg+='</svg>';
   return '<div class="c-ch">'+svg+'<span class="lb h num">'+fmt('price',ch.hi)+'</span><span class="lb l num">'+fmt('price',ch.lo)+'</span></div>';
 }
 
+function vbadge(r){
+  return r.vs>0&&CFG.vcp?'<span class="vb vs'+r.vs+'">'+esc(CFG.vcp[r.vs])+'</span>':'';
+}
+function vcpLine(r){
+  if(!(r.vs>0))return '';
+  var t=r.vs===4||r.vs===2?'ピボット超え ':'';
+  return '<div class="c-vcp">'+vbadge(r)+'<span class="num '+tone('pivot',r.pp)+'" title="ピボット '+esc(fmt('price',r.pv))+'">'
+    +esc(t+fmt('pivot',r.pp))+'</span></div>';
+}
+var CKN=[['期','ベース期間・収縮回数'],['収','収縮が小さくなっている'],['枯','出来高の枯渇'],['深','収縮の深さ'],['出','ブレイク日の出来高']];
+function checks(ck){
+  if(!ck)return '—';
+  return CKN.map(function(n,i){var x=ck[i];if(x==null||x==='-')return '';
+    return '<i class="'+(x==='1'?'ok':'ng')+'" title="'+n[1]+(x==='1'?'：○':'：×')+'">'+n[0]+'</i>';}).join('');
+}
 function card(r){
   var foot=CFG.card.map(function(k){var c=COLS[k];
     return '<span>'+esc(c.short||c.label)+' <b class="num '+tone(c.type,r[k])+'">'+esc(fmt(c.type,r[k]))+'</b></span>';}).join('');
@@ -408,7 +449,7 @@ function card(r){
     +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null)+vcpLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -416,6 +457,9 @@ function cell(c,r){
   if(c.type==='ticker')return '<td class="tk '+cl+'"><a href="'+TV+encodeURIComponent(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>'+(r.new?' <span class="badge">新規</span>':'')+'</td>';
   if(c.type==='name')return '<td class="nm '+cl+'" title="'+esc(v)+'">'+esc(v)+'</td>';
   if(c.type==='sector')return '<td class="sc '+cl+'" title="'+esc(r.i||'')+'">'+esc(fmt('sector',v))+'</td>';
+  if(c.type==='vcp')return '<td class="'+cl+'">'+(vbadge(r)||'<span class="mu">—</span>')+'</td>';
+  if(c.type==='checks')return '<td class="ckx '+(c.hm?'hm':'')+'">'+checks(r.ck)+'</td>';
+  if(c.type==='pivot')return '<td class="'+cl+(r.vs>0?tone('pivot',v):'mu')+'">'+esc(fmt('pivot',v))+'</td>';
   return '<td class="'+cl+tone(c.type,v)+'">'+esc(fmt(c.type,v))+'</td>';
 }
 
@@ -453,6 +497,7 @@ function render(){
 
 /* ── ツールバー構築 ── */
 if(!ROWS.some(function(r){return r.ch&&r.ch.m200;}))$('lg-m200').style.display='none';
+if(!ROWS.some(function(r){return r.vs>0;}))$('lg-pv').style.display='none';
 var cnt={};ROWS.forEach(function(r){cnt[r.s]=(cnt[r.s]||0)+1;});
 var secs=Object.keys(cnt).sort(function(a,b){
   if(a==='Unknown')return 1;if(b==='Unknown')return -1;return cnt[b]-cnt[a];});
@@ -757,6 +802,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
     <span><i style="background:var(--line)"></i>株価（直近6か月）</span>
     <span><i style="background:var(--ma50)"></i>50日線</span>
     <span id="lg-m200"><i style="background:repeating-linear-gradient(90deg,var(--ma200) 0 4px,transparent 4px 6px)"></i>200日線</span>
+    <span id="lg-pv"><i style="background:repeating-linear-gradient(90deg,var(--pv) 0 2px,transparent 2px 4px)"></i>ピボット（VCP）</span>
     <span class="tip">カードをクリックで TradingView を開く</span>
   </div>
   <div id="list-body"></div>
