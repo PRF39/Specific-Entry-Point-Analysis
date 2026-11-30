@@ -142,6 +142,8 @@ header{background:var(--s);border-bottom:1px solid var(--b);position:sticky;top:
 .hd{padding:.7rem 1rem .2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
 .hd h1{font-size:1rem;font-weight:700;color:var(--p)}
 .hd p{font-size:.7rem;color:var(--m)}
+#reload{margin-left:auto;align-self:center;background:var(--s2);color:var(--t);border:1px solid var(--b);
+        border-radius:6px;padding:.2rem .6rem;font-size:.75rem;cursor:pointer}
 nav{display:flex;gap:.2rem;padding:0 .6rem;overflow-x:auto}
 nav a{padding:.45rem .7rem;font-size:.78rem;color:var(--m);text-decoration:none;
       border-bottom:2px solid transparent;white-space:nowrap}
@@ -683,6 +685,23 @@ def delta_html(cur, prev) -> str:
     return f'<small class="{cls}">{d:+d}</small>'
 
 
+# ホーム画面から開いたとき（アドレスバーなし）は再読み込みボタンがないので、
+# 更新ボタンを出し、しばらくぶりに画面へ戻ったときは自動で最新を読み込む
+APP_JS = """
+(function(){
+  var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!sa)return;
+  var b=document.getElementById('reload');
+  b.hidden=false;
+  b.addEventListener('click',function(){location.reload();});
+  var t0=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'&&Date.now()-t0>30*60*1000)location.reload();
+  });
+})();
+"""
+
+
 def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list,
                 rows: list, cfg: dict, list_title: str, list_note: str = "",
                 before_list: str = "", footer: str = "", market: str = "") -> str:
@@ -702,13 +721,21 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d1117'/%3E%3Cpolyline points='2,12 6,8 9,10 14,3' fill='none' stroke='%2322c55e' stroke-width='2'/%3E%3C/svg%3E">
+<!-- スマホのホーム画面に追加したときのアイコンと、アプリ風（アドレスバーなし）表示 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ミネルヴィニ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>{html.escape(title)}</title>
 <style>{CSS}</style>
 </head>
 <body>
 <header>
-  <div class="hd"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p></div>
+  <div class="hd"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p><button type="button" id="reload" hidden aria-label="最新の結果に更新">↻ 更新</button></div>
   <nav>{nav}</nav>
 </header>
 <main>
@@ -738,5 +765,6 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 <footer>{html.escape(footer)}</footer>
 <script type="application/json" id="stock-data">{data}</script>
 <script>{JS}</script>
+<script>{APP_JS}</script>
 </body>
 </html>"""
