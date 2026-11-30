@@ -4,6 +4,7 @@ Minervini Trend Template Screener
 マーク・ミネルヴィニのトレンドテンプレートを用いた米国株スクリーニング
 """
 
+import glob
 import io
 import os
 import time
@@ -14,6 +15,9 @@ from urllib.request import urlopen
 import numpy as np
 import pandas as pd
 import yfinance as yf
+
+import report_html as rh
+import sector_data
 
 logging.basicConfig(
     level=logging.INFO,
@@ -237,151 +241,94 @@ def screen_ticker(symbol: str, close: pd.Series, rs_rank: float) -> dict | None:
 
 
 # ─────────────────────────────────────────────────────────────
-# 5. モバイル対応 HTML レポート生成
+# 5. HTML レポート生成（カード + ミニチャート / 表）
 # ─────────────────────────────────────────────────────────────
 
-def generate_html(df: pd.DataFrame, run_dt: str) -> str:
+def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
+    """date_str より前の直近のスクリーニング結果の銘柄集合（NEW 判定用）。無ければ None"""
+    files = sorted(glob.glob(os.path.join(results_dir, "screening_[0-9]*.csv")))
+    files = [f for f in files if os.path.basename(f)[10:18] < date_str]
+    if not files:
+        return None
+    try:
+        return set(pd.read_csv(files[-1], usecols=["Ticker"])["Ticker"].astype(str))
+    except Exception as exc:
+        log.warning(f"前回結果を読めません ({files[-1]}): {exc}")
+        return None
+
+
+def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
+                  prev: set | None = None, mkt_date: str = "") -> str:
     """
-    GitHub Pages でスマホ表示できるダークテーマ HTML を生成。
-    列ヘッダーをタップするとソートできる。
+    GitHub Pages 用のダークテーマ HTML。
+    カード表示（ミニチャート付き）と表表示を切り替えられる。
     """
-    count = len(df)
-    rs90  = int((df["RS_Rank"] >= 90).sum()) if count else 0
-    avg_rs = f"{df['RS_Rank'].mean():.1f}" if count else "—"
-    max_rs = f"{df['RS_Rank'].max():.0f}" if count else "—"
+    close_map = close_map or {}
+    count  = len(df)
+    rs90   = int((df["RS_Rank"] >= 90).sum()) if count else 0
+    near5  = int((df["Pct_From_52W_High"] >= -5).sum()) if count else 0
 
-    if count == 0:
-        body_rows = (
-            '<tr><td colspan="5" class="empty">'
-            "本日は条件を満たす銘柄がありませんでした"
-            "</td></tr>"
-        )
-    else:
-        parts = []
-        for _, r in df.iterrows():
-            rs    = r["RS_Rank"]
-            rscls = "rs-hi" if rs >= 90 else "rs-mid" if rs >= 85 else ""
-            company = str(r.get("Company", ""))
-            company = company[:30] if company != "nan" else ""
-            tv_url = f"https://www.tradingview.com/chart/?symbol={r['Ticker']}"
-            parts.append(
-                f'<tr>'
-                f'<td class="tk"><a href="{tv_url}" target="_blank" rel="noopener">{r["Ticker"]}</a></td>'
-                f'<td class="nm">{company}</td>'
-                f'<td class="nu">${r["Price"]:,.2f}</td>'
-                f'<td class="nu {rscls}">{rs:.1f}</td>'
-                f'<td class="nu neg">{r["Pct_From_52W_High"]:.1f}%</td>'
-                f'</tr>'
-            )
-        body_rows = "\n".join(parts)
+    rows = []
+    for _, r in df.iterrows():
+        t = str(r["Ticker"])
+        close = close_map.get(t)
+        rows.append({
+            "t":  t,
+            "n":  rh.clean_company(r.get("Company", "")),
+            "s":  r.get("Sector") if isinstance(r.get("Sector"), str) else rh.UNKNOWN,
+            "i":  r.get("Industry") if isinstance(r.get("Industry"), str) else "",
+            "p":  rh._num(r["Price"]),
+            "d":  rh.day_change(close),
+            "rs": rh._num(r["RS_Rank"], 1),
+            "h":  rh._num(r["Pct_From_52W_High"], 1),
+            "new": bool(prev is not None and t not in prev),
+            "ch": rh.chart_payload(close),
+        })
 
-    return f"""<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minervini Screener | {run_dt}</title>
-<style>
-:root{{
-  --bg:#0d1117;--s:#161b22;--b:#30363d;
-  --t:#e6edf3;--m:#8b949e;
-  --g:#22c55e;--y:#eab308;--r:#ef4444;--p:#a78bfa
-}}
-*{{box-sizing:border-box;margin:0;padding:0}}
-body{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-      background:var(--bg);color:var(--t);font-size:14px;line-height:1.5}}
-/* ── ヘッダー ── */
-header{{background:var(--s);border-bottom:1px solid var(--b);
-        padding:.85rem 1.2rem;position:sticky;top:0;z-index:20}}
-header h1{{font-size:1rem;font-weight:700;color:var(--p)}}
-header p{{font-size:.7rem;color:var(--m);margin-top:.15rem}}
-/* ── KPI カード ── */
-.kpi{{display:flex;gap:.7rem;padding:.85rem 1.2rem;
-      overflow-x:auto;border-bottom:1px solid var(--b);
-      -webkit-overflow-scrolling:touch}}
-.card{{background:var(--s);border:1px solid var(--b);border-radius:.6rem;
-       padding:.55rem 1rem;flex-shrink:0;min-width:90px;text-align:center}}
-.cv{{font-size:1.5rem;font-weight:800;color:var(--p)}}
-.cl{{font-size:.62rem;color:var(--m);margin-top:.1rem;white-space:nowrap}}
-/* ── テーブル ── */
-.wrap{{overflow-x:auto;padding:.8rem;-webkit-overflow-scrolling:touch}}
-table{{width:100%;border-collapse:collapse;min-width:420px}}
-thead th{{background:var(--s);color:var(--m);font-size:.63rem;font-weight:600;
-          letter-spacing:.07em;text-transform:uppercase;
-          padding:.5rem .7rem;border-bottom:1px solid var(--b);
-          white-space:nowrap;cursor:pointer;user-select:none}}
-thead th:hover{{color:var(--t)}}
-tbody tr:hover td{{background:#ffffff0a}}
-td{{padding:.5rem .7rem;border-bottom:1px solid #21262d;vertical-align:middle}}
-.tk{{font-weight:700;color:var(--p);font-size:.9rem;white-space:nowrap}}
-.tk a{{color:inherit;text-decoration:none}}
-.tk a:hover{{text-decoration:underline}}
-.nm{{color:var(--m);font-size:.75rem;max-width:150px;
-     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.nu{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
-.rs-hi{{color:var(--g);font-weight:700}}
-.rs-mid{{color:var(--y)}}
-.neg{{color:#f87171}}
-.empty{{text-align:center;padding:3rem;color:var(--m);font-size:.85rem}}
-/* ── フッター ── */
-footer{{text-align:center;color:var(--m);font-size:.65rem;padding:2rem 1rem}}
-/* ── スマホ: 会社名列を非表示 ── */
-@media(max-width:480px){{
-  .nm{{display:none}}
-  .cv{{font-size:1.2rem}}
-}}
-</style>
-</head>
-<body>
-<header>
-  <h1>📈 Minervini Trend Template Screener</h1>
-  <p>集計: {run_dt} &nbsp;|&nbsp; データ: yfinance / Nasdaq</p>
-</header>
+    kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if prev is not None else "")]
+    if prev is not None:
+        kpis.append((sum(1 for x in rows if x["new"]), "新規通過（前回比）"))
+    kpis += [
+        (rs90,  "RS 90以上"),
+        (near5, "高値から5%以内"),
+    ]
 
-<div class="kpi">
-  <div class="card"><div class="cv">{count}</div><div class="cl">通過銘柄</div></div>
-  <div class="card"><div class="cv">{max_rs}</div><div class="cl">最高RSランク</div></div>
-  <div class="card"><div class="cv">{avg_rs}</div><div class="cl">平均RSランク</div></div>
-  <div class="card"><div class="cv">{rs90}</div><div class="cl">RS90以上</div></div>
-</div>
+    cfg = {
+        "cols": [
+            {"k": "t",  "label": "Ticker",   "type": "ticker"},
+            {"k": "n",  "label": "会社名",   "type": "name", "hm": True},
+            {"k": "s",  "label": "セクター", "type": "sector", "hm": True},
+            {"k": "p",  "label": "株価",     "type": "price", "num": True},
+            {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
+            {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
+            {"k": "h",  "label": "高値比",   "type": "high",  "num": True},
+        ],
+        "card":  ["rs", "h"],
+        "sorts": [
+            ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
+            ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
+            ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
+        ],
+        "sort": "rs", "dir": "desc",
+        "filters": [
+            {"id": "rs90", "k": "rs",  "min": 90, "label": "RS 90以上"},
+            {"id": "h5",   "k": "h",   "min": -5, "label": "高値から5%以内"},
+            {"id": "p10",  "k": "p",   "min": 10, "label": "株価 $10以上"},
+        ] + ([{"id": "new", "k": "new", "flag": True, "label": "NEWのみ"}] if prev is not None else []),
+    }
 
-<div class="wrap">
-<table id="tbl">
-<thead>
-  <tr>
-    <th onclick="srt(0)">Ticker ↕</th>
-    <th onclick="srt(1)">会社名</th>
-    <th onclick="srt(2)" style="text-align:right">株価 ↕</th>
-    <th onclick="srt(3)" style="text-align:right">RSランク ↕</th>
-    <th onclick="srt(4)" style="text-align:right">高値比 ↕</th>
-  </tr>
-</thead>
-<tbody>
-{body_rows}
-</tbody>
-</table>
-</div>
-
-<footer>Minervini Trend Template Screener — 自動生成レポート</footer>
-
-<script>
-var dir={{}};
-function srt(c){{
-  var tb=document.querySelector('#tbl tbody');
-  var rs=[].slice.call(tb.rows);
-  var asc=!dir[c]; dir={{}}; dir[c]=asc;
-  rs.sort(function(a,b){{
-    var av=a.cells[c].textContent.replace(/[$%,\\s]/g,'');
-    var bv=b.cells[c].textContent.replace(/[$%,\\s]/g,'');
-    var an=parseFloat(av), bn=parseFloat(bv);
-    if(!isNaN(an)&&!isNaN(bn)) return asc?an-bn:bn-an;
-    return asc?av.localeCompare(bv,'ja'):bv.localeCompare(av,'ja');
-  }});
-  rs.forEach(function(r){{tb.appendChild(r);}});
-}}
-</script>
-</body>
-</html>"""
+    return rh.render_page(
+        page="index.html",
+        title="Minervini Trend Template Screener",
+        run_dt=run_dt,
+        mkt_date=mkt_date,
+        kpis=kpis,
+        rows=rows,
+        cfg=cfg,
+        list_title="トレンドテンプレート通過銘柄",
+        list_note="8条件すべてを満たす銘柄（RSランク80以上）",
+        footer="Minervini Trend Template Screener — 自動生成レポート",
+    )
 
 
 # ─────────────────────────────────────────────────────────────
@@ -389,7 +336,7 @@ function srt(c){{
 # ─────────────────────────────────────────────────────────────
 
 def main():
-    run_dt   = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    run_dt   = rh.now_jst()
     date_str = datetime.utcnow().strftime("%Y%m%d")
 
     # ── 1. ティッカー取得 ────────────────────────────────────
@@ -418,11 +365,20 @@ def main():
             row["Company"] = name_map.get(sym, "")
             results.append(row)
 
+    # ── セクター / 業種（キャッシュ共有: results/sector_cache.json）──
+    if results:
+        cache      = sector_data.load_cache()
+        sector_map = sector_data.fetch_sectors([r["Ticker"] for r in results], cache)
+        sector_data.save_cache(cache)
+        for r in results:
+            r["Sector"], r["Industry"] = sector_map[r["Ticker"]]
+
     # ── 結果 DataFrame 整形 ──────────────────────────────────
+    # 既存列の並びは変えず、Sector / Industry は末尾に追加（CSV 利用側の互換性維持）
     cols = [
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
-        "52W_High", "52W_Low",
+        "52W_High", "52W_Low", "Sector", "Industry",
     ]
     df = (
         pd.DataFrame(results, columns=cols)
@@ -437,6 +393,9 @@ def main():
     os.makedirs("results", exist_ok=True)
     os.makedirs("docs",    exist_ok=True)
 
+    # 前回の通過銘柄（NEW バッジ用）は今回の CSV を書く前に読む
+    prev = previous_tickers(date_str)
+
     # CSV（日付付き + 最新版）
     csv_path = f"results/screening_{date_str}.csv"
     df.to_csv(csv_path,            index=False)
@@ -444,7 +403,8 @@ def main():
     log.info(f"CSV 保存: {csv_path}")
 
     # HTML（GitHub Pages でスマホ表示）
-    html = generate_html(df, run_dt)
+    html = generate_html(df, run_dt, close_map=close_map, prev=prev,
+                         mkt_date=rh.market_date(close_map))
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")
