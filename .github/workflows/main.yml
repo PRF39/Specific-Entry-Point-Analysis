@@ -38,6 +38,19 @@ jobs:
       - name: Run new highs sector analysis
         run: python new_highs_sector.py
 
+      # ── 90日より古い日付付きCSVを削除 (Git履歴からは復元可能) ──
+      - name: Remove dated CSVs older than 90 days
+        run: |
+          cutoff=$(date -u -d '90 days ago' +'%Y%m%d')
+          for f in results/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].csv; do
+            [ -e "$f" ] || continue
+            d=$(basename "$f" .csv | grep -oE '[0-9]{8}$')
+            if [ "$d" -lt "$cutoff" ]; then
+              echo "delete: $f"
+              rm "$f"
+            fi
+          done
+
       # ── 結果を自動コミット & プッシュ ────────────────────────
       - name: Commit and push results
         run: |
