@@ -33,6 +33,10 @@ log = logging.getLogger(__name__)
 
 MIN_BARS       = 253        # C252 の計算に最低限必要なバー数
 
+# RS 線（株価 ÷ S&P500）の新高値
+RS_LINE_BENCH  = "^GSPC"
+RS_LINE_DAYS   = 252        # 52 週
+
 # 流動性フィルタ（ミネルヴィニは低位株・出来高の少ない銘柄を避ける）
 MIN_PRICE      = 10.0       # 株価 $10 以上
 MIN_AVG_VOLUME = 200_000    # 50日平均出来高 20 万株以上
@@ -213,6 +217,42 @@ def vcp_columns(close: pd.Series, high, low, volume) -> dict:
     }
 
 
+# CSV に追加する RS 線の列
+RS_LINE_COLUMNS = ["RS_Line_New_High", "RS_Line_Lead", "RS_Line_Pct_From_High"]
+
+
+def rs_line(close: pd.Series, bench: pd.Series | None, days: int = RS_LINE_DAYS) -> dict:
+    """
+    RS 線（株価 ÷ S&P500）の 52 週新高値。
+      RS_Line_New_High       今日の RS 線が直近 52 週の最高値
+      RS_Line_Lead           RS 線は新高値なのに、株価はまだ 52 週高値を更新していない（ブレイク前の先行サイン）
+      RS_Line_Pct_From_High  RS 線の 52 週高値からの位置（%、0 = 新高値）
+    """
+    empty = {c: None for c in RS_LINE_COLUMNS}
+    if bench is None or close is None or len(close) < days:
+        return empty
+    b = bench.reindex(close.index).ffill()
+    rs = (close / b).dropna()
+    if len(rs) < days or rs.iloc[-1] <= 0:
+        return empty
+    w, cw = rs.iloc[-days:], close.iloc[-days:]
+    hi = float(w.max())
+    at_high = float(rs.iloc[-1]) >= hi * (1 - 1e-9)
+    price_high = float(cw.iloc[-1]) >= float(cw.max()) * (1 - 1e-9)
+    return {
+        "RS_Line_New_High":      bool(at_high),
+        "RS_Line_Lead":          bool(at_high and not price_high),
+        "RS_Line_Pct_From_High": round((float(rs.iloc[-1]) / hi - 1) * 100, 1),
+    }
+
+
+def _flag(v) -> bool:
+    """CSV から読んだ True / False（文字列・NaN も含む）を bool に"""
+    if isinstance(v, str):
+        return v.strip().lower() == "true"
+    return bool(v) if v is not None and v == v else False
+
+
 def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
     """直近の過去結果の銘柄集合（互換用）。無ければ None"""
     past = past_passes(date_str, results_dir)
@@ -225,7 +265,7 @@ def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
 
 VCP_NOTE = f"""
 <details class="vcp-note">
-  <summary>VCP（買い場）自動判定の基準</summary>
+  <summary>VCP（買い場）・RS線の判定基準</summary>
   <ul>
     <li><b>期</b> ベース期間 {vcp.MIN_BASE_DAYS // 5} 週間以上、収縮 {vcp.MIN_CONTRACTIONS} 回以上
       （ベースの始点は直近1年の最高値。最も深い収縮から右側を数える）</li>
@@ -239,6 +279,9 @@ VCP_NOTE = f"""
   <p><span class="vb vs3">ブレイク待ち</span> 4条件を満たし、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 以内。場中にピボットを抜けたら買い候補</p>
   <p><span class="vb vs2">出来高不足のブレイク</span> ピボットを抜けたが出来高が足りない（だましに注意）
      ・ <span class="vb vs1">VCP形成中</span> 4条件は満たすが、ピボットまで {vcp.NEAR_PIVOT_PCT:.0f}% 超</p>
+  <p><span class="rlb rl2">RS線 先行</span> RS線（株価 ÷ S&amp;P500）が52週の新高値なのに、株価はまだ52週高値を更新していない。
+     市場より強い状態が続いている、ブレイク前の先行サイン
+     ・ <span class="rlb rl1">RS線 新高値</span> RS線が52週の新高値（株価も新高値）</p>
   <p class="mu">日足の高値・安値・出来高から機械的に判定した目安です。形がいびつなチャートは見落とし・誤検出があるので、
      最終判断は TradingView のチャートで確認してください。</p>
 </details>
@@ -271,6 +314,19 @@ def _vcp_fields(r) -> dict:
         "bv": rh._num(r.get("Breakout_Vol_Pct"), 0),
         "ck": ck,
         "cn": n_ok if ck else None,
+    }
+
+
+def _rs_line_fields(r) -> dict:
+    """CSV の RS 線の列 → HTML 用の値"""
+    rlh, rll = _flag(r.get("RS_Line_New_High")), _flag(r.get("RS_Line_Lead"))
+    rlp = rh._num(r.get("RS_Line_Pct_From_High"), 1)
+    return {
+        "rlh": rlh,
+        "rll": rll,
+        "rlp": rlp,
+        # 並べ替えキー: 先行 → 新高値 → RS 線の高値に近い順
+        "rk":  None if rlp is None else (200 if rll else 100 if rlh else 0) + rlp,
     }
 
 
@@ -307,8 +363,10 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "sk":  pass_streak(t, past) if has_past else None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
-        }, **_vcp_fields(r)))
+        }, **_vcp_fields(r), **_rs_line_fields(r)))
     n_bo   = sum(1 for x in rows if x["vs"] == vcp.BREAKOUT)
+    n_rlh  = sum(1 for x in rows if x["rlh"])
+    n_rll  = sum(1 for x in rows if x["rll"])
     n_near = sum(1 for x in rows if x["vs"] == vcp.NEAR)
 
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
@@ -317,6 +375,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     kpis += [
         (n_bo,   "本日ブレイク（VCP）"),
         (n_near, "ブレイク待ち（VCP）"),
+        (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else ""),
         (rs90,   "RS 90以上"),
         (near5,  "高値から5%以内"),
     ]
@@ -329,6 +388,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
         {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
         {"k": "h",  "label": "高値比",   "type": "high",  "num": True},
+        {"k": "rk", "label": "RS線",     "type": "rsline", "num": True},
         # VCP（買い場）の自動判定
         {"k": "vk", "label": "VCP",      "type": "vcp",   "num": True},
         {"k": "pp", "label": "ピボットまで", "short": "ピボット", "type": "pivot", "num": True},
@@ -340,6 +400,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     ]
     sorts = [
         ["vk", "買い場に近い順（VCP）", "desc"],
+        ["rk", "RS線 新高値（先行を優先）", "desc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
@@ -347,6 +408,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     filters = [
         {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "ブレイク待ち・本日ブレイク"},
         {"id": "vcp1", "k": "vs", "min": vcp.FORMING, "label": "VCPの形あり"},
+        {"id": "rll",  "k": "rll", "flag": True, "label": "RS線 先行"},
+        {"id": "rlh",  "k": "rlh", "flag": True, "label": "RS線 新高値"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
     ]
@@ -401,6 +464,9 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
 
     # ── スクリーニング（8 条件 → 流動性フィルタ）──────────────
     log.info("トレンドテンプレートでスクリーニング中...")
+    bench = md.index_close.get(RS_LINE_BENCH)
+    if bench is None:
+        log.warning("S&P500 を取得できなかったため、RS 線の判定を省略します")
     results, illiquid = [], 0
     for sym, close in close_map.items():
         rs_rank = rs_ranks.get(sym)
@@ -416,6 +482,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
         row["Company"] = name_map.get(sym, "")
         row["Avg_Volume_50"] = int(avg_vol)
         row.update(vcp_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
+        row.update(rs_line(close, bench))
         results.append(row)
     log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
     n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "near_pivot"))
@@ -435,7 +502,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
-        *VCP_COLUMNS,
+        *VCP_COLUMNS, *RS_LINE_COLUMNS,
     ]
     df = (
         pd.DataFrame(results, columns=cols)

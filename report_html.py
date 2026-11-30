@@ -212,6 +212,11 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .vs3{background:rgba(56,189,248,.18);color:var(--pv);border:1px solid rgba(56,189,248,.5)}
 .vs2{background:rgba(234,179,8,.15);color:var(--y)}
 .vs1{background:var(--s2);color:var(--m)}
+.rlb{display:inline-block;font-size:.58rem;font-weight:700;border-radius:.25rem;padding:0 .3rem;white-space:nowrap}
+.rl2{background:#f472b6;color:#0d1117}
+.rl1{background:rgba(244,114,182,.16);color:#f472b6;border:1px solid rgba(244,114,182,.45)}
+.c-ch .c-tl{position:absolute;top:1px;left:2px;display:flex;align-items:center;gap:3px}
+.c-ch .c-tl .lb{position:static}
 .c-vcp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
 .ckx i{font-style:normal;font-size:.62rem;display:inline-block;width:1.25em;text-align:center;border-radius:.2rem;margin-right:2px}
 .ckx i.ok{background:var(--up-bg);color:var(--up)}
@@ -408,7 +413,7 @@ function pts(a){
     s.push((i/(n-1)*100).toFixed(2)+','+(38-a[i]/1023*36).toFixed(2));}
   return s;
 }
-function spark(ch,pv){
+function spark(ch,pv,badge){
   if(!ch||!ch.c)return '<div class="c-ch"></div>';
   var cv=dec(ch.c),c=pts(cv),up=cv[cv.length-1]>=cv[0];
   var col=up?'var(--up)':'var(--dn)';
@@ -422,11 +427,17 @@ function spark(ch,pv){
     var py=Math.max(1,Math.min(39,38-(pv-ch.lo)/(ch.hi-ch.lo)*36)).toFixed(2);
     svg+='<line x1="0" x2="100" y1="'+py+'" y2="'+py+'" stroke="var(--pv)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>';}
   svg+='</svg>';
-  return '<div class="c-ch">'+svg+'<span class="lb h num">'+fmt('price',ch.hi)+'</span><span class="lb l num">'+fmt('price',ch.lo)+'</span></div>';
+  // RS 線バッジは左上の高値ラベルの隣（上昇銘柄は左上が空きやすい）
+  return '<div class="c-ch">'+svg+'<span class="c-tl"><span class="lb num">'+fmt('price',ch.hi)+'</span>'+(badge||'')+'</span>'
+    +'<span class="lb l num">'+fmt('price',ch.lo)+'</span></div>';
 }
 
 function vbadge(r){
   return r.vs>0&&CFG.vcp?'<span class="vb vs'+r.vs+'">'+esc(CFG.vcp[r.vs])+'</span>':'';
+}
+function rlbadge(r){
+  return r.rll?'<span class="rlb rl2" title="RS線（株価÷S&P500）が52週新高値。株価はまだ高値更新前">RS線 先行</span>'
+    :r.rlh?'<span class="rlb rl1" title="RS線（株価÷S&P500）が52週新高値">RS線 新高値</span>':'';
 }
 function vcpLine(r){
   if(!(r.vs>0))return '';
@@ -449,7 +460,7 @@ function card(r){
     +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch,r.vs>0?r.pv:null)+vcpLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r))+vcpLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -457,6 +468,7 @@ function cell(c,r){
   if(c.type==='ticker')return '<td class="tk '+cl+'"><a href="'+TV+encodeURIComponent(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>'+(r.new?' <span class="badge">新規</span>':'')+'</td>';
   if(c.type==='name')return '<td class="nm '+cl+'" title="'+esc(v)+'">'+esc(v)+'</td>';
   if(c.type==='sector')return '<td class="sc '+cl+'" title="'+esc(r.i||'')+'">'+esc(fmt('sector',v))+'</td>';
+  if(c.type==='rsline')return '<td class="'+cl+'">'+(rlbadge(r)||'<span class="mu">'+esc(r.rlp==null?'—':r.rlp.toFixed(1)+'%')+'</span>')+'</td>';
   if(c.type==='vcp')return '<td class="'+cl+'">'+(vbadge(r)||'<span class="mu">—</span>')+'</td>';
   if(c.type==='checks')return '<td class="ckx '+(c.hm?'hm':'')+'">'+checks(r.ck)+'</td>';
   if(c.type==='pivot')return '<td class="'+cl+(r.vs>0?tone('pivot',v):'mu')+'">'+esc(fmt('pivot',v))+'</td>';

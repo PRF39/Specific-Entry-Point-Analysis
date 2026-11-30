@@ -40,7 +40,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # ── VCP 判定のテスト（ネットワーク不要・数秒）。壊れていたら分析の前に止める ──
+      # ── VCP 判定・RS 線のテスト（ネットワーク不要・数秒）。壊れていたら分析の前に止める ──
       - name: Run offline tests
         run: python test_vcp.py
 

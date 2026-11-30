@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-vcp.py のテスト（ネットワーク不要・合成データ）
+vcp.py と RS 線（screening.rs_line）のテスト（ネットワーク不要・合成データ）
 
     python test_vcp.py
 
@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 import vcp
+from screening import rs_line
 
 
 def _path(points):
@@ -87,6 +88,25 @@ def main():
     # 6. CSV 用の文字列
     ok &= check("checks_str", vcp.checks_str({"period": True, "shrink": False, "dryup": True,
                                                "depth": True, "volume": None}) == "1011-")
+
+    # 7. RS 線（株価 ÷ S&P500）
+    idx = pd.bdate_range("2024-01-01", periods=300)
+    up = pd.Series(np.linspace(50, 100, 300), index=idx)
+    flat = pd.Series(100.0, index=idx)
+    r = rs_line(up, flat)
+    ok &= check("株価も RS 線も新高値 → 新高値（先行ではない）",
+                r["RS_Line_New_High"] and not r["RS_Line_Lead"], str(r))
+
+    # 株価は高値 100 から 95 に下げたが、指数はそれ以上に下げた → RS 線だけ新高値（先行）
+    px = pd.Series(list(np.linspace(50, 100, 280)) + list(np.linspace(100, 95, 20)), index=idx)
+    bench = pd.Series([100.0] * 280 + list(np.linspace(100, 85, 20)), index=idx)
+    r = rs_line(px, bench)
+    ok &= check("RS 線だけ新高値 → 先行", r["RS_Line_New_High"] and r["RS_Line_Lead"], str(r))
+
+    r = rs_line(px, flat)
+    ok &= check("RS 線が高値から下げている → 該当なし",
+                not r["RS_Line_New_High"] and r["RS_Line_Pct_From_High"] < 0, str(r))
+    ok &= check("指数が無ければ空", rs_line(px, None)["RS_Line_New_High"] is None)
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1
