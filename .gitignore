@@ -6,6 +6,9 @@ __pycache__/
 venv/
 env/
 
+# VCP 検証のブレイク一覧（数 MB。Actions の Artifacts から取得する）
+results/backtest_vcp_events.csv
+
 # テスト生成ファイル（本番実行分は除く）
 results/test_output.csv
 docs/test_report.html

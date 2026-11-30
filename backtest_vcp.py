@@ -65,11 +65,26 @@ def load_prices(period: str, limit: int | None, cache: str | None) -> dict:
         tickers = sorted(random.sample(tickers, min(limit, len(tickers))))
     market_data.PERIOD = period
     close, volume, high, low = market_data.fetch_prices(tickers, min_bars=MIN_HISTORY + HOLD_DAYS)
-    data = {"close": close, "volume": volume, "high": high, "low": low, "period": period}
+    data = {"close": close, "volume": volume, "high": high, "low": low, "period": period,
+            "spx": _fetch_spx(period)}
     if cache:
         with open(cache, "wb") as f:
             pickle.dump(data, f)
     return data
+
+
+def _fetch_spx(period: str) -> pd.Series | None:
+    """地合いの判定用に S&P500 を取得"""
+    market_data.PERIOD = period
+    return market_data.fetch_indexes().get("^GSPC")
+
+
+def market_regime(spx: pd.Series | None) -> pd.Series | None:
+    """S&P500 が 200 日線より上 かつ 200 日線が上向き（1 か月前より上）なら True"""
+    if spx is None:
+        return None
+    ma200 = spx.rolling(200).mean()
+    return (spx > ma200) & (ma200 > ma200.shift(20))
 
 
 def trend_template_mask(close: pd.DataFrame, volume: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -109,8 +124,17 @@ def outcome(c: np.ndarray, h: np.ndarray, l: np.ndarray, t: int) -> dict | None:
     return {"result": round((c[t + HOLD_DAYS] / entry - 1) * 100, 2), "exit": "time", "days": HOLD_DAYS}
 
 
+def _ratio(v: np.ndarray, a: int, b: int, avg: float) -> float | None:
+    """v[a:b] の平均出来高 ÷ 50 日平均"""
+    return round(float(v[a:b].mean()) / avg, 3) if avg and b > a else None
+
+
 def find_breakouts(data: dict, ok: pd.DataFrame, rank: pd.DataFrame) -> pd.DataFrame:
     rows = []
+    spx = data.get("spx")
+    if spx is None:
+        spx = _fetch_spx(data.get("period", "5y"))
+    regime = market_regime(spx)
     tickers = list(data["close"])
     for j, t in enumerate(tickers):
         if j % 500 == 0:
@@ -122,6 +146,9 @@ def find_breakouts(data: dict, ok: pd.DataFrame, rank: pd.DataFrame) -> pd.DataF
         v = data["volume"][t].reindex(cs.index).fillna(0).to_numpy("float64")
         mask = ok[t].reindex(cs.index).fillna(False).to_numpy(bool)
         rk = rank[t].reindex(cs.index).to_numpy("float64")
+        bull = (regime.reindex(cs.index).ffill().fillna(False).to_numpy(bool)
+                if regime is not None else np.zeros(len(cs), bool))
+        hi252 = cs.rolling(252).max().to_numpy("float64")
         last = -10**9
         for i in range(MIN_HISTORY, len(c) - HOLD_DAYS):
             # ピボットは前日の終値以上なので、ブレイクは必ず上昇した日
@@ -143,6 +170,14 @@ def find_breakouts(data: dict, ok: pd.DataFrame, rank: pd.DataFrame) -> pd.DataF
                 "vol_ratio": round(float(v[i]) / b.avg_vol, 3),
                 "pivot_pct": round((c[i] / b.pivot - 1) * 100, 2),
                 "rs_rank": round(float(rk[i]), 1) if rk[i] == rk[i] else None,
+                # しきい値の比較用（出来高枯渇の別の測り方・右側の締まり・地合いなど）
+                "dry3": _ratio(v, i - 3, i, b.avg_vol),
+                "dry10": _ratio(v, i - 10, i, b.avg_vol),
+                "drymin": round(min(float(v[j - 5:j].mean()) for j in range(i - 10, i + 1)) / b.avg_vol, 3),
+                "tight10": round((h[i - 10:i].max() - l[i - 10:i].min()) / c[i - 1] * 100, 2),
+                "from_hi": round((c[i] / hi252[i] - 1) * 100, 2) if hi252[i] == hi252[i] else None,
+                "bull": bool(bull[i]),
+                "fwd20": round((c[i + 20] / c[i] - 1) * 100, 2),
                 **res,
             })
     return pd.DataFrame(rows)
@@ -188,15 +223,16 @@ def rules(ev: pd.DataFrame) -> list[tuple[str, pd.Series]]:
     vol = lambda x: ev["vol_ratio"] >= x                  # noqa: E731
     shape = period & shrink & depth
     cur = shape & dry(vcp.DRYUP_RATIO) & vol(vcp.BREAKOUT_VOL)
+    bull = ev["bull"] if "bull" in ev else pd.Series(False, index=ev.index)
     return [
         ("ピボット上抜けすべて（ベースの条件なし）", pd.Series(True, index=ev.index)),
         ("形だけ（期・収・深）", shape),
-        (f"★現在の基準（期・収・深・枯{vcp.DRYUP_RATIO:.0%}・出{vcp.BREAKOUT_VOL:.1f}倍）", cur),
-        ("現在の基準で 枯 を 70% に", shape & dry(0.70) & vol(vcp.BREAKOUT_VOL)),
-        ("現在の基準で 枯 を 80% に", shape & dry(0.80) & vol(vcp.BREAKOUT_VOL)),
+        (f"★現在の基準（期・収・深・枯{vcp.DRYUP_DAYS}日{vcp.DRYUP_RATIO:.0%}・出{vcp.BREAKOUT_VOL:.1f}倍）", cur),
+        ("現在の基準で 枯 を 60% に（厳しく）", shape & dry(0.60) & vol(vcp.BREAKOUT_VOL)),
         ("現在の基準から 枯 を外す", shape & vol(vcp.BREAKOUT_VOL)),
-        ("現在の基準で 出 を 1.0 倍に", shape & dry(vcp.DRYUP_RATIO) & vol(1.0)),
+        ("現在の基準で 出 を 1.4 倍に（厳しく）", shape & dry(vcp.DRYUP_RATIO) & vol(1.4)),
         ("現在の基準から 出 を外す", shape & dry(vcp.DRYUP_RATIO)),
+        ("現在の基準 ＋ 地合い良好（S&P500 が上向きの 200 日線より上）", cur & bull),
         ("現在の基準 ＋ RS 90 以上", cur & (ev["rs_rank"] >= 90)),
         ("現在の基準 ＋ ピボット +3% 以内で買えた", cur & (ev["pivot_pct"] <= 3)),
     ]

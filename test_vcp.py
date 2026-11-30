@@ -91,7 +91,7 @@ def main():
 
     # 3. 出来高不足のブレイク
     c, v = base_series()
-    r = vcp.analyze(*make(c + [pivot * 1.02], v + [1_000_000]))
+    r = vcp.analyze(*make(c + [pivot * 1.02], v + [700_000]))
     ok &= check("出来高不足のブレイク", r and r["status"] == vcp.LOWVOL_BREAKOUT, str(r))
 
     # 4. 出来高が枯れていなければブレイク待ちにならない

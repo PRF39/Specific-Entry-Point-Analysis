@@ -1,13 +1,13 @@
 name: VCP Backtest
 
 # VCP 判定の検証（過去データでの答え合わせ）。Actions タブから手動で実行する。
-# 結果は実行ページの Summary と results/backtest_vcp.md に出る。
+# 結果は実行ページの Summary と results/backtest_vcp.md に出る（ブレイク一覧の CSV は Artifacts）。
 on:
   workflow_dispatch:
     inputs:
       period:
-        description: "株価の取得期間（例: 5y, 3y, 10y）"
-        default: "5y"
+        description: "株価の取得期間（例: 10y, 5y, 3y）"
+        default: "10y"
         required: true
 
 permissions:
@@ -36,11 +36,18 @@ jobs:
       - name: Run backtest
         run: python backtest_vcp.py --period "${{ inputs.period }}"
 
+      # ブレイク 1 件ずつの一覧は大きい（数 MB）のでコミットせず、実行ページからダウンロードできるようにする
+      - name: Upload events CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-vcp-events
+          path: results/backtest_vcp_events.csv
+
       - name: Commit results
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add results/backtest_vcp.md results/backtest_vcp_events.csv
+          git add results/backtest_vcp.md
           git diff --staged --quiet && exit 0
           git commit -m "auto: VCP backtest $(date -u +'%Y-%m-%d')"
           for i in 1 2 3; do
