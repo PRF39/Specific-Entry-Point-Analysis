@@ -27,6 +27,13 @@ PUSH_URL   = "https://api.line.me/v2/bot/message/push"
 MAX_ROWS   = 12      # 1 グループに載せる最大銘柄数
 MAX_CHARS  = 4800    # LINE のテキストは 5000 文字まで
 
+BREADTH_CSV = "results/market_breadth.csv"
+REGIME_TEXT = {
+    "good":    "地合い ◎良好（買い向き）",
+    "caution": "地合い △注意（新規買いは少なめに）",
+    "bad":     "地合い ✕悪い（新規の買いは見送り推奨）",
+}
+
 # 通知するグループ（VCP_Status のキー → 表示）。ブレイク後の「本日 → 直近」は同じグループとして扱う
 GROUPS = [
     ("ブレイク",     "🟢", ("breakout", "recent_breakout")),
@@ -62,6 +69,20 @@ def site_url() -> str:
     return f"https://{owner.lower()}.github.io/{name}/"
 
 
+def regime_line(date: str, path: str = BREADTH_CSV) -> str:
+    """market_breadth.csv に記録した、その日の地合いの判定"""
+    try:
+        df = pd.read_csv(path, dtype={"date": str})
+    except (FileNotFoundError, ValueError):
+        return ""
+    if "regime" not in df.columns:
+        return ""
+    row = df[df["date"] == f"{date[:4]}-{date[4:6]}-{date[6:]}"]
+    if row.empty or not isinstance(row["regime"].iloc[-1], str):
+        return ""
+    return REGIME_TEXT.get(row["regime"].iloc[-1], "")
+
+
 def _line(r, new: bool) -> str:
     t = str(r["Ticker"])
     pp = r.get("Pivot_Pct")
@@ -90,6 +111,9 @@ def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int]:
 
     d = os.path.basename(today_csv)[10:18]
     lines = [f"📈 VCP 買い場 {d[:4]}/{d[4:6]}/{d[6:]}（米国市場の終値）"]
+    rg = regime_line(d, os.path.join(os.path.dirname(today_csv), "market_breadth.csv"))
+    if rg:
+        lines.append(rg)
     n_new = 0
     for name, icon, keys in GROUPS:
         g = df[df["VCP_Status"].isin(keys)].copy()

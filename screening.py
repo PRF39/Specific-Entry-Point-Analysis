@@ -337,7 +337,7 @@ def _rs_line_fields(r) -> dict:
 
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
                   prev: set | None = None, mkt_date: str = "",
-                  past: list[set] | None = None, market: str = "") -> str:
+                  past: list[set] | None = None, market: str = "", badge: str = "") -> str:
     """
     GitHub Pages 用のダークテーマ HTML。
     カード表示（ミニチャート付き）と表表示を切り替えられる。
@@ -437,6 +437,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         rows=rows,
         cfg=cfg,
         market=market,
+        badge=badge,
         before_list=VCP_NOTE,
         list_title="トレンドテンプレート通過銘柄",
         list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
@@ -533,7 +534,8 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
     log.info(f"CSV 保存: {csv_path}")
 
     html = generate_html(df, run_dt, close_map=close_map, mkt_date=mkt_date, past=past,
-                         market=rh.market_html(env, market_env.previous(env)))
+                         market=rh.market_html(env, market_env.previous(env)),
+                         badge=rh.market_badge(env))
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")

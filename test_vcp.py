@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-vcp.py と RS 線（screening.rs_line）のテスト（ネットワーク不要・合成データ）
+vcp.py・RS 線（screening.rs_line）・地合いの判定（market_env.verdict）のテスト（ネットワーク不要・合成データ）
 
     python test_vcp.py
 
@@ -13,6 +13,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+import market_env
 import vcp
 from screening import rs_line
 
@@ -127,6 +128,20 @@ def main():
     ok &= check("RS 線が高値から下げている → 該当なし",
                 not r["RS_Line_New_High"] and r["RS_Line_Pct_From_High"] < 0, str(r))
     ok &= check("指数が無ければ空", rs_line(px, None)["RS_Line_New_High"] is None)
+
+    # 8. 地合いの判定（良好 / 注意 / 悪い）
+    def env(above200=True, rising=True, above50=True, nh=100, nl=20, a200=60.0):
+        return {"indexes": [{"symbol": "^GSPC", "above200": above200, "ma200_rising": rising,
+                             "above50": above50}],
+                "new_highs": nh, "new_lows": nl, "above200_pct": a200}
+    ok &= check("地合い 良好", market_env.verdict(env())["level"] == market_env.GOOD)
+    ok &= check("地合い 悪い（S&P500 が200日線の下）",
+                market_env.verdict(env(above200=False))["level"] == market_env.BAD)
+    ok &= check("地合い 注意（200日線が下向き）",
+                market_env.verdict(env(rising=False))["level"] == market_env.CAUTION)
+    ok &= check("地合い 注意（補助条件が 1 つだけ）",
+                market_env.verdict(env(above50=False, nl=200))["level"] == market_env.CAUTION)
+    ok &= check("指数が無ければ判定しない", market_env.verdict({"indexes": []}) is None)
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

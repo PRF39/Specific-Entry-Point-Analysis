@@ -16,6 +16,8 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+import market_env
+
 JST        = timezone(timedelta(hours=9))
 CHART_DAYS = 126   # ミニチャートの表示期間（約 6 か月）
 _B32       = "0123456789abcdefghijklmnopqrstuv"
@@ -273,6 +275,26 @@ tr.click:hover td{background:rgba(167,139,250,.08)}
 .mk-s{font-size:.68rem;color:var(--m);margin-top:.15rem}
 .mk-big{font-size:1.15rem;font-weight:800}
 .mk-sum{font-size:.75rem;padding:0 1rem .8rem;color:var(--t)}
+/* 地合いの判定（良好 / 注意 / 悪い） */
+#market{scroll-margin-top:90px}
+.rg{--c:var(--m);--bgc:var(--s);margin:0 1rem .7rem;border:1px solid var(--c);border-left-width:6px;border-radius:.6rem;
+    background:var(--bgc);padding:.7rem .9rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.4rem 1.2rem;align-items:center}
+.rg-good{--c:var(--up);--bgc:rgba(34,197,94,.10)}
+.rg-caution{--c:var(--y);--bgc:rgba(234,179,8,.10)}
+.rg-bad{--c:var(--dn);--bgc:rgba(248,113,113,.10)}
+.rg-main{display:flex;align-items:center;gap:.8rem}
+.rg-i{font-size:2.2rem;line-height:1;color:var(--c);font-weight:800;width:2.6rem;text-align:center}
+.rg-t{font-size:1.35rem;font-weight:800;color:var(--c)}
+.rg-d{font-size:.78rem;color:var(--t);margin-top:.1rem}
+.rg-c{list-style:none;font-size:.72rem;display:grid;gap:.12rem}
+.rg-c .ok{color:var(--up)}.rg-c .ng{color:var(--dn)}
+.rg-c .core{font-weight:700}
+.rg-n{grid-column:1/-1;font-size:.64rem;color:var(--m)}
+.rgb{display:inline-block;font-size:.75rem;font-weight:800;padding:.15rem .6rem;border-radius:999px;text-decoration:none;
+     border:1px solid var(--c);color:var(--c);background:var(--bgc);align-self:center}
+.rgb.rg-good{--c:var(--up);--bgc:rgba(34,197,94,.14)}
+.rgb.rg-caution{--c:var(--y);--bgc:rgba(234,179,8,.14)}
+.rgb.rg-bad{--c:var(--dn);--bgc:rgba(248,113,113,.16)}
 
 /* セクター別 新高値数の推移（スモールマルチプル） */
 .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;padding:0 1rem .8rem}
@@ -332,6 +354,10 @@ footer{text-align:center;color:var(--m);font-size:.66rem;padding:1.5rem 1rem 2re
   .mk-s{font-size:.6rem}
   .mk-big{font-size:1rem}
   .mk-sum{padding:0 .6rem .6rem;font-size:.7rem}
+  .rg{margin:0 .6rem .6rem;grid-template-columns:1fr;padding:.6rem .7rem}
+  .rg-i{font-size:1.8rem;width:2rem}
+  .rg-t{font-size:1.15rem}
+  .rgb{font-size:.7rem}
   .tr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .8rem}
   .tp{padding:.4rem .5rem .35rem}
   .tp-n{font-size:.72rem}
@@ -658,6 +684,46 @@ def trend_section(hist: dict | None, lookback: int = 5) -> str:
     )
 
 
+# 地合いの判定の表示（記号 + 文言 + 色。色だけに頼らない）
+REGIME_TEXT = {
+    market_env.GOOD:    ("◎", "良好", "買い向きの地合い。ブレイク銘柄を積極的に検討できる"),
+    market_env.CAUTION: ("△", "注意", "上昇の勢いや市場の広がりが弱い。新規買いは少なめに、損切りは早めに"),
+    market_env.BAD:     ("✕", "悪い", "S&P500 が200日線の下。新規の買いは見送りを推奨"),
+}
+
+
+def market_badge(env: dict | None) -> str:
+    """ヘッダーに常に出す小さな地合いバッジ（タップで地合いの欄へ）"""
+    v = market_env.verdict(env)
+    if not v:
+        return ""
+    icon, label, desc = REGIME_TEXT[v["level"]]
+    return (f'<a class="rgb rg-{v["level"]}" href="#market" title="{html.escape(desc)}">'
+            f'地合い {icon} {label}</a>')
+
+
+def regime_banner(env: dict | None) -> str:
+    """地合いの欄の先頭に出す大きな判定"""
+    v = market_env.verdict(env)
+    if not v:
+        return ""
+    icon, label, desc = REGIME_TEXT[v["level"]]
+    items = "".join(
+        f'<li class="{"ok" if ok else "ng"}{" core" if core else ""}">{"✓" if ok else "✗"} {html.escape(text)}</li>'
+        for text, ok, core in v["checks"]
+    )
+    return (
+        f'<div class="rg rg-{v["level"]}">'
+        f'<div class="rg-main"><span class="rg-i" aria-hidden="true">{icon}</span>'
+        f'<div><div class="rg-t">地合い：{label}</div><div class="rg-d">{html.escape(desc)}</div></div></div>'
+        f'<ul class="rg-c">{items}</ul>'
+        '<p class="rg-n">判定：S&amp;P500 が200日線の下なら「悪い」。200日線の上で200日線が上向き、'
+        'かつ下の3項目のうち2つ以上なら「良好」。それ以外は「注意」。'
+        '過去10年の検証では、S&amp;P500 が上向きの200日線より上のときのブレイクは平均 +0.7%、それ以外は −0.2%。</p>'
+        '</div>'
+    )
+
+
 def market_html(env: dict | None, prev: dict | None = None) -> str:
     """地合い（主要指数の位置関係 + 市場の広がり）。env は market_env.compute() の結果"""
     if not env or not (env.get("indexes") or env.get("universe")):
@@ -707,25 +773,12 @@ def market_html(env: dict | None, prev: dict | None = None) -> str:
         f'{a200_txt}</div>'
     )
 
-    idx = env.get("indexes", [])
-    up200 = sum(1 for ix in idx if ix["above200"])
-    parts = []
-    if idx:
-        if up200 == len(idx):
-            parts.append(f"主要{len(idx)}指数はすべて200日線の上")
-        elif up200 == 0:
-            parts.append(f"主要{len(idx)}指数はすべて200日線の下")
-        else:
-            parts.append(f"主要{len(idx)}指数のうち{up200}つが200日線の上")
-    parts.append(f"新高値が新安値を{'上回る' if net > 0 else '下回る' if net < 0 else '同数'}")
-    summary = "・".join(parts)
-
     return (
         '<section id="market">'
         f'<h2>地合い（市場環境）<span class="note">米国市場 {html.escape(env.get("date", ""))} 終値 ・ '
         '新高値・新安値は52週高値（安値）の1%以内</span></h2>'
+        f'{regime_banner(env)}'
         f'<div class="mk-grid">{"".join(cards)}</div>'
-        f'<p class="mk-sum">{html.escape(summary)}</p>'
         '</section>'
     )
 
@@ -770,7 +823,7 @@ APP_JS = """
 
 def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list,
                 rows: list, cfg: dict, list_title: str, list_note: str = "",
-                before_list: str = "", footer: str = "", market: str = "") -> str:
+                before_list: str = "", footer: str = "", market: str = "", badge: str = "") -> str:
     on = ' class="on"'
     nav = "".join(
         f'<a href="{href}"{on if href == page else ""}>{html.escape(label)}</a>'
@@ -801,7 +854,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 </head>
 <body>
 <header>
-  <div class="hd"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p><button type="button" id="reload" hidden aria-label="最新の結果に更新">↻ 更新</button></div>
+  <div class="hd"><h1>{html.escape(title)}</h1>{badge}<p>{html.escape(sub)}</p><button type="button" id="reload" hidden aria-label="最新の結果に更新">↻ 更新</button></div>
   <nav>{nav}</nav>
 </header>
 <main>

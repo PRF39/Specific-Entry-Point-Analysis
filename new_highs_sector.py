@@ -307,7 +307,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
                   close_map: dict | None = None, name_map: dict | None = None,
                   mkt_date: str = "", hist: dict | None = None,
                   industry_df: pd.DataFrame | None = None, ind_hist: dict | None = None,
-                  market: str = "") -> str:
+                  market: str = "", badge: str = "") -> str:
     close_map = close_map or {}
     name_map  = name_map or {}
     total_near  = len(stocks_df)
@@ -369,6 +369,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         rows=rows,
         cfg=cfg,
         market=market,
+        badge=badge,
         before_list=sections,
         list_title="高値近接銘柄",
         list_note="52週高値から5%以内",
@@ -441,7 +442,8 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
     page_html = generate_html(sector_df, stocks_df, run_dt, close_map=close_map,
                               name_map=name_map, mkt_date=mkt_date, hist=hist,
                               industry_df=industry_df, ind_hist=ind_hist,
-                              market=rh.market_html(env, market_env.previous(env)))
+                              market=rh.market_html(env, market_env.previous(env)),
+                              badge=rh.market_badge(env))
     with open("docs/new_highs_sector.html", "w", encoding="utf-8") as fh:
         fh.write(page_html)
     log.info("HTML レポート保存: docs/new_highs_sector.html")

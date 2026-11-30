@@ -4,6 +4,7 @@
 
 - 主要指数（S&P500 / NASDAQ総合 / ラッセル2000）と 50日線・200日線の位置関係
 - 市場の広がり: 52週新高値・新安値の銘柄数、200日線より上にある銘柄の割合
+- 地合いの判定（良好 / 注意 / 悪い）: verdict()
 日々の広がり指標は results/market_breadth.csv に 1 行ずつ追記する（推移を後から見るため）。
 """
 
@@ -73,11 +74,54 @@ def compute(md: MarketData) -> dict:
     }
 
 
+# 地合いの判定
+GOOD, CAUTION, BAD = "good", "caution", "bad"
+
+
+def verdict(env: dict | None) -> dict | None:
+    """
+    地合いを 良好 / 注意 / 悪い の 3 段階で判定する。
+
+    軸は「S&P500 が上向きの 200 日線より上か」。過去 10 年の検証（backtest_vcp.py）で、
+    この状態のときのブレイクは平均 +0.7%、それ以外は -0.2% と差が出た。
+      悪い: S&P500 が 200 日線の下
+      良好: S&P500 が 200 日線の上 かつ 200 日線が上向き、さらに補助の 3 条件のうち 2 つ以上
+      注意: それ以外（200 日線の上だが、上昇の勢い・市場の広がりが弱い）
+    返り値: {"level": GOOD/CAUTION/BAD, "checks": [(今の状態の説明, 合否, 主条件か), ...]}
+    """
+    if not env:
+        return None
+    sp = next((ix for ix in env.get("indexes", []) if ix.get("symbol") == "^GSPC"), None)
+    if sp is None:
+        return None
+    nh, nl = env.get("new_highs", 0), env.get("new_lows", 0)
+    a200 = env.get("above200_pct")
+    # (合格時の文言, 不合格時の文言, 合否, 主条件か)
+    raw = [
+        ("S&P500 が200日線の上", "S&P500 が200日線の下", bool(sp["above200"]), True),
+        ("S&P500 の200日線が上向き", "S&P500 の200日線が下向き", bool(sp["ma200_rising"]), True),
+        ("S&P500 が50日線の上", "S&P500 が50日線の下", bool(sp["above50"]), False),
+        ("52週新高値が新安値より多い", "52週新安値が新高値以上", nh > nl, False),
+        ("200日線より上の銘柄が半数以上", "200日線より上の銘柄が半数未満",
+         a200 is not None and a200 >= 50, False),
+    ]
+    checks = [(yes if ok else no, ok, core) for yes, no, ok, core in raw]
+    if not sp["above200"]:
+        level = BAD
+    elif sp["ma200_rising"] and sum(ok for _, ok, core in checks if not core) >= 2:
+        level = GOOD
+    else:
+        level = CAUTION
+    return {"level": level, "checks": checks}
+
+
 def record(env: dict, path: str = BREADTH_CSV) -> dict | None:
     """今日の広がり指標を CSV に追記（同じ日付は上書き）し、前回の行を返す"""
     if not env.get("date"):
         return None
     row = {k: env[k] for k in ("date", "new_highs", "new_lows", "above200_pct", "universe")}
+    v = verdict(env)
+    row["regime"] = v["level"] if v else ""      # LINE 通知などで使う
     try:
         df = pd.read_csv(path, dtype={"date": str})
     except (FileNotFoundError, ValueError):
