@@ -1,0 +1,335 @@
+Ticker,Company,Price,RS_Rank,Pct_From_52W_High,MA50,MA150,MA200,52W_High,52W_Low,Sector,Industry,Avg_Volume_50
+MRNA,"Moderna, Inc. - Common Stock",241.8,99.9,-10.1,215.54,122.81,105.04,269.0,24.06,Healthcare,Biotechnology,14812568
+KOD,Kodiak Sciences Inc - Common Stock,115.36,99.8,0.0,90.99,55.9,50.02,115.36,21.01,Healthcare,Biotechnology,2079846
+VNCE,Vince Holding Corp. - Common Stock,12.31,99.7,-9.9,11.83,7.92,6.64,13.67,1.99,Consumer Cyclical,Apparel Manufacturing,321166
+CDNA,"CareDx, Inc. - Common Stock",78.26,99.7,-11.5,70.97,46.47,39.47,88.47,16.05,Healthcare,Diagnostics & Research,1319286
+RCEL,"Avita Medical, Inc. - Common Stock",16.1,99.6,-8.8,14.52,8.84,7.76,17.65,3.27,Healthcare,Medical Devices,459659
+FIRY,Firy Inc. Class A Common Stock,16.64,99.5,-2.2,12.4,10.08,8.43,17.01,2.28,Communication Services,Electronic Gaming & Multimedia,216312
+XERS,"Xeris Biopharma Holdings, Inc. - Common Stock",17.67,99.4,-1.5,12.27,9.12,8.34,17.93,5.29,Healthcare,Drug Manufacturers - Specialty & Generic,3236450
+ETON,"Eton Pharmaceuticals, Inc. - Common Stock",64.35,99.2,-5.9,56.59,46.59,40.29,68.4,14.35,Healthcare,Drug Manufacturers - Specialty & Generic,597171
+XNCR,"Xencor, Inc. - Common Stock",39.44,99.2,-1.3,29.63,21.71,19.32,39.97,10.41,Healthcare,Biotechnology,1509775
+REPL,"Replimune Group, Inc. - Common Stock",23.86,99.1,0.0,16.26,12.12,10.67,23.86,1.7,Healthcare,Biotechnology,2554916
+LIND,Lindblad Expeditions Holdings Inc.  - Common Stock,40.61,99.0,0.0,33.72,28.51,26.05,40.61,11.8,Consumer Cyclical,Travel Services,1105542
+ORKA,"Oruka Therapeutics, Inc. - Common Stock",106.72,99.0,-5.6,91.15,85.77,76.05,113.08,26.4,Healthcare,Biotechnology,1004719
+NTSK,"Netskope, Inc. - Class A Common Stock",28.66,98.9,0.0,21.69,15.53,14.13,28.66,7.73,Technology,Software - Infrastructure,6416180
+CBRL,"Cracker Barrel Old Country Store, Inc. - Common Stock",76.27,98.8,-0.4,63.91,52.0,46.28,76.59,24.43,Consumer Cyclical,Restaurants,909459
+GKOS,Glaukos Corporation Common Stock,261.71,98.8,-0.9,200.16,167.61,154.02,264.06,97.02,Healthcare,Medical Devices,1324829
+VIA,"Via Transportation, Inc. Class A Common Stock",46.36,98.7,-3.7,36.51,25.33,23.07,48.14,13.31,Technology,Software - Application,746242
+OKTA,"Okta, Inc. - Class A Common Stock",218.29,98.6,-6.0,201.95,154.14,134.66,232.13,62.93,Technology,Software - Infrastructure,4086523
+SYRE,"Spyre Therapeutics, Inc. - Common Stock",104.71,98.6,-3.9,93.37,90.16,79.98,109.0,28.4,Healthcare,Biotechnology,1191198
+RSKD,Riskified Ltd. Class A Ordinary Shares,10.53,98.6,0.0,8.7,6.44,5.9,10.53,3.79,Technology,Software - Application,2503399
+ECO,Okeanis Eco Tankers Corp. Common Stock,83.52,98.5,-10.2,80.7,60.37,55.21,93.06,25.08,Industrials,Marine Shipping,853455
+IBTA,"Ibotta, Inc. Class A Common Stock",57.62,98.4,-8.6,49.38,39.18,36.38,63.03,19.25,Technology,Software - Application,370319
+OPRT,Oportun Financial Corporation - common stock,11.09,98.3,-14.7,9.8,7.39,6.8,13.01,4.13,Financial Services,Credit Services,699940
+PRCH,"Porch Group, Inc. - Common Stock",21.49,98.2,-3.3,18.89,15.26,13.36,22.22,6.4,Financial Services,Insurance - Property & Casualty,1779179
+KYMR,"Kymera Therapeutics, Inc. - Common Stock",166.65,98.1,-5.1,122.77,108.77,102.74,175.53,64.27,Healthcare,Biotechnology,1260801
+KNSA,"Kiniksa Pharmaceuticals International, plc - Class A Ordinary Shares",101.24,98.1,-1.9,86.31,72.06,65.51,103.22,37.92,Healthcare,Drug Manufacturers - Specialty & Generic,695690
+GDYN,"Grid Dynamics Holdings, Inc. - Class A Common Stock",14.42,98.1,0.0,10.36,7.98,7.52,14.42,5.21,Technology,Information Technology Services,1418404
+ANF,Abercrombie & Fitch Company Common Stock,189.0,98.0,0.0,151.17,116.7,110.53,189.0,70.57,Consumer Cyclical,Apparel Retail,1247621
+TBI,"TrueBlue, Inc. Common Stock",11.64,98.0,-8.2,10.15,8.59,7.43,12.68,3.31,Industrials,Staffing & Employment Services,267807
+SGRY,"Surgery Partners, Inc. - Common Stock",26.44,97.9,-1.9,19.86,16.44,15.72,26.96,11.49,Healthcare,Medical Care Facilities,4183894
+PUBM,"PubMatic, Inc. - Class A Common Stock",20.8,97.9,0.0,18.26,14.95,13.28,20.8,6.28,Technology,Software - Application,723069
+OSPN,OneSpan Inc. - Common Stock,24.25,97.9,-4.9,20.27,16.47,15.0,25.51,9.91,Technology,Software - Infrastructure,700355
+SN,"SharkNinja, Inc. Ordinary Shares",236.2,97.8,-0.3,202.04,165.87,152.83,236.98,97.57,Consumer Cyclical,"Furnishings, Fixtures & Appliances",1418553
+SG,"Sweetgreen, Inc. Class A Common Stock",12.1,97.8,-9.4,10.57,8.44,7.77,13.36,4.7,Consumer Cyclical,Restaurants,4898243
+TGTX,"TG Therapeutics, Inc. - Common Stock",68.65,97.8,-2.1,58.87,52.4,47.23,70.13,26.94,Healthcare,Biotechnology,1888916
+HNGE,"Hinge Health, Inc. Class A Common Stock",108.11,97.7,-12.3,107.62,85.8,74.8,123.23,31.17,Healthcare,Health Information Services,1721692
+DCTH,"Delcath Systems, Inc. - Common Stock",20.17,97.7,-7.3,16.56,14.37,13.2,21.77,8.6,Healthcare,Medical Devices,529743
+TENB,"Tenable Holdings, Inc. - Common Stock",49.69,97.7,-4.0,41.73,34.85,30.98,51.78,16.04,Technology,Software - Infrastructure,3400562
+AMPL,"Amplitude, Inc. - Class A Common Stock",17.59,97.6,-1.0,15.96,11.58,10.42,17.77,5.61,Technology,Software - Application,1813139
+STGW,Stagwell Inc. - Class A Common Stock,11.33,97.6,-2.7,9.68,8.28,7.69,11.64,4.4,Communication Services,Advertising Agencies,1816915
+SGHT,"Sight Sciences, Inc. - Common Stock",11.38,97.6,0.0,9.51,7.17,6.43,11.38,3.45,Healthcare,Medical Devices,368389
+BRZE,"Braze, Inc. - Class A Common Stock",46.61,97.5,-0.1,38.02,29.32,27.08,46.64,15.79,Technology,Software - Application,5339856
+RPD,"Rapid7, Inc. - Common Stock",17.46,97.5,-2.6,14.19,11.05,9.82,17.93,5.05,Technology,Software - Infrastructure,1725284
+VSXY,Victorias Secret & Co. Common Stock ,103.08,97.5,-9.2,93.93,81.31,73.96,113.52,41.33,Consumer Cyclical,Apparel Retail,1445174
+KIDS,OrthoPediatrics Corp. - Common Stock,33.71,97.4,-0.8,27.13,22.46,21.06,33.99,14.64,Healthcare,Medical Devices,281574
+AEYE,"AudioEye, Inc. - Common Stock",13.65,97.3,-4.5,9.72,7.86,7.51,14.3,5.4,Technology,Software - Application,230949
+AZTA,"Azenta, Inc. - Common Stock",49.04,97.3,0.0,39.62,30.9,29.2,49.04,16.02,Healthcare,Medical Instruments & Supplies,1061243
+FROG,JFrog Ltd. - Ordinary shares,116.85,97.3,0.0,98.46,87.54,76.63,116.85,34.75,Technology,Software - Application,2032742
+ARDT,"Ardent Health, Inc. Common Stock",16.36,97.2,-10.1,13.18,11.19,10.71,18.19,7.83,Healthcare,Medical Care Facilities,837155
+PANW,"Palo Alto Networks, Inc. - Common Stock",405.77,97.2,-3.4,366.86,327.94,286.46,419.91,141.67,Technology,Software - Infrastructure,6531261
+XMTR,"Xometry, Inc. - Class A Common Stock",113.43,97.1,-7.4,105.31,93.25,81.03,122.47,36.1,Industrials,Industrial Distribution,820111
+MTW,"Manitowoc Company, Inc. (The) Common Stock",23.86,97.1,-2.9,22.65,17.62,16.47,24.58,11.19,Industrials,Farm & Heavy Construction Machinery,406005
+KSS,Kohl's Corporation Common Stock,28.17,97.0,0.0,22.18,18.49,17.47,28.17,11.55,Consumer Cyclical,Department Stores,4381487
+CON,"Concentra Group Holdings Parent, Inc. Common Stock",43.11,97.0,-1.1,39.36,33.07,30.4,43.59,19.12,Healthcare,Medical Care Facilities,1053233
+CRL,"Charles River Laboratories International, Inc. Common Stock",346.39,97.0,-7.9,322.17,256.85,234.92,376.1,149.93,Healthcare,Diagnostics & Research,1057280
+MGNI,"Magnite, Inc. - Common Stock",27.64,96.9,-5.8,25.16,21.06,18.93,29.34,11.2,Communication Services,Advertising Agencies,2294176
+UPBD,"Upbound Group, Inc. - Common Stock",28.87,96.9,0.0,19.89,19.05,18.83,28.87,15.23,Technology,Software - Application,1317727
+VCEL,Vericel Corporation - Common Stock,60.67,96.9,-1.1,46.76,42.69,40.58,61.37,29.34,Healthcare,Biotechnology,709062
+LFST,"LifeStance Health Group, Inc. - Common Stock",13.97,96.9,-4.4,13.04,11.13,10.03,14.61,6.24,Healthcare,Medical Care Facilities,5479340
+AXGN,"Axogen, Inc. - Common Stock",60.33,96.8,-0.5,45.84,44.55,41.71,60.62,27.69,Healthcare,Medical Devices,1651418
+CYRX,"CryoPort, Inc. - Common Stock",19.36,96.8,-6.7,18.12,16.04,14.24,20.74,7.72,Industrials,Integrated Freight & Logistics,942699
+GCT,GigaCloud Technology Inc - Class A Ordinary Shares,67.06,96.8,0.0,58.6,47.25,46.17,67.06,31.53,Technology,Software - Infrastructure,681860
+APPN,Appian Corporation - Class A Common Stock,55.0,96.7,-2.0,46.27,33.96,31.5,56.13,18.72,Technology,Software - Infrastructure,958794
+HELE,Helen of Troy Limited - Common Stock,37.19,96.7,-2.6,31.38,28.57,25.69,38.2,13.88,Consumer Defensive,Household & Personal Products,537250
+ARHS,"Arhaus, Inc. - Class A Common Stock",13.05,96.7,-13.1,11.52,8.99,8.58,15.02,5.75,Consumer Cyclical,Specialty Retail,1882353
+QLYS,"Qualys, Inc. - Common Stock",214.34,96.6,-6.9,195.4,157.87,141.23,230.29,76.2,Technology,Software - Infrastructure,779140
+AMLX,"Amylyx Pharmaceuticals, Inc. - Common Stock",30.28,96.6,-23.7,28.73,23.64,21.51,39.66,11.38,Healthcare,Drug Manufacturers - Specialty & Generic,1382490
+U,Unity Software Inc. Common Stock,51.08,96.5,-3.3,44.66,37.17,33.12,52.81,17.13,Technology,Software - Application,11544979
+CAKE,The Cheesecake Factory Incorporated - Common Stock,111.31,96.4,-7.3,109.57,92.66,84.34,120.05,46.12,Consumer Cyclical,Restaurants,1416401
+RXO,"RXO, Inc. Common Stock",29.15,96.4,-1.1,26.9,24.67,22.34,29.47,11.96,Industrials,Trucking,3825869
+ADPT,Adaptive Biotechnologies Corporation - Common Stock,30.38,96.3,0.0,27.48,22.75,20.68,30.38,12.41,Healthcare,Diagnostics & Research,2193424
+CROX,"Crocs, Inc. - Common Stock",162.84,96.3,-0.5,136.67,126.07,117.24,163.72,75.78,Consumer Cyclical,Footwear & Accessories,1167360
+NAVN,"Navan, Inc. - Class A Common Stock",28.67,96.3,-6.3,24.47,23.93,20.81,30.58,8.51,Technology,Software - Application,2582021
+RBRK,"Rubrik, Inc. Class A Common Stock",117.54,96.2,-13.6,116.3,91.83,81.8,136.0,43.81,Technology,Software - Infrastructure,2920559
+ACHC,"Acadia Healthcare Company, Inc. - Common Stock",35.59,96.1,-8.3,32.04,29.44,27.99,38.8,11.68,Healthcare,Medical Care Facilities,1968054
+PGNY,"Progyny, Inc. - Common Stock",36.51,96.0,-1.7,30.29,27.95,25.51,37.15,16.3,Healthcare,Healthcare Plans,1066540
+CBLL,"CeriBell, Inc. - Common Stock",29.64,95.9,-1.2,26.24,22.17,21.42,30.0,16.28,Healthcare,Medical Devices,496357
+RLAY,"Relay Therapeutics, Inc. - Common Stock",18.64,95.9,-10.2,18.05,17.44,15.98,20.75,7.35,Healthcare,Biotechnology,2696240
+VSTS,Vestis Corporation Common Stock,14.51,95.9,-12.1,14.26,13.5,12.17,16.5,6.23,Industrials,Rental & Leasing Services,1211134
+HAE,Haemonetics Corporation Common Stock,120.55,95.8,-5.4,116.55,92.28,84.21,127.42,52.24,Healthcare,Medical Devices,643929
+AMRX,"Amneal Pharmaceuticals, Inc. - Class A Common Stock",21.69,95.6,-0.9,20.52,17.59,16.45,21.9,11.81,Healthcare,Drug Manufacturers - Specialty & Generic,3400107
+S,"SentinelOne, Inc. Class A Common Stock",26.16,95.6,-0.4,23.79,20.22,18.57,26.27,11.94,Technology,Software - Infrastructure,10540584
+HZO,"MarineMax, Inc.  (FL) Common Stock",52.99,95.6,0.0,52.57,43.73,39.78,52.99,22.78,Consumer Cyclical,Specialty Retail,765712
+LTH,"Life Time Group Holdings, Inc. Common Stock",48.73,95.6,0.0,43.37,40.32,37.03,48.73,25.37,Consumer Cyclical,Leisure,3152293
+BOX,"Box, Inc. Class A Common Stock",44.61,95.5,-4.6,40.05,32.83,30.58,46.78,21.37,Technology,Software - Infrastructure,2484082
+GRDN,"Guardian Pharmacy Services, Inc. Class A Common Stock",52.07,95.5,-1.4,43.52,41.1,39.7,52.82,27.03,Healthcare,Medical Care Facilities,527329
+CGON,"CG Oncology, Inc. - Common stock",89.61,95.5,0.0,70.13,69.66,68.27,89.61,37.37,Healthcare,Biotechnology,1468758
+MBX,"MBX Biosciences, Inc. - Common Stock",59.13,95.4,-16.4,54.45,52.3,47.2,70.7,26.92,Healthcare,Biotechnology,551628
+FLYW,Flywire Corporation - Voting Common Stock,23.2,95.4,-2.3,19.66,17.83,16.46,23.74,10.64,Technology,Software - Infrastructure,1855075
+ZETA,Zeta Global Holdings Corp. Class A Common Stock,34.21,95.4,-9.4,32.58,26.26,23.92,37.74,14.55,Technology,Software - Infrastructure,5673565
+HOG,"Harley-Davidson, Inc. Common Stock",34.49,95.3,-1.6,29.62,26.88,25.12,35.05,16.94,Consumer Cyclical,Recreational Vehicles,2080902
+FENC,Fennec Pharmaceuticals Inc. - Common Stock,14.36,95.2,0.0,11.09,10.41,9.63,14.36,5.77,Healthcare,Biotechnology,209843
+CERT,"Certara, Inc. - Common Stock",11.19,95.2,-8.4,10.29,7.95,7.54,12.22,4.48,Healthcare,Health Information Services,2628555
+VCTR,"Victory Capital Holdings, Inc. - Common Stock",122.42,95.2,-3.5,113.45,101.68,93.57,126.8,59.26,Financial Services,Asset Management,587207
+HUM,Humana Inc. Common Stock,410.6,95.1,-11.0,410.08,375.0,327.3,461.25,162.12,Healthcare,Healthcare Plans,1621092
+WWW,"Wolverine World Wide, Inc. Common Stock",26.14,95.0,0.0,21.27,19.07,18.52,26.14,14.53,Consumer Cyclical,Footwear & Accessories,1026267
+ENR,"Energizer Holdings, Inc. Common Stock",28.28,95.0,-2.2,23.46,21.06,20.35,28.91,15.55,Industrials,Electrical Equipment & Parts,1056495
+VRNS,"Varonis Systems, Inc. - Common Stock",49.47,95.0,-1.3,48.6,42.11,37.43,50.12,20.19,Technology,Software - Infrastructure,3652874
+SIBN,"SI-BONE, Inc. - Common Stock",24.88,94.9,-2.8,21.53,18.25,17.18,25.6,11.61,Healthcare,Medical Devices,764849
+VOR,Vor Biopharma Inc. - Common Stock,20.9,94.8,-16.8,19.33,18.88,17.86,25.1,7.53,Healthcare,Biotechnology,970063
+LBRX,LB Pharmaceuticals Inc - Common Stock,40.01,94.8,-19.1,39.26,37.39,34.45,49.48,17.43,Healthcare,Biotechnology,402485
+ELF,"e.l.f. Beauty, Inc. Common Stock",115.24,94.7,-3.4,109.8,87.52,84.12,119.35,49.57,Consumer Defensive,Household & Personal Products,1356782
+ZS,"Zscaler, Inc. - Common Stock",258.96,94.6,-0.6,216.79,175.66,168.41,260.45,118.05,Technology,Software - Infrastructure,3114423
+AVPT,"AvePoint, Inc. - Class A Common Stock",17.81,94.5,0.0,15.57,13.13,12.39,17.81,8.99,Technology,Software - Infrastructure,3018763
+CVLT,"Commvault Systems, Inc. - Common Stock",167.38,94.4,-3.0,156.53,137.96,124.77,172.55,75.18,Technology,Software - Application,646929
+RGR,"Sturm, Ruger & Company, Inc. Common Stock",51.07,94.3,-3.0,46.56,41.15,40.69,52.63,29.3,Industrials,Aerospace & Defense,427347
+IPAR,"Interparfums, Inc. - Common Stock",138.88,94.3,-2.6,122.18,112.07,107.23,142.65,78.1,Consumer Defensive,Household & Personal Products,230554
+BBY,"Best Buy Co., Inc. Common Stock",103.29,94.3,-2.8,95.47,82.89,77.61,106.28,54.22,Consumer Cyclical,Specialty Retail,2998443
+TGT,Target Corporation Common Stock,171.92,94.2,-2.4,157.54,144.59,137.67,176.06,87.43,Consumer Defensive,Discount Stores,4112226
+BLMN,"Bloomin' Brands, Inc. - Common Stock",11.53,94.2,-2.7,9.59,8.98,8.24,11.85,5.26,Consumer Cyclical,Restaurants,2545947
+FTDR,"Frontdoor, Inc. - Common Stock",94.86,94.2,-5.8,85.06,77.3,72.96,100.73,51.95,Consumer Cyclical,Personal Services,712126
+RDWR,Radware Ltd. - Ordinary Shares,37.78,94.1,0.0,31.58,29.62,28.57,37.78,22.35,Technology,Software - Infrastructure,423925
+RVTY,"Revvity, Inc. Common Stock",154.03,93.9,-7.1,153.87,124.75,116.35,165.78,82.17,Healthcare,Diagnostics & Research,1760685
+SAIC,Science Applications International Corporation - Common Stock,148.85,93.9,-2.7,140.13,122.31,115.01,152.91,81.4,Technology,Information Technology Services,409477
+VTRS,Viatris Inc. - Common Stock,20.06,93.8,-4.2,18.67,17.07,16.29,20.93,10.38,Healthcare,Drug Manufacturers - Specialty & Generic,9325647
+MANH,"Manhattan Associates, Inc. - Common Stock",249.08,93.8,-4.4,232.21,188.95,175.98,260.41,120.88,Technology,Software - Application,696745
+EXEL,"Exelixis, Inc. - Common Stock",67.28,93.7,-7.5,64.2,56.85,53.46,72.75,40.74,Healthcare,Biotechnology,2434735
+SEPN,"Septerna, Inc. - Common Stock",44.84,93.6,-14.3,41.2,36.57,33.95,52.34,23.09,Healthcare,Biotechnology,406484
+CHYM,"Chime Financial, Inc. - Class A Common Stock",33.64,93.6,-2.6,29.92,25.77,24.55,34.55,16.44,Technology,Software - Application,5538501
+APA,APA Corporation - Common Stock,46.99,93.5,-11.0,46.26,40.71,39.32,52.82,22.74,Energy,Oil & Gas E&P,5421574
+EWTX,"Edgewise Therapeutics, Inc. - Common Stock",47.41,93.4,-2.7,41.27,39.99,37.74,48.74,20.94,Healthcare,Biotechnology,1596258
+AII,"American Integrity Insurance Group, Inc. Common Stock",29.1,93.4,-2.4,27.72,22.83,21.79,29.82,16.36,Financial Services,Insurance - Property & Casualty,203288
+DFIN,"Donnelley Financial Solutions, Inc. Common Stock ",65.04,93.4,-7.2,57.55,49.13,49.03,70.06,36.74,Technology,Software - Application,263703
+CKX,"CKX Lands, Inc. Common Stock",14.66,93.3,-18.4,11.75,11.19,11.06,17.97,9.1,Energy,Oil & Gas E&P,285067
+ICLR,ICON plc - Ordinary Shares,202.27,93.3,-6.1,184.78,163.47,148.98,215.48,80.08,Healthcare,Diagnostics & Research,1026103
+INTA,"Intapp, Inc. - Common Stock",45.57,93.2,-5.0,41.99,33.79,31.32,47.99,19.14,Technology,Software - Application,647045
+AMPH,"Amphastar Pharmaceuticals, Inc. - Common Stock",30.15,93.1,-0.2,27.11,22.68,22.41,30.2,16.87,Healthcare,Drug Manufacturers - Specialty & Generic,474051
+NET,"Cloudflare, Inc. Class A Common Stock",328.4,93.1,-9.0,316.24,279.36,259.19,360.93,160.19,Technology,Software - Infrastructure,3560805
+BJRI,"BJ's Restaurants, Inc. - Common Stock",64.31,93.0,-13.4,59.45,57.43,52.4,74.26,33.42,Consumer Cyclical,Restaurants,483988
+TRUP,"Trupanion, Inc. - Common Stock",38.12,93.0,-1.7,29.86,26.97,26.88,38.77,21.46,Financial Services,Insurance - Property & Casualty,427629
+OGN,Organon & Co. Common Stock ,13.9,92.9,-0.2,13.79,13.59,12.02,13.92,5.67,Healthcare,Drug Manufacturers - General,2534276
+EGBN,"Eagle Bancorp, Inc. - Common Stock",33.44,92.9,-2.9,31.08,28.58,27.85,34.44,18.94,Financial Services,Banks - Regional,406422
+FA,First Advantage Corporation - Common Stock,21.84,92.8,-9.4,20.47,19.19,17.21,24.12,8.95,Industrials,Specialty Business Services,2111290
+RPRX,Royalty Pharma plc - Class A Ordinary Shares,69.38,92.7,-2.7,63.31,58.58,55.53,71.31,37.45,Healthcare,Biotechnology,3238458
+DRH,Diamondrock Hospitality Company - Common Stock,14.31,92.6,-2.6,13.58,12.37,11.68,14.7,8.31,Real Estate,REIT - Hotel & Motel,3330990
+BTSG,"BrightSpring Health Services, Inc. - Common Stock",65.96,92.4,-9.5,63.29,62.41,57.54,72.91,34.54,Healthcare,Health Information Services,2327307
+BILL,"BILL Holdings, Inc. Common Stock",61.97,92.3,-6.1,50.52,44.82,43.75,66.01,31.96,Technology,Software - Application,2811097
+CBC,"Central Bancompany, Inc. - Class A Common Stock",36.74,92.3,-4.4,34.69,31.65,29.79,38.42,22.48,Financial Services,Banks - Regional,971627
+PLMR,"Palomar Holdings, Inc. - Common stock",165.73,92.2,-1.2,142.67,130.69,128.88,167.74,100.79,Financial Services,Insurance - Property & Casualty,273479
+SWK,"Stanley Black & Decker, Inc. Common Stock",110.4,92.1,-6.7,100.41,91.81,87.4,118.33,65.9,Industrials,Tools & Accessories,1719423
+SXC,"SunCoke Energy, Inc. Common Stock",10.52,92.1,-6.1,10.01,9.07,8.31,11.2,5.45,Basic Materials,Coking Coal,1016255
+COLM,Columbia Sportswear Company - Common Stock,78.07,92.1,-3.6,64.87,62.09,60.96,81.0,51.19,Consumer Cyclical,Apparel Manufacturing,757571
+XHR,"Xenia Hotels & Resorts, Inc. Common Stock",21.82,92.0,-1.8,19.94,19.07,18.06,22.22,13.01,Real Estate,REIT - Hotel & Motel,826075
+SAIL,"SailPoint, Inc. - Common Stock",24.36,91.9,0.0,20.69,17.6,16.53,24.36,10.49,Technology,Software - Infrastructure,4813264
+HGTY,"Hagerty, Inc. Class A Common Stock",16.1,91.8,-13.9,15.39,13.0,12.46,18.71,9.67,Financial Services,Insurance - Property & Casualty,694758
+EXPO,"Exponent, Inc. - Common Stock",91.32,91.8,-0.9,77.7,67.74,67.66,92.17,53.15,Industrials,Engineering & Construction,514771
+SLDE,"Slide Insurance Holdings, Inc. - Common Stock",24.48,91.7,-10.5,24.31,20.81,19.84,27.34,14.8,Financial Services,Insurance - Property & Casualty,1268501
+SIRI,SiriusXM Holdings Inc. - Common Stock,32.53,91.7,-1.8,28.72,28.43,26.94,33.13,19.22,Communication Services,Entertainment,4392364
+SGMT,Sagimet Biosciences Inc. - Series A Common Stock,10.2,91.7,-10.6,9.69,8.73,7.92,11.41,4.55,Healthcare,Biotechnology,1277191
+BIIB,Biogen Inc. - Common Stock,260.38,91.5,-3.2,241.38,216.37,208.58,269.11,164.42,Healthcare,Drug Manufacturers - General,1198419
+SWKS,"Skyworks Solutions, Inc. - Common Stock",86.67,91.5,-5.2,83.69,74.3,69.9,91.45,52.05,Technology,Semiconductors,5180146
+PCTY,Paylocity Holding Corporation - Common Stock,178.99,91.5,-3.0,164.67,138.77,130.86,184.46,95.1,Technology,Software - Application,657699
+EVER,"EverQuote, Inc. - Class A Common Stock",28.78,91.5,-5.9,23.77,22.95,21.16,30.6,14.27,Communication Services,Internet Content & Information,784913
+EPC,Edgewell Personal Care Company Common Stock,28.45,91.3,-4.1,28.06,25.78,24.64,29.66,15.6,Consumer Defensive,Household & Personal Products,517963
+BDX,"Becton, Dickinson and Company Common Stock",217.22,91.3,-1.8,198.05,172.85,169.81,221.24,139.89,Healthcare,Medical Instruments & Supplies,1765288
+SWBI,"Smith & Wesson Brands, Inc. - Common Stock",15.19,91.2,-7.2,14.56,14.45,14.21,16.36,8.34,Industrials,Aerospace & Defense,591064
+PRGO,Perrigo Company plc Ordinary Shares,16.2,91.1,-2.7,15.35,12.61,12.12,16.65,8.68,Healthcare,Drug Manufacturers - Specialty & Generic,2370004
+DOCU,"DocuSign, Inc. - Common Stock",77.75,91.1,-8.8,75.95,60.88,57.25,85.27,41.75,Technology,Software - Application,2488761
+TREX,"Trex Company, Inc. Common Stock",53.92,91.1,-8.2,48.91,45.75,44.13,58.74,34.1,Industrials,Building Products & Equipment,1907490
+TBCH,Turtle Beach Corporation - Common Stock,16.88,90.9,-0.9,15.1,13.34,12.92,17.04,10.14,Technology,Consumer Electronics,491353
+LIVN,LivaNova PLC - Ordinary Shares,94.99,90.9,-0.1,83.11,79.16,75.55,95.08,57.59,Healthcare,Medical Devices,679909
+LGND,Ligand Pharmaceuticals Incorporated - Common Stock,306.8,90.8,-4.9,305.07,282.78,263.84,322.75,181.65,Healthcare,Biotechnology,232678
+R,"Ryder System, Inc. Common Stock",286.88,90.8,0.0,258.81,255.14,243.88,286.88,169.25,Industrials,Rental & Leasing Services,310341
+MSGK,MSG Knickerbockers Corp. Class A Common Stock,318.52,90.7,-2.0,307.82,293.98,280.99,324.99,167.05,Communication Services,Entertainment,379844
+AIZ,"Assurant, Inc. Common Stock",325.6,90.7,-0.8,291.95,275.63,261.84,328.18,210.49,Financial Services,Insurance - Property & Casualty,379551
+CART,Maplebear Inc. - Common Stock,56.94,90.6,-6.5,52.58,47.71,45.43,60.88,32.93,Consumer Cyclical,Internet Retail,5422982
+TFX,Teleflex Incorporated Common Stock,165.99,90.6,-1.4,139.91,134.38,129.85,168.31,99.33,Healthcare,Medical Instruments & Supplies,813176
+QNST,"QuinStreet, Inc. - Common Stock",18.95,90.5,-13.9,17.01,16.06,15.06,22.02,10.56,Communication Services,Advertising Agencies,921449
+ALRM,"Alarm.com Holdings, Inc. - Common Stock",66.53,90.5,-2.1,61.04,53.9,51.84,67.96,42.13,Technology,Software - Application,477779
+RGA,"Reinsurance Group of America, Incorporated Common Stock",277.09,90.4,-0.9,261.6,237.36,229.69,279.48,185.62,Financial Services,Insurance - Reinsurance,457276
+A,"Agilent Technologies, Inc. Common Stock",181.48,90.4,-1.1,173.75,147.73,139.98,183.52,109.61,Healthcare,Diagnostics & Research,2196401
+WKC,World Kinect Corporation Common Stock,36.63,90.3,-8.4,36.18,34.05,31.43,39.99,22.1,Energy,Oil & Gas Refining & Marketing,908889
+KNTK,Kinetik Holdings Inc. Class A Common Stock,56.49,90.3,-5.5,53.36,50.46,48.85,59.76,31.38,Energy,Oil & Gas Midstream,1333344
+CAH,"Cardinal Health, Inc. Common Stock",281.05,90.3,-1.0,252.8,231.77,227.34,283.85,181.68,Healthcare,Medical Distribution,1721416
+CPAY,"Corpay, Inc. Common Stock",452.92,90.1,-2.0,418.13,384.8,367.63,462.22,284.38,Technology,Software - Infrastructure,500122
+PTGX,"Protagonist Therapeutics, Inc. - Common Stock",139.5,90.0,-12.1,137.08,129.76,121.58,158.62,79.73,Healthcare,Biotechnology,671468
+LLY,Eli Lilly and Company Common Stock,1402.67,90.0,-2.8,1290.56,1180.94,1124.06,1443.5,847.5,Healthcare,Drug Manufacturers - General,2665885
+TXN,Texas Instruments Incorporated - Common Stock,288.1,89.9,-12.4,287.13,284.94,265.56,328.98,164.57,Technology,Semiconductors,7571320
+PVLA,"Palvella Therapeutics, Inc. - Common Stock",161.49,89.9,-8.2,143.42,138.31,134.02,175.92,76.43,Healthcare,Biotechnology,240159
+MD,"Pediatrix Medical Group, Inc. Common Stock",29.77,89.9,-9.2,28.69,26.16,24.84,32.8,18.82,Healthcare,Medical Care Facilities,666564
+GILD,"Gilead Sciences, Inc. - Common Stock",175.98,89.9,-1.3,160.0,142.47,141.89,178.29,116.21,Healthcare,Drug Manufacturers - General,5966827
+LH,Labcorp Holdings Inc. Common Stock,370.77,89.8,-1.4,339.19,304.4,295.82,376.11,248.07,Healthcare,Diagnostics & Research,720863
+ADP,"Automatic Data Processing, Inc. - Common Stock",314.99,89.6,-1.4,288.94,258.54,244.83,319.43,186.18,Technology,Software - Application,2088357
+EXLS,"ExlService Holdings, Inc. - Common Stock",44.65,89.6,-2.4,40.01,34.18,33.3,45.76,25.22,Technology,Information Technology Services,2156778
+EG,"Everest Group, Ltd. Common Stock",430.93,89.6,-1.2,397.16,371.39,360.71,436.0,303.02,Financial Services,Insurance - Reinsurance,399151
+MHK,"Mohawk Industries, Inc. Common Stock",150.66,89.5,-3.8,133.26,121.94,118.65,156.6,94.33,Consumer Cyclical,"Furnishings, Fixtures & Appliances",1216131
+THC,Tenet Healthcare Corporation Common Stock,284.42,89.4,-2.9,270.57,234.43,228.67,292.97,161.37,Healthcare,Medical Care Facilities,749819
+TRV,"The Travelers Companies, Inc. Common Stock",404.5,89.4,-1.2,386.09,353.92,339.89,409.25,266.41,Financial Services,Insurance - Property & Casualty,1379309
+ABM,ABM Industries Incorporated Common Stock,54.62,89.3,-1.2,52.11,47.05,45.3,55.3,36.65,Industrials,Specialty Business Services,371339
+ALLE,Allegion plc Ordinary Shares,191.49,89.3,-0.6,171.88,153.02,151.8,192.69,124.69,Industrials,Security & Protection Services,1019466
+NVRI,Enviri Corporation Common Stock,24.65,89.2,-2.4,21.18,21.16,20.58,25.25,17.45,Industrials,Waste Management,380366
+LNG,"Cheniere Energy, Inc. Common Stock",311.8,89.2,-5.4,289.07,267.09,264.29,329.58,187.07,Energy,Oil & Gas Midstream,1969279
+MEOH,Methanex Corporation - Common Stock,63.83,89.2,-10.8,63.29,59.02,58.01,71.57,35.09,Basic Materials,Chemicals,707088
+MAS,Masco Corporation Common Stock,86.49,89.0,-0.8,76.56,73.96,71.73,87.23,57.84,Industrials,Building Products & Equipment,2099768
+AMGN,Amgen Inc. - Common Stock,470.35,89.0,-1.1,437.0,390.72,381.48,475.73,305.79,Healthcare,Drug Manufacturers - General,2740224
+UVE,UNIVERSAL INSURANCE HOLDINGS INC Common Stock,47.4,89.0,-3.8,46.57,42.77,40.55,49.29,28.5,Financial Services,Insurance - Property & Casualty,211782
+HST,"Host Hotels & Resorts, Inc. - Common Stock",25.01,89.0,-4.2,24.13,23.11,22.02,26.11,15.84,Real Estate,REIT - Hotel & Motel,8149980
+SKWD,"Skyward Specialty Insurance Group, Inc. - Common Stock",63.85,88.9,-2.7,59.92,56.09,53.4,65.63,41.26,Financial Services,Insurance - Property & Casualty,366840
+MAR,Marriott International - Class A Common Stock,421.92,88.8,-1.5,391.02,372.17,364.04,428.44,281.68,Consumer Cyclical,Lodging,1475993
+PVH,PVH Corp. Common Stock,96.93,88.7,-1.8,86.02,82.58,80.54,98.75,60.79,Consumer Cyclical,Apparel Manufacturing,784258
+MSGE,Madison Square Garden Entertainment Corp. Class A Common Stock,82.39,88.7,-6.8,79.88,76.61,72.47,88.42,49.47,Communication Services,Entertainment,439868
+HAS,"Hasbro, Inc. - Common Stock",111.68,88.6,-9.4,105.92,94.0,93.66,123.29,74.85,Consumer Cyclical,Leisure,2224303
+PTC,PTC Inc. - Common Stock,196.82,88.6,-0.0,183.83,151.55,150.76,196.85,112.33,Technology,Software - Application,2746258
+SMA,"SmartStop Self Storage REIT, Inc. Common Stock",39.58,88.6,-2.5,35.6,33.29,32.74,40.59,28.81,Real Estate,REIT - Industrial,901804
+ABBV,AbbVie Inc. Common Stock,291.08,88.5,-3.1,281.43,251.7,241.82,300.28,194.79,Healthcare,Drug Manufacturers - General,5108744
+VLTO,Veralto Corp Common Stock ,118.78,88.4,-1.3,106.66,96.21,94.82,120.31,82.0,Industrials,Pollution & Treatment Controls,1961360
+CRBG,Corebridge Financial Inc. Common Stock,35.9,88.4,-1.2,34.71,31.62,29.99,36.35,21.95,Financial Services,Asset Management,4609021
+BWIN,"The Baldwin Insurance Group, Inc. - Class A Common Stock",32.26,88.3,-0.7,31.97,27.65,26.09,32.49,16.5,Financial Services,Insurance Brokers,1822011
+IBN,ICICI Bank Limited Common Stock,36.51,88.3,0.0,30.81,29.1,28.78,36.51,24.99,Financial Services,Banks - Regional,6515800
+DGX,Quest Diagnostics Incorporated Common Stock,262.39,88.2,-1.2,245.42,224.56,217.9,265.64,170.62,Healthcare,Diagnostics & Research,1018051
+CBOE,"Cboe Global Markets, Inc. Common Stock",360.65,88.1,-4.5,320.77,303.81,300.48,377.5,230.87,Financial Services,Financial Data & Stock Exchanges,1209398
+WAT,Waters Corporation Common Stock,472.55,88.1,-1.6,449.12,400.4,378.17,480.07,283.32,Healthcare,Diagnostics & Research,910392
+VOYA,"Voya Financial, Inc. Common Stock",101.0,88.0,-3.1,97.6,94.06,87.86,104.26,64.46,Financial Services,Financial Conglomerates,1046524
+EQH,"Equitable Holdings, Inc. Common Stock",55.34,88.0,-0.8,53.36,48.58,46.15,55.79,34.65,Financial Services,Asset Management,2470168
+CARS,Cars.com Inc. Common Stock ,12.92,88.0,-4.7,11.33,11.18,10.69,13.56,7.58,Communication Services,Internet Content & Information,856269
+BAX,Baxter International Inc. Common Stock,26.42,87.9,-6.7,24.98,23.12,21.89,28.33,15.78,Healthcare,Medical Instruments & Supplies,6598752
+CNK,"Cinemark Holdings Inc Cinemark Holdings, Inc. Common Stock",38.62,87.9,-6.6,38.55,34.34,32.68,41.36,21.69,Communication Services,Entertainment,1905123
+DLTR,"Dollar Tree, Inc. - Common Stock",147.01,87.8,-4.9,128.53,120.33,118.33,154.65,86.8,Consumer Defensive,Discount Stores,2240629
+APOG,"Apogee Enterprises, Inc. - Common Stock",47.04,87.8,-2.5,42.69,40.15,38.9,48.27,31.07,Industrials,Building Products & Equipment,299008
+MITK,"Mitek Systems, Inc. - Common Stock",17.93,87.7,-10.9,17.53,17.33,16.53,20.14,8.86,Technology,Software - Application,579258
+NUE,Nucor Corporation Common Stock,258.32,87.6,-7.0,253.59,248.11,230.44,277.65,156.0,Basic Materials,Steel,1389545
+HPQ,HP Inc. Common Stock,30.7,87.5,-13.5,30.58,27.43,25.2,35.48,17.52,Technology,Computer Hardware,13618326
+EAT,"Brinker International, Inc. Common Stock",210.05,87.4,-17.3,200.24,189.02,178.36,253.94,126.33,Consumer Cyclical,Restaurants,1211316
+ROP,"Roper Technologies, Inc. - Common Stock",484.05,87.3,-1.7,421.65,382.14,373.84,492.22,313.15,Technology,Software - Application,915452
+COP,ConocoPhillips Common Stock,139.02,87.3,-9.2,136.72,124.9,123.26,153.02,86.21,Energy,Oil & Gas E&P,6483384
+RS,"Reliance, Inc. Common Stock",422.35,87.2,-5.5,411.75,396.1,375.16,446.73,274.66,Basic Materials,Steel,286837
+MET,"MetLife, Inc. Common Stock",101.25,87.2,-1.7,98.9,92.19,87.1,102.96,66.38,Financial Services,Insurance - Life,3144145
+TMO,Thermo Fisher Scientific Inc Common Stock,688.39,87.1,-4.6,683.04,583.09,561.66,721.63,437.57,Healthcare,Diagnostics & Research,2109541
+GFF,Griffon Corporation Common Stock,106.58,87.1,-1.3,98.91,94.58,90.79,108.01,67.77,Industrials,Building Products & Equipment,346865
+AVNT,Avient Corporation Common Stock,45.85,87.0,-4.2,42.35,39.55,38.88,47.86,29.07,Basic Materials,Specialty Chemicals,769670
+ASUR,Asure Software Inc - Common Stock,11.07,87.0,-0.4,8.68,8.58,8.57,11.11,6.92,Technology,Software - Application,222729
+LNTH,"Lantheus Holdings, Inc. - Common Stock",102.0,87.0,-8.1,100.62,100.49,94.89,110.94,58.55,Healthcare,Drug Manufacturers - Specialty & Generic,980677
+BEN,"Franklin Templeton, Inc. Common Stock",34.67,86.9,-4.5,32.81,32.49,30.58,36.3,21.36,Financial Services,Asset Management,3991463
+AJG,Arthur J. Gallagher & Co. Common Stock,292.17,86.9,-0.1,259.24,242.04,235.5,292.5,190.85,Financial Services,Insurance Brokers,1614013
+SIGI,"Selective Insurance Group, Inc. - Common Stock",104.86,86.9,-0.1,94.09,91.9,88.6,104.93,72.68,Financial Services,Insurance - Property & Casualty,503916
+DIS,Walt Disney Company (The) Common Stock,128.2,86.8,0.0,112.46,105.36,104.15,128.2,91.72,Communication Services,Entertainment,9134513
+USFD,US Foods Holding Corp. Common Stock,112.39,86.8,-0.1,102.25,98.11,96.73,112.52,74.64,Consumer Defensive,Food Distribution,2128671
+ARMK,Aramark Common Stock,58.22,86.8,-6.5,54.99,54.93,51.58,62.27,36.31,Industrials,Specialty Business Services,2919206
+MA,Mastercard Incorporated Common Stock,665.95,86.7,-1.0,615.42,559.46,546.01,672.68,470.05,Financial Services,Credit Services,3083257
+COLD,"Americold Realty Trust, Inc. Common Stock",15.97,86.6,-4.3,14.85,14.53,13.81,16.69,9.89,Real Estate,REIT - Industrial,4118536
+AER,AerCap Holdings N.V. Ordinary Shares,172.72,86.6,-2.4,155.86,148.35,146.52,177.01,130.45,Industrials,Rental & Leasing Services,1152965
+GWW,"W.W. Grainger, Inc. Common Stock",1429.68,86.6,-4.9,1357.64,1317.06,1265.42,1502.61,937.73,Industrials,Industrial Distribution,286932
+DRI,"Darden Restaurants, Inc. Common Stock",243.7,86.5,0.0,216.95,208.14,205.68,243.7,168.58,Consumer Cyclical,Restaurants,1082764
+VERX,"Vertex, Inc. - Class A Common Stock",18.57,86.5,-10.0,14.88,13.47,13.3,20.62,10.58,Technology,Software - Application,1437412
+EHC,Encompass Health Corporation Common Stock,137.3,86.4,-3.7,129.55,117.02,113.57,142.51,93.31,Healthcare,Medical Care Facilities,1019215
+PERI,Perion Network Ltd - Ordinary Shares,11.29,86.4,-1.4,9.75,9.5,9.48,11.45,7.71,Communication Services,Advertising Agencies,689867
+ABNB,"Airbnb, Inc. - Class A Common Stock",178.09,86.4,-6.5,170.41,158.55,151.8,190.5,115.96,Consumer Cyclical,Travel Services,4591965
+TPC,Tutor Perini Corporation Common Stock,94.43,86.4,-6.7,86.06,84.04,82.62,101.25,65.79,Industrials,Engineering & Construction,491468
+VRSN,"VeriSign, Inc. - Common Stock",324.57,86.3,0.0,303.32,288.21,277.34,324.57,209.76,Technology,Software - Infrastructure,986583
+EXPD,"Expeditors International of Washington, Inc. Common Stock",199.09,86.2,-2.6,193.79,178.44,170.0,204.31,138.12,Industrials,Integrated Freight & Logistics,1292977
+ARQT,"Arcutis Biotherapeutics, Inc. - Common stock",30.03,86.2,-11.8,28.28,25.91,25.47,34.05,19.5,Healthcare,Biotechnology,2167186
+AFG,"American Financial Group, Inc. Common Stock",159.81,86.1,-0.9,147.02,138.62,135.11,161.19,119.11,Financial Services,Insurance - Property & Casualty,421455
+HURN,Huron Consulting Group Inc. - Common Stock,176.1,86.1,-11.3,172.96,141.8,139.02,198.48,90.16,Industrials,Consulting Services,353380
+CXT,"Crane NXT, Co. Common Stock",56.54,86.0,-8.2,53.86,49.14,48.1,61.62,36.0,Industrials,Business Equipment & Supplies,635537
+CNO,"CNO Financial Group, Inc. Common Stock",56.74,86.0,-3.0,55.13,52.53,49.78,58.49,39.27,Financial Services,Insurance - Life,825125
+HNI,HNI Corporation Common Stock,49.57,86.0,-3.0,47.42,42.19,41.23,51.12,28.51,Consumer Cyclical,"Furnishings, Fixtures & Appliances",508332
+HCSG,"Healthcare Services Group, Inc. - Common Stock",25.36,85.9,-4.4,23.2,22.63,21.99,26.54,17.35,Healthcare,Medical Care Facilities,690984
+CHH,"Choice Hotels International, Inc. Common Stock",123.06,85.9,-1.1,111.42,108.66,108.01,124.46,83.46,Consumer Cyclical,Lodging,548477
+AAPL,Apple Inc. - Common Stock,355.99,85.8,-0.7,343.68,319.94,304.85,358.54,245.84,Technology,Consumer Electronics,42543329
+CDW,CDW Corporation - Common Stock,169.88,85.8,-5.1,154.1,139.58,135.41,179.1,97.84,Technology,Information Technology Services,1506343
+TRGP,"Targa Resources, Inc. Common Stock",289.88,85.7,-8.0,287.42,276.37,266.13,314.99,168.62,Energy,Oil & Gas Midstream,1225577
+TDC,Teradata Corporation Common Stock,36.61,85.6,-3.4,32.57,31.36,30.44,37.88,24.56,Technology,Software - Infrastructure,1835270
+KO,Coca-Cola Company (The) Common Stock,96.46,85.5,-3.0,92.66,86.3,83.74,99.48,66.25,Consumer Defensive,Beverages - Non-Alcoholic,17723995
+MRSH,Marsh Common Stock,215.69,85.4,-1.1,191.69,180.0,178.33,218.04,155.53,Financial Services,Insurance Brokers,2442412
+CPA,"Copa Holdings, S.A. Class A Common Stock",151.48,85.3,-2.3,137.14,135.28,131.46,155.11,105.11,Industrials,Airlines,369219
+PAG,"Penske Automotive Group, Inc. Common Stock",213.28,85.3,-3.3,207.67,196.62,185.26,220.45,137.52,Consumer Cyclical,Auto & Truck Dealerships,486107
+GSAT,"Globalstar, Inc. - Common Stock",86.6,85.2,-0.2,84.05,82.4,78.44,86.76,54.13,Communication Services,Telecom Services,858397
+TTC,Toro Company (The) Common Stock,106.47,85.2,-2.2,102.05,96.43,96.17,108.84,68.49,Industrials,Tools & Accessories,622685
+M,Macy's Inc Common Stock,25.06,85.2,-3.6,23.61,22.78,21.76,25.99,16.65,Consumer Cyclical,Department Stores,6070477
+HIPO,Hippo Holdings Inc. Common Stock,36.07,84.8,-6.5,35.04,31.1,30.08,38.58,24.09,Financial Services,Insurance - Property & Casualty,237355
+SBH,"Sally Beauty Holdings, Inc. (Name to be changed from Sally Holdings, Inc.) Common Stock",18.47,84.7,-10.1,17.48,15.56,15.33,20.54,11.82,Consumer Cyclical,Specialty Retail,1383094
+CNNE,"Cannae Holdings, Inc. Common Stock",17.09,84.7,-6.5,16.49,15.09,14.28,18.27,10.43,Consumer Cyclical,Restaurants,487482
+SPG,"Simon Property Group, Inc. Common Stock",235.34,84.7,0.0,215.1,213.02,207.35,235.34,172.1,Real Estate,REIT - Retail,1256869
+RYAN,"Ryan Specialty Holdings, Inc. Class A Common Stock",49.45,84.7,-14.2,42.79,39.59,38.73,57.61,29.1,Financial Services,Insurance Brokers,1938321
+MOH,Molina Healthcare Inc Common Stock,206.43,84.6,-15.0,203.61,202.46,188.52,242.88,122.65,Healthcare,Healthcare Plans,855950
+HLT,Hilton Worldwide Holdings Inc. - Common Stock,368.77,84.6,-2.9,347.08,332.38,327.19,379.76,268.88,Consumer Cyclical,Lodging,1741955
+MAX,"MediaAlpha, Inc. Class A Common Stock",13.44,84.5,-11.3,12.14,11.61,11.06,15.15,7.17,Communication Services,Internet Content & Information,1073463
+CTAS,Cintas Corporation - Common Stock,226.33,84.5,-1.0,213.43,195.34,192.48,228.58,162.31,Industrials,Specialty Business Services,1925274
+FWONA,Liberty Media Corporation - Series A Common Stock,103.99,84.4,-1.9,91.33,88.72,86.44,105.98,74.51,Communication Services,Entertainment,243231
+EW,Edwards Lifesciences Corporation Common Stock,104.98,84.2,-2.0,94.04,89.59,87.63,107.15,75.87,Healthcare,Medical Devices,4101083
+NDAQ,"Nasdaq, Inc. - Common Stock",109.68,84.2,-0.3,100.51,93.91,91.69,110.02,76.59,Financial Services,Financial Data & Stock Exchanges,3284696
+AGYS,"Agilysys, Inc. - Common Stock",119.74,84.2,-6.5,112.07,102.01,94.31,128.07,62.19,Technology,Software - Application,269771
+MTCH,"Match Group, Inc. - Common Stock",42.17,84.1,-9.4,41.5,39.09,37.21,46.53,28.43,Communication Services,Internet Content & Information,3554542
+EOG,"EOG Resources, Inc. Common Stock",151.69,84.1,-8.4,150.25,142.49,139.56,165.54,98.64,Energy,Oil & Gas E&P,3163168
+CCEP,Coca-Cola Europacific Partners plc - Ordinary Shares,116.44,84.1,-1.4,109.13,103.01,101.39,118.06,83.37,Consumer Defensive,Beverages - Non-Alcoholic,1713200
+DBX,"Dropbox, Inc. - Class A Common Stock",35.79,84.1,-5.4,34.94,31.78,29.93,37.83,22.06,Technology,Software - Infrastructure,4600278
+JXN,Jackson Financial Inc. Class A Common Stock ,132.7,83.9,-5.7,132.65,123.05,118.88,140.65,94.43,Financial Services,Insurance - Life,683905
+GRMN,Garmin Ltd. Common Stock (Switzerland),287.65,83.7,-7.8,283.08,265.92,260.29,311.95,192.15,Technology,Scientific & Technical Instruments,786375
+FMX,Fomento Economico Mexicano S.A.B. de C.V. Common Stock,128.21,83.7,-3.3,124.04,121.69,117.96,132.53,91.79,Consumer Defensive,Beverages - Brewers,667419
+FDS,FactSet Research Systems Inc. Common Stock,321.48,83.6,-6.5,306.33,271.85,257.1,343.74,187.46,Financial Services,Financial Data & Stock Exchanges,675505
+DIN,"Dine Brands Global, Inc. Common Stock",36.9,83.4,-5.0,33.05,32.55,31.51,38.86,24.86,Consumer Cyclical,Restaurants,610168
+ALL,Allstate Corporation (The) Common Stock,266.04,83.4,-2.9,248.99,242.53,233.84,273.97,189.52,Financial Services,Insurance - Property & Casualty,1922318
+FAST,Fastenal Company - Common Stock,52.94,83.2,-4.7,51.89,48.5,47.65,55.55,39.28,Industrials,Industrial Distribution,7501669
+JHX,James Hardie Industries plc. Ordinary Shares,28.8,83.1,-7.4,26.7,25.88,24.75,31.08,17.58,Basic Materials,Building Materials,10882585
+MAC,Macerich Company (The) Common Stock,24.29,83.1,-7.7,23.68,23.66,22.64,26.31,16.55,Real Estate,REIT - Retail,3119920
+BATRK,"Atlanta Braves Holdings, Inc. - Series C Common Stock",53.83,82.8,-2.1,51.7,51.11,49.36,54.99,38.57,Communication Services,Entertainment,514192
+DSGX,The Descartes Systems Group Inc. - Common Stock,91.11,82.8,-5.1,88.11,78.62,76.45,95.99,62.82,Technology,Software - Application,453640
+BRKR,Bruker Corporation - Common Stock,60.13,82.7,-9.6,60.0,56.46,51.65,66.54,32.66,Healthcare,Medical Devices,2292373
+TECH,Bio-Techne Corp - Common Stock,72.89,82.7,0.0,72.56,66.54,63.63,72.89,43.12,Healthcare,Biotechnology,3121571
+CHD,"Church & Dwight Company, Inc. Common Stock",111.77,82.6,-2.6,104.53,99.47,98.8,114.74,80.61,Consumer Defensive,Household & Personal Products,1939466
+RCL,Royal Caribbean Cruises Ltd. Common Stock,321.17,82.6,-6.2,292.55,286.89,285.28,342.37,230.3,Consumer Cyclical,Travel Services,2471068
+DAL,"Delta Air Lines, Inc. Common Stock",84.17,82.6,-9.7,82.8,82.06,77.98,93.17,57.48,Industrials,Airlines,6542742
+PYPL,"PayPal Holdings, Inc. - Common Stock",59.19,82.5,-5.1,56.38,52.37,50.7,62.35,38.74,Financial Services,Credit Services,10796576
+SKY,"Champion Homes, Inc. Common Stock",99.0,82.4,-0.4,86.59,83.23,82.91,99.38,65.23,Consumer Cyclical,Residential Construction,609357
+GPN,Global Payments Inc. Common Stock,94.29,82.3,-7.2,87.66,81.38,78.76,101.59,62.06,Industrials,Specialty Business Services,3032611
+WTW,Willis Towers Watson Public Limited Company - Ordinary Shares,357.36,82.3,-0.7,317.4,299.67,297.33,359.85,240.44,Financial Services,Insurance Brokers,550081
+URI,"United Rentals, Inc. Common Stock",1080.61,82.3,-9.7,1074.25,1052.89,988.58,1196.59,706.55,Industrials,Rental & Leasing Services,540220
+EXR,Extra Space Storage Inc Common Stock,160.49,82.1,-0.8,145.8,143.62,142.03,161.78,120.98,Real Estate,REIT - Industrial,1348735
+CSX,CSX Corporation - Common Stock,51.27,82.0,-3.4,49.43,48.56,46.73,53.08,34.53,Industrials,Railroads,10803433
+QTWO,"Q2 Holdings, Inc. Common Stock",69.45,81.8,-8.2,65.07,57.68,55.58,75.62,42.09,Technology,Software - Application,653386
+PRU,"Prudential Financial, Inc. Common Stock",122.16,81.8,-2.4,116.44,112.04,107.51,125.15,88.68,Financial Services,Insurance - Life,1680881
+ITT,ITT Inc. Common Stock ,224.82,81.8,0.0,204.91,201.17,200.77,224.82,168.49,Industrials,Specialty Industrial Machinery,886285
+DEO,Diageo plc Common Stock,100.25,81.7,-1.9,93.15,87.21,85.33,102.16,70.83,Consumer Defensive,Beverages - Wineries & Distilleries,1056620
+PAY,"Paymentus Holdings, Inc. Class A Common Stock",34.67,81.6,-22.3,32.45,30.77,29.44,44.6,20.21,Technology,Software - Infrastructure,813108
+AHR,"American Healthcare REIT, Inc. Common Stock",59.61,81.6,-1.1,54.4,52.92,52.13,60.3,45.01,Real Estate,REIT - Healthcare Facilities,2931157
+WELL,Welltower Inc. Common Stock,248.49,81.6,-0.7,236.13,228.85,222.52,250.26,179.4,Real Estate,REIT - Healthcare Facilities,2799995
+CUZ,Cousins Properties Incorporated Common Stock,29.88,81.6,-6.4,28.65,28.48,26.97,31.93,20.58,Real Estate,REIT - Office,1513571
+MMM,3M Company Common Stock,188.91,81.3,-2.2,173.96,165.71,161.94,193.14,139.28,Industrials,Conglomerates,3442951
+SJM,The J.M. Smucker Company Common Stock,129.79,81.2,-4.2,125.72,116.35,111.95,135.54,86.98,Consumer Defensive,Packaged Foods,1231385
+WAB,Westinghouse Air Brake Technologies Corporation Common Stock,295.39,81.1,-3.2,287.21,279.01,272.77,305.15,207.44,Industrials,Railroads,963935
+JNJ,Johnson & Johnson Common Stock,273.9,81.1,-3.7,266.78,253.56,249.16,284.33,195.82,Healthcare,Drug Manufacturers - General,7512651
+CATY,Cathay General Bancorp - Common Stock,62.67,81.0,-4.4,62.0,60.58,57.95,65.58,46.31,Financial Services,Banks - Regional,438734
+IRON,"Disc Medicine, Inc. - Common Stock",88.81,81.0,-5.3,73.5,73.41,71.18,93.79,55.74,Healthcare,Biotechnology,1060669
+HIW,"Highwoods Properties, Inc. Common Stock",30.23,80.8,-9.2,29.74,29.13,27.15,33.31,19.54,Real Estate,REIT - Office,1128360
+SPOT,Spotify Technology S.A. Ordinary Shares,618.47,80.7,-1.5,556.55,512.21,509.45,627.66,412.75,Communication Services,Internet Content & Information,1596712
+PSA,Public Storage Common Stock,336.02,80.7,-2.0,310.44,309.75,304.12,342.76,250.91,Real Estate,REIT - Industrial,942310
+RNR,RenaissanceRe Holdings Ltd. Common Stock,341.74,80.6,-5.8,341.14,321.5,316.23,362.59,260.12,Financial Services,Insurance - Reinsurance,413389
+SENEA,Seneca Foods Corp. - Class A Common Stock,35.11,80.5,-15.3,34.22,33.69,32.44,41.46,21.64,Consumer Defensive,Packaged Foods,475598
+SKYH,Sky Harbour Group Corporation Class A Common Stock,11.02,80.5,-4.0,10.01,10.01,9.92,11.49,8.4,Real Estate,Real Estate - Development,216830
+PLUS,ePlus inc. - Common Stock,97.29,80.5,-1.3,93.49,88.46,86.05,98.55,72.94,Technology,Software - Application,214128
+BY,"Byline Bancorp, Inc. Common Stock",37.89,80.4,-4.3,37.7,36.67,35.41,39.61,27.52,Financial Services,Banks - Regional,227329
+DE,Deere & Company Common Stock,663.2,80.4,-6.3,659.71,622.05,613.96,707.79,457.64,Industrials,Farm & Heavy Construction Machinery,1243117
+DSGR,"Distribution Solutions Group, Inc. - Common Stock",35.15,80.2,0.0,35.01,32.17,30.82,35.15,19.31,Industrials,Industrial Distribution,261090
+RYZ,Ryerson Holding Corporation Common Stock,28.84,80.1,-13.3,27.52,27.03,26.21,33.26,19.66,Industrials,Metal Fabrication,517326
+OMC,Omnicom Group Inc. Common Stock,90.54,80.0,-1.8,81.62,79.29,78.52,92.23,65.23,Communication Services,Advertising Agencies,2621243
