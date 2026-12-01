@@ -1,572 +1,454 @@
 Ticker,Price,52W_High,Pct_From_52W_High,Sector,Industry
-ADPT,30.89,30.89,0.0,Healthcare,Diagnostics & Research
-WWW,26.03,26.03,0.0,Consumer Cyclical,Footwear & Accessories
-ACOG,10.2,10.2,0.0,Healthcare,Biotechnology
 ZIP,6.75,6.75,0.0,Communication Services,Internet Content & Information
-AMPH,30.36,30.36,0.0,Healthcare,Drug Manufacturers - Specialty & Generic
-SAIL,23.91,23.91,0.0,Technology,Software - Infrastructure
-ALEC,2.84,2.84,0.0,Healthcare,Biotechnology
-ASUR,11.11,11.11,0.0,Technology,Software - Application
-SAFT,104.55,104.55,0.0,Financial Services,Insurance - Property & Casualty
-SLGL,193.84,193.84,0.0,Healthcare,Biotechnology
-SPEG,10.49,10.49,0.0,Financial Services,Shell Companies
-SBUX,109.26,109.3,-0.0,Consumer Cyclical,Restaurants
-SDHI,10.66,10.66,0.0,Financial Services,Shell Companies
-TVAI,10.55,10.55,-0.0,Financial Services,Shell Companies
-RDWR,37.85,37.85,0.0,Technology,Software - Infrastructure
-REPL,24.32,24.32,0.0,Healthcare,Biotechnology
-RSSS,3.14,3.14,0.0,Technology,Software - Application
-TECH,72.88,72.88,0.0,Healthcare,Biotechnology
-UYSC,11.07,11.07,0.0,Financial Services,Shell Companies
-USEA,3.33,3.33,0.0,Industrials,Marine Shipping
-UCFI,5.51,5.51,0.0,Consumer Defensive,Packaged Foods
-CRAI,231.12,231.12,0.0,Industrials,Consulting Services
-CGON,90.06,90.06,0.0,Healthcare,Biotechnology
-BEBE,10.11,10.11,0.0,Financial Services,Shell Companies
-TACH,10.61,10.61,0.0,Financial Services,Shell Companies
-TACO,10.55,10.55,0.0,Financial Services,Shell Companies
-TLS,8.76,8.76,0.0,Technology,Software - Infrastructure
-ELOG,2.36,2.36,0.0,Industrials,Integrated Freight & Logistics
-CEPO,10.84,10.84,0.0,Financial Services,Shell Companies
-EGHA,10.5,10.5,0.0,Financial Services,Shell Companies
-EVOX,10.19,10.19,0.0,Financial Services,Shell Companies
-DSGR,35.15,35.15,0.0,Industrials,Industrial Distribution
-CUB,11.0,11.0,0.0,Financial Services,Shell Companies
-EFTY,15.02,15.02,0.0,Industrials,Consulting Services
-DMAA,10.92,10.92,0.0,Financial Services,Shell Companies
-GDYN,14.47,14.47,0.0,Technology,Information Technology Services
-HCAC,10.3,10.3,0.0,Financial Services,Shell Companies
-GCT,67.35,67.35,0.0,Technology,Software - Infrastructure
-FROG,116.89,116.89,0.0,Technology,Software - Application
-WENN,10.49,10.49,0.0,Financial Services,Shell Companies
-DMII,10.26,10.26,0.0,Financial Services,Shell Companies
-RSKD,10.5,10.5,0.0,Technology,Software - Application
-DRDB,10.83,10.83,0.0,Financial Services,Shell Companies
-WEN,9.18,9.18,0.0,Consumer Cyclical,Restaurants
-GTERA,10.5,10.5,0.0,Financial Services,Shell Companies
-COTY,4.4,4.4,0.0,Consumer Defensive,Household & Personal Products
-VHCP,10.12,10.12,0.0,Financial Services,Shell Companies
-GSHR,10.68,10.68,0.0,Financial Services,Shell Companies
-LCCC,10.68,10.68,0.0,Financial Services,Shell Companies
-GSAT,86.73,86.76,-0.0,Communication Services,Telecom Services
-FERA,10.64,10.64,0.0,Financial Services,Shell Companies
-FENC,14.43,14.43,0.0,Healthcare,Biotechnology
-DRI,244.26,244.26,0.0,Consumer Cyclical,Restaurants
-FMBM,47.1,47.1,0.0,Financial Services,Banks - Regional
-PC,9.4,9.4,0.0,Industrials,Specialty Business Services
-PCAP,10.47,10.47,0.0,Financial Services,Shell Companies
-GTN,6.61,6.61,0.0,Communication Services,Broadcasting
-PGAC,10.89,10.89,0.0,Financial Services,Shell Companies
-OABI,5.41,5.41,0.0,Healthcare,Biotechnology
-LFAC,10.15,10.15,0.0,Financial Services,Shell Companies
-OGN,13.92,13.92,0.0,Healthcare,Drug Manufacturers - General
-WTG,11.42,11.42,0.0,Financial Services,Shell Companies
-PAII,10.41,10.41,-0.0,Financial Services,Shell Companies
-MSI,546.75,546.75,0.0,Technology,Communication Equipment
-TASK,9.47,9.47,0.0,Technology,Information Technology Services
-SZZL,10.57,10.57,0.0,Financial Services,Shell Companies
-SWIM,8.57,8.57,0.0,Industrials,Building Products & Equipment
-OST,1.7,1.7,0.0,Technology,Electronic Components
-PMTR,10.52,10.52,0.0,Financial Services,Shell Companies
-IGAC,10.2,10.2,0.0,Financial Services,Shell Companies
-EVAC,10.45,10.45,0.0,Financial Services,Shell Companies
-OYSE,10.49,10.49,0.0,Financial Services,Shell Companies
-PACH,10.44,10.44,0.0,Financial Services,Shell Companies
-ICCC,11.94,11.94,0.0,Healthcare,Biotechnology
-NTSK,28.64,28.64,0.0,Technology,Software - Infrastructure
-OPK,1.88,1.88,0.0,Healthcare,Diagnostics & Research
-ITT,224.5,224.5,0.0,Industrials,Specialty Industrial Machinery
-JENA,10.49,10.49,0.0,Financial Services,Shell Companies
-VRSN,323.26,323.26,0.0,Technology,Software - Infrastructure
-ZS,260.46,260.46,0.0,Technology,Software - Infrastructure
-KBON,10.2,10.2,0.0,Financial Services,Shell Companies
-ITHA,10.13,10.13,0.0,Financial Services,Shell Companies
-LTH,48.56,48.56,0.0,Consumer Cyclical,Leisure
-IRHO,10.13,10.13,0.0,Financial Services,Shell Companies
-INAC,10.47,10.47,0.0,Financial Services,Shell Companies
-CRAQ,10.49,10.49,0.0,Financial Services,Shell Companies
-ANF,186.12,186.12,0.0,Consumer Cyclical,Apparel Retail
-R,286.96,286.96,0.0,Industrials,Rental & Leasing Services
-BIII,10.28,10.28,0.0,Financial Services,Shell Companies
-ALUB,10.18,10.18,0.0,Financial Services,Shell Companies
-BLZR,10.31,10.31,0.0,Financial Services,Shell Companies
-BLUW,10.46,10.46,0.0,Financial Services,Shell Companies
-BLRK,10.16,10.16,0.0,Financial Services,Shell Companies
-EGG,11.4,11.4,0.0,Industrials,Consulting Services
-JACS,10.87,10.87,0.0,Financial Services,Shell Companies
-XERS,17.96,17.96,0.0,Healthcare,Drug Manufacturers - Specialty & Generic
-DIS,128.59,128.59,0.0,Communication Services,Entertainment
-XNCR,39.98,39.98,0.0,Healthcare,Biotechnology
-ZKP,10.1,10.1,0.0,Financial Services,Shell Companies
-HZO,52.98,52.98,0.0,Consumer Cyclical,Specialty Retail
-LWAC,10.42,10.42,0.0,Financial Services,Shell Companies
-MBVI,10.36,10.36,0.0,Financial Services,Shell Companies
-MAGH,6.76,6.76,0.0,Industrials,Engineering & Construction
-NMP,10.49,10.49,0.0,Financial Services,Shell Companies
-LKSP,10.36,10.36,0.0,Financial Services,Shell Companies
-MESH,10.15,10.15,0.0,Financial Services,Shell Companies
-LLYVA,107.32,107.32,0.0,Communication Services,Entertainment
-MKLY,10.35,10.35,0.0,Financial Services,Shell Companies
-MGRT,154.87,154.87,0.0,Technology,Information Technology Services
-LIND,40.56,40.56,0.0,Consumer Cyclical,Travel Services
-QUMS,10.45,10.45,0.0,Financial Services,Shell Companies
-QSEA,10.8,10.8,0.0,Financial Services,Shell Companies
-BPAC,10.32,10.32,0.0,Unknown,
-LPBB,10.9,10.9,0.0,Financial Services,Shell Companies
-SOUL,10.57,10.57,0.0,Financial Services,Shell Companies
-KRSA,44.66,44.66,0.0,Healthcare,Biotechnology
-KOD,118.26,118.26,0.0,Healthcare,Biotechnology
-CTKB,6.69,6.69,0.0,Healthcare,Medical Devices
+ZIM,29.53,29.53,0.0,Industrials,Marine Shipping
 AZTA,49.76,49.76,0.0,Healthcare,Medical Instruments & Supplies
-AXGN,61.11,61.11,0.0,Healthcare,Medical Devices
-CHAR,11.05,11.05,0.0,Financial Services,Shell Companies
-CRAC,10.32,10.32,0.0,Financial Services,Shell Companies
 BGIN,5.72,5.72,0.0,Technology,Computer Hardware
-RDAG,10.51,10.52,-0.1,Financial Services,Shell Companies
-DYOR,10.19,10.2,-0.1,Financial Services,Shell Companies
-KSS,27.73,27.77,-0.1,Consumer Cyclical,Department Stores
-LPAA,11.17,11.19,-0.1,Financial Services,Shell Companies
-AXIN,10.41,10.42,-0.1,Financial Services,Shell Companies
+AXGN,61.11,61.11,0.0,Healthcare,Medical Devices
+CGON,90.06,90.06,0.0,Healthcare,Biotechnology
+R,286.96,286.96,0.0,Industrials,Rental & Leasing Services
+RSKD,10.5,10.5,0.0,Technology,Software - Application
+OGN,13.92,13.92,0.0,Healthcare,Drug Manufacturers - General
+ZS,260.46,260.46,0.0,Technology,Software - Infrastructure
+GSAT,86.73,86.76,-0.0,Communication Services,Telecom Services
+ICCC,11.94,11.94,0.0,Healthcare,Biotechnology
+FENC,14.43,14.43,0.0,Healthcare,Biotechnology
+ANF,186.12,186.12,0.0,Consumer Cyclical,Apparel Retail
+XERS,17.96,17.96,0.0,Healthcare,Drug Manufacturers - Specialty & Generic
+XNCR,39.98,39.98,0.0,Healthcare,Biotechnology
+COTY,4.4,4.4,0.0,Consumer Defensive,Household & Personal Products
+FROG,116.89,116.89,0.0,Technology,Software - Application
+GCT,67.35,67.35,0.0,Technology,Software - Infrastructure
+DRI,244.26,244.26,0.0,Consumer Cyclical,Restaurants
+DSGR,35.15,35.15,0.0,Industrials,Industrial Distribution
+ELOG,2.36,2.36,0.0,Industrials,Integrated Freight & Logistics
+EFTY,15.02,15.02,0.0,Industrials,Consulting Services
+DIS,128.59,128.59,0.0,Communication Services,Entertainment
+FMBM,47.1,47.1,0.0,Financial Services,Banks - Regional
+EGG,11.4,11.4,0.0,Industrials,Consulting Services
+GTN,6.61,6.61,0.0,Communication Services,Broadcasting
+CRAI,231.12,231.12,0.0,Industrials,Consulting Services
+CTKB,6.69,6.69,0.0,Healthcare,Medical Devices
+ITT,224.5,224.5,0.0,Industrials,Specialty Industrial Machinery
+LTH,48.56,48.56,0.0,Consumer Cyclical,Leisure
+MSI,546.75,546.75,0.0,Technology,Communication Equipment
+SAIL,23.91,23.91,0.0,Technology,Software - Infrastructure
+SAFT,104.55,104.55,0.0,Financial Services,Insurance - Property & Casualty
+RSSS,3.14,3.14,0.0,Technology,Software - Application
+REPL,24.32,24.32,0.0,Healthcare,Biotechnology
+RDWR,37.85,37.85,0.0,Technology,Software - Infrastructure
+OPK,1.88,1.88,0.0,Healthcare,Diagnostics & Research
+OABI,5.41,5.41,0.0,Healthcare,Biotechnology
+PC,9.4,9.4,0.0,Industrials,Specialty Business Services
+OST,1.7,1.7,0.0,Technology,Electronic Components
+ASUR,11.11,11.11,0.0,Technology,Software - Application
+ADPT,30.89,30.89,0.0,Healthcare,Diagnostics & Research
+ALEC,2.84,2.84,0.0,Healthcare,Biotechnology
+ACOG,10.2,10.2,0.0,Healthcare,Biotechnology
+AMPH,30.36,30.36,0.0,Healthcare,Drug Manufacturers - Specialty & Generic
+WWW,26.03,26.03,0.0,Consumer Cyclical,Footwear & Accessories
+NTSK,28.64,28.64,0.0,Technology,Software - Infrastructure
+SBUX,109.26,109.3,-0.0,Consumer Cyclical,Restaurants
+TLS,8.76,8.76,0.0,Technology,Software - Infrastructure
+TASK,9.47,9.47,0.0,Technology,Information Technology Services
+SWIM,8.57,8.57,0.0,Industrials,Building Products & Equipment
+MGRT,154.87,154.87,0.0,Technology,Information Technology Services
+SLGL,193.84,193.84,0.0,Healthcare,Biotechnology
+LLYVA,107.32,107.32,0.0,Communication Services,Entertainment
+WEN,9.18,9.18,0.0,Consumer Cyclical,Restaurants
+GDYN,14.47,14.47,0.0,Technology,Information Technology Services
+TECH,72.88,72.88,0.0,Healthcare,Biotechnology
+KOD,118.26,118.26,0.0,Healthcare,Biotechnology
+KRSA,44.66,44.66,0.0,Healthcare,Biotechnology
+LIND,40.56,40.56,0.0,Consumer Cyclical,Travel Services
+UCFI,5.51,5.51,0.0,Consumer Defensive,Packaged Foods
+USEA,3.33,3.33,0.0,Industrials,Marine Shipping
+VRSN,323.26,323.26,0.0,Technology,Software - Infrastructure
+MAGH,6.76,6.76,0.0,Industrials,Engineering & Construction
 IBN,36.48,36.5,-0.1,Financial Services,Banks - Regional
-TXNM,58.94,58.99,-0.1,Utilities,Utilities - Regulated Electric
+KSS,27.73,27.77,-0.1,Consumer Cyclical,Department Stores
 EML,31.73,31.76,-0.1,Industrials,Tools & Accessories
-RNGT,10.25,10.27,-0.2,Financial Services,Shell Companies
-ADAC,10.14,10.16,-0.2,Financial Services,Shell Companies
-KCHV,10.59,10.61,-0.2,Financial Services,Shell Companies
-FCRS,10.27,10.3,-0.2,Financial Services,Shell Companies
-PG,172.96,173.23,-0.2,Consumer Defensive,Household & Personal Products
-DAAQ,10.53,10.55,-0.2,Financial Services,Shell Companies
-ESQ,134.24,134.52,-0.2,Financial Services,Banks - Regional
-TDAC,10.9,10.92,-0.2,Financial Services,Shell Companies
-DNMX,10.14,10.16,-0.2,Financial Services,Shell Companies
-VNME,10.37,10.39,-0.2,Financial Services,Shell Companies
-MMTX,10.28,10.3,-0.2,Financial Services,Shell Companies
-NPAC,10.58,10.6,-0.2,Financial Services,Shell Companies
-BRZE,46.55,46.64,-0.2,Technology,Software - Application
-APAC,10.32,10.34,-0.2,Financial Services,Shell Companies
-IRWD,5.38,5.39,-0.2,Healthcare,Drug Manufacturers - Specialty & Generic
+TXNM,58.94,58.99,-0.1,Utilities,Utilities - Regulated Electric
 BMBL,6.0,6.01,-0.2,Communication Services,Internet Content & Information
+PG,172.96,173.23,-0.2,Consumer Defensive,Household & Personal Products
+BRZE,46.55,46.64,-0.2,Technology,Software - Application
+ESQ,134.24,134.52,-0.2,Financial Services,Banks - Regional
+IRWD,5.38,5.39,-0.2,Healthcare,Drug Manufacturers - Specialty & Generic
 PTC,196.52,196.85,-0.2,Technology,Software - Application
-RAC,10.61,10.63,-0.2,Financial Services,Shell Companies
-APD,318.21,319.09,-0.3,Basic Materials,Specialty Chemicals
-CRVL,93.2,93.47,-0.3,Financial Services,Insurance Brokers
-CCAQ,10.67,10.7,-0.3,Financial Services,Shell Companies
-SBXE,10.15,10.18,-0.3,Financial Services,Shell Companies
-LATA,10.26,10.29,-0.3,Financial Services,Shell Companies
-RANG,10.95,10.98,-0.3,Financial Services,Shell Companies
-NATL,49.46,49.6,-0.3,Technology,Software - Application
-PRTH,7.92,7.94,-0.3,Technology,Software - Infrastructure
-TOP,17.4,17.45,-0.3,Financial Services,Capital Markets
-SGHT,11.34,11.37,-0.3,Healthcare,Medical Devices
-YCY,10.35,10.38,-0.3,Financial Services,Shell Companies
 SLAB,222.19,222.8,-0.3,Technology,Semiconductors
-AVPT,17.67,17.73,-0.3,Technology,Software - Infrastructure
+TOP,17.4,17.45,-0.3,Financial Services,Capital Markets
+PRTH,7.92,7.94,-0.3,Technology,Software - Infrastructure
 CET,53.79,53.96,-0.3,Financial Services,Asset Management
-KIDS,33.84,33.99,-0.4,Healthcare,Medical Devices
+CRVL,93.2,93.47,-0.3,Financial Services,Insurance Brokers
+APD,318.21,319.09,-0.3,Basic Materials,Specialty Chemicals
+NATL,49.46,49.6,-0.3,Technology,Software - Application
+AVPT,17.67,17.73,-0.3,Technology,Software - Infrastructure
+SGHT,11.34,11.37,-0.3,Healthcare,Medical Devices
+VPV,11.12,11.16,-0.4,Financial Services,Asset Management
 TBCH,16.97,17.04,-0.4,Technology,Consumer Electronics
 PAYO,7.2,7.23,-0.4,Technology,Software - Infrastructure
-ALF,10.91,10.95,-0.4,Financial Services,Shell Companies
-VPV,11.12,11.16,-0.4,Financial Services,Asset Management
-OBA,10.41,10.45,-0.4,Financial Services,Shell Companies
-TAVI,10.83,10.87,-0.4,Financial Services,Shell Companies
-SCPQ,10.1,10.14,-0.4,Financial Services,Shell Companies
-ADT,9.9,9.95,-0.5,Industrials,Security & Protection Services
-CHEC,10.35,10.4,-0.5,Financial Services,Shell Companies
-UPS,113.57,114.18,-0.5,Industrials,Integrated Freight & Logistics
-USFD,112.01,112.52,-0.5,Consumer Defensive,Food Distribution
-BDCI,10.2,10.25,-0.5,Financial Services,Shell Companies
-LIVN,94.61,95.08,-0.5,Healthcare,Medical Devices
-TDWD,10.19,10.24,-0.5,Financial Services,Shell Companies
-VCEL,61.05,61.37,-0.5,Healthcare,Biotechnology
+KIDS,33.84,33.99,-0.4,Healthcare,Medical Devices
 SN,235.7,236.98,-0.5,Consumer Cyclical,"Furnishings, Fixtures & Appliances"
-SIGI,104.25,104.93,-0.6,Financial Services,Insurance - Property & Casualty
-SVAQ,10.25,10.31,-0.6,Financial Services,Shell Companies
-ORIQ,10.46,10.52,-0.6,Financial Services,Shell Companies
-GIW,10.24,10.3,-0.6,Financial Services,Shell Companies
-CVCO,705.67,710.08,-0.6,Consumer Cyclical,Residential Construction
-CCII,10.34,10.4,-0.6,Financial Services,Shell Companies
+VCEL,61.05,61.37,-0.5,Healthcare,Biotechnology
+ADT,9.9,9.95,-0.5,Industrials,Security & Protection Services
+LIVN,94.61,95.08,-0.5,Healthcare,Medical Devices
+USFD,112.01,112.52,-0.5,Consumer Defensive,Food Distribution
+UPS,113.57,114.18,-0.5,Industrials,Integrated Freight & Logistics
 PUBM,20.59,20.71,-0.6,Technology,Software - Application
+CVCO,705.67,710.08,-0.6,Consumer Cyclical,Residential Construction
 NDAQ,109.38,110.02,-0.6,Financial Services,Financial Data & Stock Exchanges
-CRAN,10.15,10.21,-0.6,Financial Services,Shell Companies
-AMRX,21.74,21.9,-0.7,Healthcare,Drug Manufacturers - Specialty & Generic
-CME,317.17,319.37,-0.7,Financial Services,Financial Data & Stock Exchanges
-LLYVK,109.53,110.35,-0.7,Communication Services,Entertainment
-GKOS,262.21,264.06,-0.7,Healthcare,Medical Devices
+SIGI,104.25,104.93,-0.6,Financial Services,Insurance - Property & Casualty
 CSL,411.31,414.41,-0.7,Industrials,Building Products & Equipment
+LLYVK,109.53,110.35,-0.7,Communication Services,Entertainment
 AVBH,34.7,34.95,-0.7,Financial Services,Banks - Regional
-TLNC,10.31,10.38,-0.7,Financial Services,Shell Companies
-AIIA,10.35,10.42,-0.7,Financial Services,Shell Companies
-ATR,145.17,146.35,-0.8,Healthcare,Medical Instruments & Supplies
-WSBK,13.78,13.89,-0.8,Financial Services,Banks - Regional
-GPAC,10.15,10.23,-0.8,Financial Services,Shell Companies
+CME,317.17,319.37,-0.7,Financial Services,Financial Data & Stock Exchanges
+AMRX,21.74,21.9,-0.7,Healthcare,Drug Manufacturers - Specialty & Generic
+GKOS,262.21,264.06,-0.7,Healthcare,Medical Devices
 DUK,130.88,131.91,-0.8,Utilities,Utilities - Regulated Electric
-AWK,152.53,153.76,-0.8,Utilities,Utilities - Regulated Water
-SPOT,622.55,627.66,-0.8,Communication Services,Internet Content & Information
-BWIN,32.23,32.49,-0.8,Financial Services,Insurance Brokers
-AJG,290.22,292.5,-0.8,Financial Services,Insurance Brokers
 ALLE,191.13,192.69,-0.8,Industrials,Security & Protection Services
-FDGX,10.31,10.4,-0.9,Financial Services,Shell Companies
-SAC,10.15,10.24,-0.9,Financial Services,Shell Companies
-HWBK,39.73,40.1,-0.9,Financial Services,Banks - Regional
-SPG,233.24,235.27,-0.9,Real Estate,REIT - Retail
+ATR,145.17,146.35,-0.8,Healthcare,Medical Instruments & Supplies
+BWIN,32.23,32.49,-0.8,Financial Services,Insurance Brokers
+SPOT,622.55,627.66,-0.8,Communication Services,Internet Content & Information
+WSBK,13.78,13.89,-0.8,Financial Services,Banks - Regional
+JCSE,1.59,1.6,-0.8,Industrials,Specialty Industrial Machinery
+AJG,290.22,292.5,-0.8,Financial Services,Insurance Brokers
+AWK,152.53,153.76,-0.8,Utilities,Utilities - Regulated Water
 WM,245.1,247.29,-0.9,Industrials,Waste Management
-NWAX,10.12,10.22,-0.9,Financial Services,Shell Companies
-DSAC,10.1,10.19,-0.9,Financial Services,Shell Companies
-WEC,117.89,119.09,-1.0,Utilities,Utilities - Regulated Electric
-CBLL,29.71,30.0,-1.0,Healthcare,Medical Devices
-UPBD,28.54,28.84,-1.0,Technology,Software - Application
-VLTO,119.09,120.31,-1.0,Industrials,Pollution & Treatment Controls
-COPL,10.71,10.82,-1.0,Financial Services,Shell Companies
-RLGT,9.75,9.85,-1.0,Industrials,Integrated Freight & Logistics
+SPG,233.24,235.27,-0.9,Real Estate,REIT - Retail
+HWBK,39.73,40.1,-0.9,Financial Services,Banks - Regional
 DGX,262.99,265.64,-1.0,Healthcare,Diagnostics & Research
-MAS,86.38,87.23,-1.0,Industrials,Building Products & Equipment
-KNSA,102.2,103.22,-1.0,Healthcare,Drug Manufacturers - Specialty & Generic
+WEC,117.89,119.09,-1.0,Utilities,Utilities - Regulated Electric
 WTW,356.16,359.85,-1.0,Financial Services,Insurance Brokers
-TFX,166.51,168.31,-1.1,Healthcare,Medical Instruments & Supplies
+MAS,86.38,87.23,-1.0,Industrials,Building Products & Equipment
+RLGT,9.75,9.85,-1.0,Industrials,Integrated Freight & Logistics
+CBLL,29.71,30.0,-1.0,Healthcare,Medical Devices
+VLTO,119.09,120.31,-1.0,Industrials,Pollution & Treatment Controls
+UPBD,28.54,28.84,-1.0,Technology,Software - Application
+KNSA,102.2,103.22,-1.0,Healthcare,Drug Manufacturers - Specialty & Generic
 CBRL,75.73,76.59,-1.1,Consumer Cyclical,Restaurants
+TFX,166.51,168.31,-1.1,Healthcare,Medical Instruments & Supplies
 RXO,29.15,29.47,-1.1,Industrials,Trucking
-CB,377.24,381.28,-1.1,Financial Services,Insurance - Property & Casualty
-ULBI,15.61,15.79,-1.1,Industrials,Electrical Equipment & Parts
-RSVR,10.98,11.1,-1.1,Communication Services,Entertainment
-III,6.35,6.42,-1.1,Technology,Information Technology Services
-LSBK,18.78,18.99,-1.1,Financial Services,Banks - Regional
 CAH,280.81,283.85,-1.1,Healthcare,Medical Distribution
+CB,377.24,381.28,-1.1,Financial Services,Insurance - Property & Casualty
+III,6.35,6.42,-1.1,Technology,Information Technology Services
 COKE,217.65,219.99,-1.1,Consumer Defensive,Beverages - Non-Alcoholic
-CTAS,225.8,228.58,-1.2,Industrials,Specialty Business Services
-EG,430.8,436.0,-1.2,Financial Services,Insurance - Reinsurance
+ULBI,15.61,15.79,-1.1,Industrials,Electrical Equipment & Parts
+LSBK,18.78,18.99,-1.1,Financial Services,Banks - Regional
+RSVR,10.98,11.1,-1.1,Communication Services,Entertainment
 SKY,98.22,99.38,-1.2,Consumer Cyclical,Residential Construction
-VRNS,49.54,50.12,-1.2,Technology,Software - Infrastructure
-EVRG,87.02,88.04,-1.2,Utilities,Utilities - Regulated Electric
-A,181.25,183.52,-1.2,Healthcare,Diagnostics & Research
 PGNY,36.7,37.15,-1.2,Healthcare,Healthcare Plans
-CAPN,11.4,11.55,-1.3,Financial Services,Shell Companies
+VRNS,49.54,50.12,-1.2,Technology,Software - Infrastructure
+CPA,151.49,153.39,-1.2,Industrials,Airlines
+A,181.25,183.52,-1.2,Healthcare,Diagnostics & Research
+EVRG,87.02,88.04,-1.2,Utilities,Utilities - Regulated Electric
+EG,430.8,436.0,-1.2,Financial Services,Insurance - Reinsurance
+CTAS,225.8,228.58,-1.2,Industrials,Specialty Business Services
+AAPL,354.0,358.54,-1.3,Technology,Consumer Electronics
+CCEP,116.49,118.06,-1.3,Consumer Defensive,Beverages - Non-Alcoholic
 CARL,19.61,19.87,-1.3,Healthcare,Health Information Services
+RGA,275.79,279.48,-1.3,Financial Services,Insurance - Reinsurance
+EXR,159.75,161.78,-1.3,Real Estate,REIT - Industrial
 MA,663.77,672.68,-1.3,Financial Services,Credit Services
 EQH,55.04,55.79,-1.3,Financial Services,Asset Management
-EXR,159.75,161.78,-1.3,Real Estate,REIT - Industrial
-ADP,315.16,319.43,-1.3,Technology,Software - Application
-AAPL,354.0,358.54,-1.3,Technology,Consumer Electronics
-WTRG,46.04,46.64,-1.3,Utilities,Utilities - Regulated Water
-AIZ,324.03,328.18,-1.3,Financial Services,Insurance - Property & Casualty
-CCEP,116.49,118.06,-1.3,Consumer Defensive,Beverages - Non-Alcoholic
-PERI,11.3,11.45,-1.3,Communication Services,Advertising Agencies
-FSHP,11.4,11.55,-1.3,Financial Services,Shell Companies
-CON,43.03,43.59,-1.3,Healthcare,Medical Care Facilities
-MDLZ,66.96,67.81,-1.3,Consumer Defensive,Confectioners
+DD,154.58,156.68,-1.3,Basic Materials,Specialty Chemicals
 ICE,178.16,180.59,-1.3,Financial Services,Financial Data & Stock Exchanges
+AIZ,324.03,328.18,-1.3,Financial Services,Insurance - Property & Casualty
+CON,43.03,43.59,-1.3,Healthcare,Medical Care Facilities
+VABK,49.35,50.0,-1.3,Financial Services,Banks - Regional
 KMDA,8.6,8.72,-1.3,Healthcare,Drug Manufacturers - Specialty & Generic
-RGA,275.79,279.48,-1.3,Financial Services,Insurance - Reinsurance
-TRV,403.64,409.25,-1.4,Financial Services,Insurance - Property & Casualty
+MDLZ,66.96,67.81,-1.3,Consumer Defensive,Confectioners
+PERI,11.3,11.45,-1.3,Communication Services,Advertising Agencies
+WTRG,46.04,46.64,-1.3,Utilities,Utilities - Regulated Water
+ADP,315.16,319.43,-1.3,Technology,Software - Application
+TCBS,18.16,18.42,-1.4,Financial Services,Banks - Regional
 S,25.89,26.27,-1.4,Technology,Software - Infrastructure
 KYMR,173.0,175.53,-1.4,Healthcare,Biotechnology
-AFG,158.9,161.19,-1.4,Financial Services,Insurance - Property & Casualty
-TCBS,18.16,18.42,-1.4,Financial Services,Banks - Regional
+TRV,403.64,409.25,-1.4,Financial Services,Insurance - Property & Casualty
 VNT,45.3,45.92,-1.4,Technology,Scientific & Technical Instruments
 CHH,122.74,124.46,-1.4,Consumer Cyclical,Lodging
 EXPO,90.9,92.17,-1.4,Industrials,Engineering & Construction
-BCSS,10.25,10.41,-1.5,Financial Services,Shell Companies
+AFG,158.9,161.19,-1.4,Financial Services,Insurance - Property & Casualty
+XEL,80.78,82.01,-1.5,Utilities,Utilities - Regulated Electric
+FLYW,23.38,23.74,-1.5,Technology,Software - Infrastructure
+MRSH,214.75,218.04,-1.5,Financial Services,Insurance Brokers
+EWTX,48.01,48.74,-1.5,Healthcare,Biotechnology
+TVC,23.74,24.09,-1.5,Unknown,
 BLMN,11.67,11.85,-1.5,Consumer Cyclical,Restaurants
 AMPL,17.5,17.77,-1.5,Technology,Software - Application
-MSEX,58.59,59.47,-1.5,Utilities,Utilities - Regulated Water
-XEL,80.78,82.01,-1.5,Utilities,Utilities - Regulated Electric
 LH,370.44,376.11,-1.5,Healthcare,Diagnostics & Research
-MRSH,214.75,218.04,-1.5,Financial Services,Insurance Brokers
-FLYW,23.38,23.74,-1.5,Technology,Software - Infrastructure
 RSG,251.73,255.56,-1.5,Industrials,Waste Management
+MSEX,58.59,59.47,-1.5,Utilities,Utilities - Regulated Water
 PROV,18.29,18.57,-1.5,Financial Services,Banks - Regional
-EWTX,48.01,48.74,-1.5,Healthcare,Biotechnology
-CEPF,10.34,10.5,-1.5,Financial Services,Shell Companies
-ACGL,109.11,110.89,-1.6,Financial Services,Insurance - Diversified
-ZBH,108.7,110.43,-1.6,Healthcare,Medical Devices
-TAK,22.66,23.02,-1.6,Healthcare,Drug Manufacturers - Specialty & Generic
-SBGI,16.02,16.29,-1.6,Communication Services,Broadcasting
-ACCO,5.49,5.58,-1.6,Industrials,Business Equipment & Supplies
-AVZO,5.3,5.39,-1.6,Healthcare,Biotechnology
-ABM,54.39,55.3,-1.6,Industrials,Specialty Business Services
-ED,119.09,120.97,-1.6,Utilities,Utilities - Regulated Electric
-CRBG,35.76,36.35,-1.6,Financial Services,Asset Management
-FCN,208.95,212.29,-1.6,Industrials,Consulting Services
-GFF,106.23,108.01,-1.6,Industrials,Building Products & Equipment
-MMM,190.04,193.14,-1.6,Industrials,Conglomerates
-HNNA,10.21,10.38,-1.6,Financial Services,Asset Management
 AWR,89.08,90.54,-1.6,Utilities,Utilities - Regulated Water
-COST,1079.73,1097.81,-1.6,Consumer Defensive,Discount Stores
+SBGI,16.02,16.29,-1.6,Communication Services,Broadcasting
+AVZO,5.3,5.39,-1.6,Healthcare,Biotechnology
 AFL,126.28,128.29,-1.6,Financial Services,Insurance - Life
+ED,119.09,120.97,-1.6,Utilities,Utilities - Regulated Electric
+ACCO,5.49,5.58,-1.6,Industrials,Business Equipment & Supplies
+ABM,54.39,55.3,-1.6,Industrials,Specialty Business Services
+ZBH,108.7,110.43,-1.6,Healthcare,Medical Devices
+GFF,106.23,108.01,-1.6,Industrials,Building Products & Equipment
+CRBG,35.76,36.35,-1.6,Financial Services,Asset Management
+MMM,190.04,193.14,-1.6,Industrials,Conglomerates
+ACGL,109.11,110.89,-1.6,Financial Services,Insurance - Diversified
+HNNA,10.21,10.38,-1.6,Financial Services,Asset Management
+FCN,208.95,212.29,-1.6,Industrials,Consulting Services
+COST,1079.73,1097.81,-1.6,Consumer Defensive,Discount Stores
+TAK,22.66,23.02,-1.6,Healthcare,Drug Manufacturers - Specialty & Generic
 CINF,189.89,193.12,-1.7,Financial Services,Insurance - Property & Casualty
-OGE,50.88,51.74,-1.7,Utilities,Utilities - Regulated Electric
-CROX,160.93,163.72,-1.7,Consumer Cyclical,Footwear & Accessories
-MAR,420.95,428.44,-1.7,Consumer Cyclical,Lodging
-KNSL,409.31,416.51,-1.7,Financial Services,Insurance - Property & Casualty
-ECL,309.72,315.01,-1.7,Basic Materials,Specialty Chemicals
-DD,154.58,157.28,-1.7,Basic Materials,Specialty Chemicals
-FIRY,16.72,17.01,-1.7,Communication Services,Electronic Gaming & Multimedia
 TLIH,5.8,5.9,-1.7,Industrials,Industrial Distribution
-BIXI,10.15,10.33,-1.7,Financial Services,Shell Companies
-GRDN,51.89,52.82,-1.8,Healthcare,Medical Care Facilities
-GILD,175.06,178.29,-1.8,Healthcare,Drug Manufacturers - General
+RLI,67.26,68.43,-1.7,Financial Services,Insurance - Property & Casualty
+KNSL,409.31,416.26,-1.7,Financial Services,Insurance - Property & Casualty
+MAR,420.95,428.44,-1.7,Consumer Cyclical,Lodging
+CROX,160.93,163.72,-1.7,Consumer Cyclical,Footwear & Accessories
+FIRY,16.72,17.01,-1.7,Communication Services,Electronic Gaming & Multimedia
+OGE,50.88,51.74,-1.7,Utilities,Utilities - Regulated Electric
+ECL,309.72,315.01,-1.7,Basic Materials,Specialty Chemicals
 DEO,100.31,102.16,-1.8,Consumer Defensive,Beverages - Wineries & Distilleries
+GRDN,51.89,52.82,-1.8,Healthcare,Medical Care Facilities
 PLUS,96.79,98.55,-1.8,Technology,Software - Application
+GILD,175.06,178.29,-1.8,Healthcare,Drug Manufacturers - General
 TGTX,68.89,70.13,-1.8,Healthcare,Biotechnology
-ELAN,26.33,26.84,-1.9,Healthcare,Drug Manufacturers - Specialty & Generic
-SIRI,32.5,33.13,-1.9,Communication Services,Entertainment
+MLAB,139.47,142.06,-1.8,Technology,Scientific & Technical Instruments
 STGW,11.42,11.64,-1.9,Communication Services,Advertising Agencies
+SIRI,32.5,33.13,-1.9,Communication Services,Entertainment
 BANF,120.43,122.75,-1.9,Financial Services,Banks - Regional
-OMC,90.5,92.23,-1.9,Communication Services,Advertising Agencies
-NVRI,24.77,25.25,-1.9,Industrials,Waste Management
-AHR,59.15,60.3,-1.9,Real Estate,REIT - Healthcare Facilities
-WAT,470.91,480.07,-1.9,Healthcare,Diagnostics & Research
-XHR,21.79,22.22,-1.9,Real Estate,REIT - Hotel & Motel
-AMGN,466.52,475.73,-1.9,Healthcare,Drug Manufacturers - General
+ELAN,26.33,26.84,-1.9,Healthcare,Drug Manufacturers - Specialty & Generic
 FIZZ,36.93,37.65,-1.9,Consumer Defensive,Beverages - Non-Alcoholic
-MLAB,139.47,142.23,-1.9,Technology,Scientific & Technical Instruments
-GHC,1264.59,1288.78,-1.9,Industrials,Conglomerates
 CBNA,51.82,52.85,-1.9,Financial Services,Banks - Regional
+OMC,90.5,92.23,-1.9,Communication Services,Advertising Agencies
+AHR,59.15,60.3,-1.9,Real Estate,REIT - Healthcare Facilities
+XHR,21.79,22.22,-1.9,Real Estate,REIT - Hotel & Motel
+GHC,1264.59,1288.78,-1.9,Industrials,Conglomerates
+NVRI,24.77,25.25,-1.9,Industrials,Waste Management
+AMGN,466.52,475.73,-1.9,Healthcare,Drug Manufacturers - General
+WAT,470.91,480.07,-1.9,Healthcare,Diagnostics & Research
 WRB,77.75,79.34,-2.0,Financial Services,Insurance - Property & Casualty
-WELL,245.35,250.26,-2.0,Real Estate,REIT - Healthcare Facilities
-DTSQ,11.47,11.7,-2.0,Financial Services,Shell Companies
-MET,100.86,102.96,-2.0,Financial Services,Insurance - Life
-RGR,51.6,52.63,-2.0,Industrials,Aerospace & Defense
-TVC,23.74,24.23,-2.0,Unknown,
-ROP,482.14,492.22,-2.0,Technology,Software - Application
-RYTM,117.8,120.23,-2.0,Healthcare,Biotechnology
-UTL,55.0,56.12,-2.0,Utilities,Utilities - Diversified
-BDX,216.79,221.24,-2.0,Healthcare,Medical Instruments & Supplies
-CPAY,453.1,462.22,-2.0,Technology,Software - Infrastructure
 KIM,25.56,26.07,-2.0,Real Estate,REIT - Retail
+WELL,245.35,250.26,-2.0,Real Estate,REIT - Healthcare Facilities
+BDX,216.79,221.24,-2.0,Healthcare,Medical Instruments & Supplies
+MET,100.86,102.96,-2.0,Financial Services,Insurance - Life
+UTL,55.0,56.12,-2.0,Utilities,Utilities - Diversified
+ROP,482.14,492.22,-2.0,Technology,Software - Application
+RGR,51.6,52.63,-2.0,Industrials,Aerospace & Defense
+RYTM,117.8,120.23,-2.0,Healthcare,Biotechnology
+CPAY,453.1,462.22,-2.0,Technology,Software - Infrastructure
 HMN,52.58,53.73,-2.1,Financial Services,Insurance - Property & Casualty
-MSGK,318.3,324.99,-2.1,Communication Services,Entertainment
-EW,104.94,107.15,-2.1,Healthcare,Medical Devices
 AER,173.38,177.01,-2.1,Industrials,Rental & Leasing Services
-SGRY,26.4,26.96,-2.1,Healthcare,Medical Care Facilities
 APPN,54.93,56.13,-2.1,Technology,Software - Infrastructure
-GTEN,10.48,10.7,-2.1,Financial Services,Shell Companies
-TWLV,10.15,10.38,-2.2,Financial Services,Shell Companies
+EW,104.94,107.15,-2.1,Healthcare,Medical Devices
+MSGK,318.3,324.99,-2.1,Communication Services,Entertainment
+SGRY,26.4,26.96,-2.1,Healthcare,Medical Care Facilities
+FWONA,103.65,105.98,-2.2,Communication Services,Entertainment
 BBIO,89.11,91.12,-2.2,Healthcare,Biotechnology
 RVSB,6.53,6.68,-2.2,Financial Services,Banks - Regional
-FWONA,103.65,105.98,-2.2,Communication Services,Entertainment
-PLMR,163.96,167.74,-2.3,Financial Services,Insurance - Property & Casualty
 CL,98.7,100.99,-2.3,Consumer Defensive,Household & Personal Products
-CPA,151.49,155.11,-2.3,Industrials,Airlines
-USPH,99.03,101.36,-2.3,Healthcare,Medical Care Facilities
-BPRN,43.61,44.63,-2.3,Financial Services,Banks - Regional
 REGN,969.6,992.14,-2.3,Healthcare,Biotechnology
+PLMR,163.96,167.74,-2.3,Financial Services,Insurance - Property & Casualty
+BPRN,43.61,44.63,-2.3,Financial Services,Banks - Regional
 SGU,13.01,13.31,-2.3,Energy,Oil & Gas Refining & Marketing
-CEPV,10.21,10.45,-2.3,Financial Services,Shell Companies
-FTV,66.64,68.27,-2.4,Technology,Scientific & Technical Instruments
+USPH,99.03,101.36,-2.3,Healthcare,Medical Care Facilities
 SO,94.4,96.7,-2.4,Utilities,Utilities - Regulated Electric
-BEAG,10.64,10.9,-2.4,Financial Services,Shell Companies
-AVY,189.43,194.1,-2.4,Consumer Cyclical,Packaging & Containers
 MNDO,1.24,1.27,-2.4,Technology,Software - Application
-MGLD,1.98,2.03,-2.5,Financial Services,Asset Management
-PVH,96.27,98.75,-2.5,Consumer Cyclical,Apparel Manufacturing
+FTV,66.64,68.27,-2.4,Technology,Scientific & Technical Instruments
+AVY,189.43,194.1,-2.4,Consumer Cyclical,Packaging & Containers
+RPRX,69.5,71.31,-2.5,Healthcare,Biotechnology
 SIBN,24.95,25.6,-2.5,Healthcare,Medical Devices
+PVH,96.27,98.75,-2.5,Consumer Cyclical,Apparel Manufacturing
+RL,401.72,412.07,-2.5,Consumer Cyclical,Apparel Manufacturing
+EXPD,199.15,204.31,-2.5,Industrials,Integrated Freight & Logistics
+LYV,183.79,188.46,-2.5,Communication Services,Entertainment
 APOG,47.08,48.27,-2.5,Industrials,Building Products & Equipment
 SMP,44.48,45.64,-2.5,Consumer Cyclical,Auto Parts
-RL,401.72,412.07,-2.5,Consumer Cyclical,Apparel Manufacturing
-LYV,183.79,188.46,-2.5,Communication Services,Entertainment
+MGLD,1.98,2.03,-2.5,Financial Services,Asset Management
+ALL,265.95,272.88,-2.5,Financial Services,Insurance - Property & Casualty
 IPAR,139.15,142.65,-2.5,Consumer Defensive,Household & Personal Products
-EXPD,199.15,204.31,-2.5,Industrials,Integrated Freight & Logistics
-RPRX,69.5,71.31,-2.5,Healthcare,Biotechnology
 EXLS,44.63,45.76,-2.5,Technology,Information Technology Services
-CHYM,33.66,34.55,-2.6,Technology,Software - Application
-MCK,1076.64,1105.04,-2.6,Healthcare,Medical Distribution
-TONT,11.01,11.3,-2.6,Financial Services,Shell Companies
-TTC,106.06,108.84,-2.6,Industrials,Tools & Accessories
 SHW,359.56,369.12,-2.6,Basic Materials,Specialty Chemicals
 SYRE,106.2,109.0,-2.6,Healthcare,Biotechnology
+CHYM,33.66,34.55,-2.6,Technology,Software - Application
 ENR,28.17,28.91,-2.6,Industrials,Electrical Equipment & Parts
-FACT,10.61,10.9,-2.6,Unknown,
+TTC,106.06,108.84,-2.6,Industrials,Tools & Accessories
+MCK,1076.64,1105.04,-2.6,Healthcare,Medical Distribution
+EL,114.94,118.0,-2.6,Consumer Defensive,Household & Personal Products
 ALRM,66.14,67.96,-2.7,Technology,Software - Application
-ACNB,65.71,67.51,-2.7,Financial Services,Banks - Regional
-PRCH,21.63,22.22,-2.7,Financial Services,Insurance - Property & Casualty
-PKG,252.07,259.17,-2.7,Consumer Cyclical,Packaging & Containers
-LIN,530.34,544.85,-2.7,Basic Materials,Specialty Chemicals
-RDY,14.93,15.35,-2.7,Healthcare,Drug Manufacturers - Specialty & Generic
 AII,29.0,29.82,-2.7,Financial Services,Insurance - Property & Casualty
-U,51.32,52.81,-2.8,Technology,Software - Application
-CNI,126.3,129.88,-2.8,Industrials,Railroads
-NDSN,324.98,334.43,-2.8,Industrials,Specialty Industrial Machinery
-PSA,333.15,342.76,-2.8,Real Estate,REIT - Industrial
+PKG,252.07,259.17,-2.7,Consumer Cyclical,Packaging & Containers
+RDY,14.93,15.35,-2.7,Healthcare,Drug Manufacturers - Specialty & Generic
+ACNB,65.71,67.51,-2.7,Financial Services,Banks - Regional
+LIN,530.34,544.85,-2.7,Basic Materials,Specialty Chemicals
+PRCH,21.63,22.22,-2.7,Financial Services,Insurance - Property & Casualty
 PBA,49.94,51.36,-2.8,Energy,Oil & Gas Midstream
+CNI,126.3,129.88,-2.8,Industrials,Railroads
 MTW,23.88,24.58,-2.8,Industrials,Farm & Heavy Construction Machinery
-EGBN,33.46,34.44,-2.8,Financial Services,Banks - Regional
 PCOR,75.46,77.62,-2.8,Technology,Software - Application
-BALL,66.09,68.07,-2.9,Consumer Cyclical,Packaging & Containers
-ALL,265.95,273.97,-2.9,Financial Services,Insurance - Property & Casualty
+SMA,39.33,40.46,-2.8,Real Estate,REIT - Industrial
+PSA,333.15,342.76,-2.8,Real Estate,REIT - Industrial
+EGBN,33.46,34.44,-2.8,Financial Services,Banks - Regional
+U,51.32,52.81,-2.8,Technology,Software - Application
+NDSN,324.98,334.43,-2.8,Industrials,Specialty Industrial Machinery
 TGT,170.99,176.06,-2.9,Consumer Defensive,Discount Stores
-EL,114.94,118.37,-2.9,Consumer Defensive,Household & Personal Products
+BATRK,53.42,54.99,-2.9,Communication Services,Entertainment
+STE,257.98,265.66,-2.9,Healthcare,Medical Devices
 FIGS,22.72,23.4,-2.9,Consumer Cyclical,Apparel Manufacturing
 CHD,111.42,114.74,-2.9,Consumer Defensive,Household & Personal Products
-BATRK,53.42,54.99,-2.9,Communication Services,Entertainment
-SKWD,63.72,65.63,-2.9,Financial Services,Insurance - Property & Casualty
-STE,257.98,265.66,-2.9,Healthcare,Medical Devices
 HLT,368.85,379.76,-2.9,Consumer Cyclical,Lodging
-LARK,32.15,33.11,-2.9,Financial Services,Banks - Regional
 WMT,130.03,133.88,-2.9,Consumer Defensive,Discount Stores
-ES,72.3,74.51,-3.0,Utilities,Utilities - Regulated Electric
-POLE,10.79,11.12,-3.0,Financial Services,Shell Companies
-MBBC,15.02,15.49,-3.0,Financial Services,Banks - Regional
-TRUP,37.61,38.77,-3.0,Financial Services,Insurance - Property & Casualty
-CWT,50.18,51.75,-3.0,Utilities,Utilities - Regulated Water
-AEE,113.99,117.49,-3.0,Utilities,Utilities - Regulated Electric
-CLST,17.6,18.15,-3.0,Financial Services,Banks - Regional
-AFRI,12.79,13.19,-3.0,Consumer Defensive,Farm Products
+CRT,13.49,13.89,-2.9,Energy,Oil & Gas E&P
+SKWD,63.72,65.63,-2.9,Financial Services,Insurance - Property & Casualty
+BALL,66.09,68.07,-2.9,Consumer Cyclical,Packaging & Containers
 ELF,115.72,119.35,-3.0,Consumer Defensive,Household & Personal Products
-INFU,14.82,15.28,-3.0,Healthcare,Medical Devices
+CLST,17.6,18.15,-3.0,Financial Services,Banks - Regional
+CWT,50.18,51.75,-3.0,Utilities,Utilities - Regulated Water
+MBBC,15.02,15.49,-3.0,Financial Services,Banks - Regional
+AFRI,12.79,13.19,-3.0,Consumer Defensive,Farm Products
 PRU,121.37,125.15,-3.0,Financial Services,Insurance - Life
-ABBV,291.1,300.28,-3.1,Healthcare,Drug Manufacturers - General
-COSO,27.91,28.79,-3.1,Financial Services,Banks - Regional
+TRUP,37.61,38.77,-3.0,Financial Services,Insurance - Property & Casualty
+INFU,14.82,15.28,-3.0,Healthcare,Medical Devices
+ES,72.3,74.51,-3.0,Utilities,Utilities - Regulated Electric
+AEE,113.99,117.49,-3.0,Utilities,Utilities - Regulated Electric
+HOG,33.95,35.05,-3.1,Consumer Cyclical,Recreational Vehicles
 BIIB,260.89,269.11,-3.1,Healthcare,Drug Manufacturers - General
-GIC,44.81,46.26,-3.1,Industrials,Industrial Distribution
+PGR,231.66,239.14,-3.1,Financial Services,Insurance - Property & Casualty
 FWONK,107.75,111.17,-3.1,Communication Services,Entertainment
 CZWI,23.53,24.28,-3.1,Financial Services,Banks - Regional
-SMA,39.33,40.59,-3.1,Real Estate,REIT - Industrial
 SBRA,21.07,21.73,-3.1,Real Estate,REIT - Healthcare Facilities
-HOG,33.95,35.05,-3.1,Consumer Cyclical,Recreational Vehicles
-PGR,231.66,239.14,-3.1,Financial Services,Insurance - Property & Casualty
 PCTY,178.73,184.46,-3.1,Technology,Software - Application
+ABBV,291.1,300.28,-3.1,Healthcare,Drug Manufacturers - General
+GIC,44.81,46.26,-3.1,Industrials,Industrial Distribution
+COSO,27.91,28.79,-3.1,Financial Services,Banks - Regional
 AWX,2.77,2.86,-3.1,Industrials,Waste Management
+CSX,51.26,52.94,-3.2,Industrials,Railroads
 FMX,128.26,132.53,-3.2,Consumer Defensive,Beverages - Brewers
-KFII,10.63,10.98,-3.2,Financial Services,Shell Companies
-GCL,1.52,1.57,-3.2,Communication Services,Electronic Gaming & Multimedia
-STOK,37.11,38.35,-3.2,Healthcare,Biotechnology
-BATRA,57.7,59.61,-3.2,Communication Services,Entertainment
-CEPS,10.11,10.44,-3.2,Financial Services,Shell Companies
 DRH,14.23,14.7,-3.2,Real Estate,REIT - Hotel & Motel
-BSBK,9.12,9.43,-3.3,Financial Services,Banks - Regional
-UNP,299.06,309.19,-3.3,Industrials,Railroads
-BBY,102.75,106.28,-3.3,Consumer Cyclical,Specialty Retail
+GCL,1.52,1.57,-3.2,Communication Services,Electronic Gaming & Multimedia
+BATRA,57.7,59.61,-3.2,Communication Services,Entertainment
+STOK,37.11,38.35,-3.2,Healthcare,Biotechnology
+SKYH,11.11,11.49,-3.3,Real Estate,Real Estate - Development
 PPG,124.21,128.39,-3.3,Basic Materials,Specialty Chemicals
-CMTV,47.98,49.63,-3.3,Financial Services,Banks - Regional
-IHS,8.44,8.73,-3.3,Real Estate,Real Estate Services
 QNBC,46.04,47.61,-3.3,Financial Services,Banks - Regional
+BSBK,9.12,9.43,-3.3,Financial Services,Banks - Regional
+IHS,8.44,8.73,-3.3,Real Estate,Real Estate Services
+RGT,15.07,15.58,-3.3,Financial Services,Asset Management
+BBY,102.75,106.28,-3.3,Consumer Cyclical,Specialty Retail
+MTD,1703.42,1762.28,-3.3,Healthcare,Diagnostics & Research
+CMTV,47.98,49.63,-3.3,Financial Services,Banks - Regional
+UNP,299.06,309.19,-3.3,Industrials,Railroads
 VTRS,20.24,20.93,-3.3,Healthcare,Drug Manufacturers - Specialty & Generic
 VRDN,37.52,38.82,-3.3,Healthcare,Biotechnology
-SKYH,11.11,11.49,-3.3,Real Estate,Real Estate - Development
-MTD,1703.42,1762.28,-3.3,Healthcare,Diagnostics & Research
-RGT,15.07,15.58,-3.3,Financial Services,Asset Management
-FERG,255.94,264.74,-3.3,Industrials,Industrial Distribution
 HELE,36.95,38.2,-3.3,Consumer Defensive,Household & Personal Products
-CR,218.51,226.16,-3.4,Industrials,Specialty Industrial Machinery
-CPK,136.93,141.7,-3.4,Utilities,Utilities - Regulated Gas
-CSX,51.26,53.08,-3.4,Industrials,Railroads
-HNI,49.36,51.12,-3.4,Consumer Cyclical,"Furnishings, Fixtures & Appliances"
-TW,128.25,132.74,-3.4,Financial Services,Capital Markets
+CR,218.51,225.9,-3.3,Industrials,Specialty Industrial Machinery
+FERG,255.94,264.74,-3.3,Industrials,Industrial Distribution
 LLY,1394.32,1443.5,-3.4,Healthcare,Drug Manufacturers - General
+PRGO,16.08,16.65,-3.4,Healthcare,Drug Manufacturers - Specialty & Generic
+TW,128.25,132.74,-3.4,Financial Services,Capital Markets
+HNI,49.36,51.12,-3.4,Consumer Cyclical,"Furnishings, Fixtures & Appliances"
+CZR,29.37,30.41,-3.4,Consumer Cyclical,Resorts & Casinos
 NPK,160.22,165.8,-3.4,Industrials,Aerospace & Defense
 PAG,213.05,220.45,-3.4,Consumer Cyclical,Auto & Truck Dealerships
-PRGO,16.08,16.65,-3.4,Healthcare,Drug Manufacturers - Specialty & Generic
-CZR,29.37,30.41,-3.4,Consumer Cyclical,Resorts & Casinos
+CPK,136.93,141.7,-3.4,Utilities,Utilities - Regulated Gas
+CAC,57.45,59.56,-3.5,Financial Services,Banks - Regional
+IEX,231.66,239.96,-3.5,Industrials,Specialty Industrial Machinery
+FUSB,16.59,17.2,-3.5,Financial Services,Banks - Regional
+PDM,9.76,10.11,-3.5,Real Estate,REIT - Office
 AIG,81.94,84.95,-3.5,Financial Services,Insurance - Diversified
 EPC,28.62,29.66,-3.5,Consumer Defensive,Household & Personal Products
-IEX,231.66,239.96,-3.5,Industrials,Specialty Industrial Machinery
-CAC,57.45,59.56,-3.5,Financial Services,Banks - Regional
-PDM,9.76,10.11,-3.5,Real Estate,REIT - Office
-FUSB,16.59,17.2,-3.5,Financial Services,Banks - Regional
 ITW,284.95,295.41,-3.5,Industrials,Specialty Industrial Machinery
-CNO,56.39,58.49,-3.6,Financial Services,Insurance - Life
-VOYA,100.47,104.26,-3.6,Financial Services,Financial Conglomerates
-KO,95.94,99.48,-3.6,Consumer Defensive,Beverages - Non-Alcoholic
 AFCG,3.51,3.64,-3.6,Financial Services,Asset Management
-TTEC,3.74,3.88,-3.6,Technology,Information Technology Services
 RPD,17.29,17.93,-3.6,Technology,Software - Infrastructure
-CLMB,42.38,44.0,-3.7,Technology,Electronics & Computer Distribution
-SAIC,147.23,152.91,-3.7,Technology,Information Technology Services
-WCCB,61.18,63.5,-3.7,Financial Services,Banks - Regional
-CRT,13.49,14.01,-3.7,Energy,Oil & Gas E&P
-SJM,130.46,135.54,-3.7,Consumer Defensive,Packaged Foods
+TTEC,3.74,3.88,-3.6,Technology,Information Technology Services
+CNO,56.39,58.49,-3.6,Financial Services,Insurance - Life
+KO,95.94,99.48,-3.6,Consumer Defensive,Beverages - Non-Alcoholic
+VOYA,100.47,104.26,-3.6,Financial Services,Financial Conglomerates
 COLM,78.03,81.0,-3.7,Consumer Cyclical,Apparel Manufacturing
+WCCB,61.18,63.5,-3.7,Financial Services,Banks - Regional
+CLMB,42.38,44.0,-3.7,Technology,Electronics & Computer Distribution
+SJM,130.46,135.54,-3.7,Consumer Defensive,Packaged Foods
+SAIC,147.23,152.91,-3.7,Technology,Information Technology Services
 PLBC,61.65,64.1,-3.8,Financial Services,Banks - Regional
 PANW,403.96,419.91,-3.8,Technology,Software - Infrastructure
-VABK,48.11,50.0,-3.8,Financial Services,Banks - Regional
-VLOS,10.72,11.14,-3.8,Financial Services,Shell Companies
+AVA,39.82,41.38,-3.8,Utilities,Utilities - Diversified
 OUT,32.39,33.67,-3.8,Real Estate,REIT - Specialty
 CRCT,8.9,9.25,-3.8,Technology,Computer Hardware
-AVA,39.82,41.38,-3.8,Utilities,Utilities - Diversified
 WAB,293.12,305.15,-3.9,Industrials,Railroads
-BHC,8.56,8.91,-3.9,Healthcare,Drug Manufacturers - Specialty & Generic
 THC,281.63,292.97,-3.9,Healthcare,Medical Care Facilities
-EFSI,44.78,46.61,-3.9,Financial Services,Banks - Regional
-PLX,3.18,3.31,-3.9,Healthcare,Biotechnology
 VIA,46.26,48.14,-3.9,Technology,Software - Application
-HAYW,16.61,17.31,-4.0,Industrials,Electrical Equipment & Parts
+EFSI,44.78,46.61,-3.9,Financial Services,Banks - Regional
+BHC,8.56,8.91,-3.9,Healthcare,Drug Manufacturers - Specialty & Generic
+PLX,3.18,3.31,-3.9,Healthcare,Biotechnology
 D,68.14,70.97,-4.0,Utilities,Utilities - Regulated Electric
+HAYW,16.61,17.31,-4.0,Industrials,Electrical Equipment & Parts
 EHC,136.61,142.51,-4.1,Healthcare,Medical Care Facilities
-GNE,18.38,19.17,-4.1,Utilities,Utilities - Regulated Electric
 VCTR,121.61,126.8,-4.1,Financial Services,Asset Management
+GEN,30.0,31.28,-4.1,Technology,Software - Infrastructure
 DIN,37.25,38.86,-4.1,Consumer Cyclical,Restaurants
-UVE,47.28,49.29,-4.1,Financial Services,Insurance - Property & Casualty
 JRSH,7.51,7.83,-4.1,Consumer Cyclical,Apparel Manufacturing
 FNLC,35.62,37.15,-4.1,Financial Services,Banks - Regional
-GEN,30.0,31.28,-4.1,Technology,Software - Infrastructure
+UVE,47.28,49.29,-4.1,Financial Services,Insurance - Property & Casualty
+GNE,18.38,19.17,-4.1,Utilities,Utilities - Regulated Electric
 EVF,4.79,5.0,-4.2,Financial Services,Asset Management
 TRIN,17.42,18.19,-4.2,Financial Services,Asset Management
 LEVI,24.27,25.33,-4.2,Consumer Cyclical,Apparel Manufacturing
-MICC,19.56,20.42,-4.2,Consumer Defensive,Packaged Foods
-CPHC,16.0,16.69,-4.2,Consumer Cyclical,Resorts & Casinos
 TSBK,46.04,48.06,-4.2,Financial Services,Banks - Regional
-SSEA,10.53,10.99,-4.2,Financial Services,Shell Companies
 LFST,13.99,14.61,-4.2,Healthcare,Medical Care Facilities
-NTIP,1.56,1.63,-4.3,Industrials,Specialty Business Services
-CFBK,34.66,36.22,-4.3,Financial Services,Banks - Regional
+CPHC,16.0,16.69,-4.2,Consumer Cyclical,Resorts & Casinos
+MICC,19.56,20.42,-4.2,Consumer Defensive,Packaged Foods
 GUER,6.27,6.55,-4.3,Technology,Semiconductors
 RCKY,52.25,54.6,-4.3,Consumer Cyclical,Footwear & Accessories
-ZIM,29.53,30.9,-4.4,Industrials,Marine Shipping
+CFBK,34.66,36.22,-4.3,Financial Services,Banks - Regional
+NTIP,1.56,1.63,-4.3,Industrials,Specialty Business Services
 COSM,2.84,2.97,-4.4,Healthcare,Medical Distribution
-JVA,4.94,5.17,-4.4,Consumer Defensive,Packaged Foods
-LKFN,60.34,63.14,-4.4,Financial Services,Banks - Regional
-MGEE,79.97,83.68,-4.4,Utilities,Utilities - Regulated Electric
-EMR,162.72,170.13,-4.4,Industrials,Specialty Industrial Machinery
-PRAX,369.48,386.33,-4.4,Healthcare,Biotechnology
-HR,20.4,21.33,-4.4,Real Estate,REIT - Healthcare Facilities
 INN,7.17,7.5,-4.4,Real Estate,REIT - Hotel & Motel
-MANH,248.86,260.41,-4.4,Technology,Software - Application
-COLD,15.96,16.69,-4.4,Real Estate,REIT - Industrial
-BEN,34.69,36.3,-4.4,Financial Services,Asset Management
-CARS,12.97,13.56,-4.4,Communication Services,Internet Content & Information
-LILA,9.84,10.29,-4.4,Communication Services,Telecom Services
-ESCA,21.43,22.42,-4.4,Consumer Cyclical,Leisure
-PNW,103.2,107.91,-4.4,Utilities,Utilities - Regulated Electric
+EMR,162.72,170.13,-4.4,Industrials,Specialty Industrial Machinery
 NECB,28.57,29.87,-4.4,Financial Services,Banks - Regional
-ADUS,122.22,127.94,-4.5,Healthcare,Medical Care Facilities
-HST,24.93,26.11,-4.5,Real Estate,REIT - Hotel & Motel
-RTAC,10.51,11.0,-4.5,Financial Services,Shell Companies
-LGND,308.17,322.75,-4.5,Healthcare,Biotechnology
-LILAK,9.84,10.3,-4.5,Communication Services,Telecom Services
-CVLT,164.74,172.55,-4.5,Technology,Software - Application
-VREX,17.75,18.58,-4.5,Healthcare,Medical Devices
-CBFV,39.25,41.11,-4.5,Financial Services,Banks - Regional
+HR,20.4,21.33,-4.4,Real Estate,REIT - Healthcare Facilities
+ESCA,21.43,22.42,-4.4,Consumer Cyclical,Leisure
+MANH,248.86,260.41,-4.4,Technology,Software - Application
+PNW,103.2,107.91,-4.4,Utilities,Utilities - Regulated Electric
+JVA,4.94,5.17,-4.4,Consumer Defensive,Packaged Foods
+LILA,9.84,10.29,-4.4,Communication Services,Telecom Services
+MGEE,79.97,83.68,-4.4,Utilities,Utilities - Regulated Electric
+BEN,34.69,36.3,-4.4,Financial Services,Asset Management
+COLD,15.96,16.69,-4.4,Real Estate,REIT - Industrial
+CARS,12.97,13.56,-4.4,Communication Services,Internet Content & Information
+LKFN,60.34,63.14,-4.4,Financial Services,Banks - Regional
+PRAX,369.48,386.33,-4.4,Healthcare,Biotechnology
 DGICB,33.98,35.58,-4.5,Financial Services,Insurance - Property & Casualty
-TRNS,104.57,109.56,-4.6,Industrials,Specialty Business Services
-KRSP,10.49,11.0,-4.6,Financial Services,Shell Companies
+HST,24.93,26.11,-4.5,Real Estate,REIT - Hotel & Motel
+LILAK,9.84,10.3,-4.5,Communication Services,Telecom Services
+ADUS,122.22,127.94,-4.5,Healthcare,Medical Care Facilities
+VREX,17.75,18.58,-4.5,Healthcare,Medical Devices
+LGND,308.17,322.75,-4.5,Healthcare,Biotechnology
+CBFV,39.25,41.11,-4.5,Financial Services,Banks - Regional
+CVLT,164.74,172.55,-4.5,Technology,Software - Application
 ZYME,30.0,31.46,-4.6,Healthcare,Biotechnology
 AVNT,45.65,47.86,-4.6,Basic Materials,Specialty Chemicals
-FBLA,16.48,17.29,-4.7,Financial Services,Banks - Regional
-DLTR,147.31,154.65,-4.7,Consumer Defensive,Discount Stores
+TRNS,104.57,109.56,-4.6,Industrials,Specialty Business Services
+MAIN,57.76,60.6,-4.7,Financial Services,Asset Management
+GWW,1432.43,1502.61,-4.7,Industrials,Industrial Distribution
+TMO,687.9,721.63,-4.7,Healthcare,Diagnostics & Research
+JNJ,270.96,284.33,-4.7,Healthcare,Drug Manufacturers - General
+CATY,62.51,65.58,-4.7,Financial Services,Banks - Regional
 MGYR,22.0,23.09,-4.7,Financial Services,Banks - Regional
+DLTR,147.31,154.65,-4.7,Consumer Defensive,Discount Stores
 RBKB,12.68,13.31,-4.7,Financial Services,Banks - Regional
 IRON,89.37,93.79,-4.7,Healthcare,Biotechnology
-TMO,687.9,721.63,-4.7,Healthcare,Diagnostics & Research
-CATY,62.51,65.58,-4.7,Financial Services,Banks - Regional
-GWW,1432.43,1502.61,-4.7,Industrials,Industrial Distribution
-JNJ,270.96,284.33,-4.7,Healthcare,Drug Manufacturers - General
-MAIN,57.76,60.6,-4.7,Financial Services,Asset Management
-TDC,36.07,37.88,-4.8,Technology,Software - Infrastructure
-BY,37.7,39.61,-4.8,Financial Services,Banks - Regional
+FBLA,16.48,17.29,-4.7,Financial Services,Banks - Regional
 DHR,228.98,240.61,-4.8,Healthcare,Diagnostics & Research
-SWX,88.65,93.08,-4.8,Utilities,Utilities - Regulated Gas
 ETON,65.13,68.4,-4.8,Healthcare,Drug Manufacturers - Specialty & Generic
+TDC,36.07,37.88,-4.8,Technology,Software - Infrastructure
+LCNB,19.75,20.74,-4.8,Financial Services,Banks - Regional
+MCBS,34.85,36.6,-4.8,Financial Services,Banks - Regional
 FAST,52.86,55.55,-4.8,Industrials,Industrial Distribution
 WMG,32.47,34.1,-4.8,Communication Services,Entertainment
-BOC,14.36,15.09,-4.8,Industrials,Conglomerates
-MCBS,34.85,36.6,-4.8,Financial Services,Banks - Regional
+CBOE,358.65,376.58,-4.8,Financial Services,Financial Data & Stock Exchanges
+BY,37.7,39.61,-4.8,Financial Services,Banks - Regional
 MHK,149.15,156.6,-4.8,Consumer Cyclical,"Furnishings, Fixtures & Appliances"
-LCNB,19.75,20.74,-4.8,Financial Services,Banks - Regional
+BOC,14.36,15.09,-4.8,Industrials,Conglomerates
+SWX,88.65,93.08,-4.8,Utilities,Utilities - Regulated Gas
+DSGX,91.3,95.99,-4.9,Technology,Software - Application
+M,24.71,25.99,-4.9,Consumer Cyclical,Department Stores
+HBT,35.7,37.55,-4.9,Financial Services,Banks - Regional
 KMB,107.8,113.38,-4.9,Consumer Defensive,Household & Personal Products
+TRST,56.22,59.11,-4.9,Financial Services,Banks - Regional
 BANR,69.84,73.47,-4.9,Financial Services,Banks - Regional
 BCAL,21.11,22.19,-4.9,Financial Services,Banks - Regional
-TRST,56.22,59.11,-4.9,Financial Services,Banks - Regional
-HBT,35.7,37.55,-4.9,Financial Services,Banks - Regional
-M,24.71,25.99,-4.9,Consumer Cyclical,Department Stores
-DSGX,91.3,95.99,-4.9,Technology,Software - Application
-CBOE,358.65,377.5,-5.0,Financial Services,Financial Data & Stock Exchanges
