@@ -37,7 +37,8 @@ TREND_LOOKBACK  = 5      # ランキングの「5日前比」
 INDUSTRY_TOP    = 15     # 業種ランキングで最初に表示する件数
 LEADER_TOP      = 10     # 業種ランキングでこの順位以内を「リーダー業種」とする（トレンドテンプレート側と共通）
 # 業種ランキングから外す業種。SPAC は信託金で株価がほぼ動かず、強さと無関係に「新高値」が大量に出る
-EXCLUDE_INDUSTRIES = {"Shell Companies"}
+# （SPAC は market_data で銘柄リストから除外済み。社名で見分けられなかったものへの念のための除外）
+EXCLUDE_INDUSTRIES = {market_data.SPAC_INDUSTRY}
 
 AGG_COLUMNS = ["AT_High_Count", "Near_High_Count", "Avg_Pct_From_High", "Top_Tickers"]
 
@@ -142,10 +143,12 @@ def _ranked(name, col: str) -> bool:
 # ────────────────────────────────────────────────────────────
 
 def load_history(today_str: str, today_df: pd.DataFrame | None = None,
-                 results_dir: str = "results", days: int = HISTORY_DAYS) -> list:
+                 results_dir: str = "results", days: int = HISTORY_DAYS,
+                 exclude: set | None = None) -> list:
     """
     results/new_highs_stocks_YYYYMMDD.csv を古い順に読み、今日の分（メモリ上）を末尾に足す。
     休場日などで前回と銘柄・株価が完全に同じ日は除く。戻り値: [(YYYYMMDD, DataFrame), ...]
+    exclude の銘柄（SPAC）は過去の CSV からも除き、推移グラフを今日の集計とそろえる。
     """
     prefix = "new_highs_stocks_"
     items = []
@@ -159,6 +162,9 @@ def load_history(today_str: str, today_df: pd.DataFrame | None = None,
             log.warning(f"履歴 CSV を読めません ({f}): {exc}")
     if today_df is not None:
         items.append((today_str, today_df))
+    if exclude:
+        items = [(d, df[~df["Ticker"].astype(str).isin(exclude)]) if "Ticker" in df.columns else (d, df)
+                 for d, df in items]
 
     out, prev_key = [], None
     for d, df in items:
@@ -436,11 +442,17 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         near_tickers = stocks_df["Ticker"].tolist()
         # 推移グラフ用に、過去の新高値銘柄でセクター未取得のものも（取得枠の範囲で）補完する
         near_set     = set(near_tickers)
-        past         = [t for t in history_tickers(load_history(date_str)) if t not in near_set]
+        past         = [t for t in history_tickers(load_history(date_str, exclude=md.spacs))
+                        if t not in near_set]
         sector_map   = sector_data.fetch_sectors(near_tickers + past, sector_cache)
         sector_data.save_cache(sector_cache)
         stocks_df["Sector"]   = stocks_df["Ticker"].map(lambda t: sector_map[t][0])
         stocks_df["Industry"] = stocks_df["Ticker"].map(lambda t: sector_map[t][1])
+        # 社名で見分けられなかった SPAC（今回はじめて業種を取得したもの）もここで除く
+        spac = stocks_df["Industry"] == market_data.SPAC_INDUSTRY
+        if spac.any():
+            log.info(f"業種が Shell Companies（SPAC）の {int(spac.sum())} 銘柄を除外")
+            stocks_df = stocks_df[~spac].reset_index(drop=True)
 
     # 5. セクター / 業種の集計 + 推移
     log.info("セクター・業種別に集計中...")
@@ -448,7 +460,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
     industry_df = aggregate_industries(stocks_df)
     log.info(f"セクター数: {len(sector_df)} / 業種数: {len(industry_df)}")
     cache    = sector_data.load_cache()
-    history  = load_history(date_str, stocks_df)
+    history  = load_history(date_str, stocks_df, exclude=md.spacs)
     hist     = sector_history(history, {t: e["sector"] for t, e in cache.items() if e.get("sector")})
     ind_hist = group_history(history, {t: e["industry"] for t, e in cache.items() if e.get("industry")},
                              "Industry", industry_ja)

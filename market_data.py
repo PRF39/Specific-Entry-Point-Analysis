@@ -15,6 +15,8 @@ from urllib.request import urlopen
 import pandas as pd
 import yfinance as yf
 
+import sector_data
+
 log = logging.getLogger(__name__)
 
 NASDAQ_LIST_URL = "ftp://ftp.nasdaqtrader.com/SymbolDirectory/nasdaqlisted.txt"
@@ -23,6 +25,12 @@ OTHER_LIST_URL  = "ftp://ftp.nasdaqtrader.com/symboldirectory/otherlisted.txt"
 PERIOD     = "2y"   # RS 計算（252 営業日前）と 200 日線のチャート表示に必要
 MIN_BARS   = 200    # これ未満の銘柄は捨てる（各分析側でさらに厳しい条件を見る）
 BATCH_SIZE = 100
+
+# SPAC（特別買収目的会社）は対象外にする。信託金で株価がほぼ動かず（毎日わずかに上がるだけ）、
+# 強さと無関係に 52 週新高値が大量に出て、新高値の数・セクター集計・地合いの判定をゆがめるため。
+# 「〜 Acquisition Corp.」などの社名か、業種のキャッシュが Shell Companies の銘柄を SPAC とみなす
+SPAC_NAME     = r"\bAcquisitions?\b.*\b(?:Corp|Corporation|Inc|Co|Company|Ltd|Limited|Holdings)\b"
+SPAC_INDUSTRY = "Shell Companies"
 
 # 地合い表示に使う指数
 INDEXES = {
@@ -40,6 +48,7 @@ class MarketData:
     high:    dict = field(default_factory=dict)        # {symbol: Series}（VCP 判定用、日中の高値）
     low:     dict = field(default_factory=dict)        # {symbol: Series}（同、日中の安値）
     index_close: dict = field(default_factory=dict)    # {"^GSPC": Series, ...}
+    spacs:   set  = field(default_factory=set)         # 除外した SPAC（過去の CSV からも除くため）
 
     @property
     def names(self) -> dict:
@@ -78,6 +87,14 @@ def get_tickers() -> pd.DataFrame:
     tickers = tickers.drop_duplicates("symbol").reset_index(drop=True)
     log.info(f"フィルタリング後の銘柄数: {len(tickers)}")
     return tickers
+
+
+def spac_symbols(tickers: pd.DataFrame, cache: dict | None = None) -> set:
+    """SPAC とみなす銘柄（社名 または 業種キャッシュの Shell Companies）"""
+    by_name = tickers.loc[tickers["name"].str.contains(SPAC_NAME, case=False, regex=True, na=False), "symbol"]
+    cache = sector_data.load_cache() if cache is None else cache
+    by_industry = {t for t, e in cache.items() if e.get("industry") == SPAC_INDUSTRY}
+    return set(by_name) | by_industry
 
 
 # ────────────────────────────────────────────────────────────
@@ -148,7 +165,11 @@ def fetch_indexes() -> dict:
 def load() -> MarketData:
     """銘柄リスト + 全銘柄の株価 + 指数をまとめて取得"""
     tickers = get_tickers()
+    spacs = spac_symbols(tickers)
+    is_spac = tickers["symbol"].isin(spacs)
+    log.info(f"SPAC を除外: {int(is_spac.sum())} 銘柄")
+    tickers = tickers[~is_spac].reset_index(drop=True)
     log.info(f"株価データ取得開始 ({len(tickers)} 銘柄)...")
     close, volume, high, low = fetch_prices(tickers["symbol"].tolist())
     return MarketData(tickers=tickers, close=close, volume=volume, high=high, low=low,
-                      index_close=fetch_indexes())
+                      index_close=fetch_indexes(), spacs=spacs)

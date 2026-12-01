@@ -13,6 +13,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+import market_data
 import market_env
 import new_highs_sector
 import vcp
@@ -149,6 +150,16 @@ def main():
     rk = new_highs_sector.industry_ranks(ind)
     ok &= check("業種の順位", rk == {"Semiconductors": 1, "Biotechnology": 2}, str(rk))
     ok &= check("業種ランキングが無ければ空", new_highs_sector.industry_ranks(None) == {})
+
+    # 10. SPAC の判定（社名 または 業種キャッシュの Shell Companies）
+    tk = pd.DataFrame({"symbol": ["ABCD", "CEPO", "AAPL", "ACQ"],
+                       "name": ["Apex Acquisition Corp. - Class A Ordinary Shares",
+                                "Cantor Equity Partners I, Inc. - Class A Ordinary Shares",
+                                "Apple Inc. - Common Stock",
+                                "Acquired Sales Corp. - Common Stock"]})
+    sp = market_data.spac_symbols(tk, cache={"CEPO": {"industry": "Shell Companies"},
+                                             "AAPL": {"industry": "Consumer Electronics"}})
+    ok &= check("SPAC の判定（社名・業種）", sp == {"ABCD", "CEPO"}, str(sp))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1
