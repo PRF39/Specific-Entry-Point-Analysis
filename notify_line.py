@@ -97,8 +97,10 @@ def _line(r, new: bool) -> str:
     bv = r.get("Breakout_Vol_Pct")
     vol = "" if pd.isna(bv) or not when else f" 出来高{int(bv)}%"
     lead = " RS線先行" if str(r.get("RS_Line_Lead")).lower() == "true" else ""
+    ir = r.get("Industry_Rank")
+    ind = "" if ir is None or pd.isna(ir) else f" 業種#{int(ir)}"   # 新高値の業種ランキングの順位
     parts = [x for x in (when, pos) if x]
-    return f"{'🆕' if new else '・'}{t} ${r['Price']:.2f} {' '.join(parts)}{vol} RS{r['RS_Rank']:.0f}{lead}"
+    return f"{'🆕' if new else '・'}{t} ${r['Price']:.2f} {' '.join(parts)}{vol} RS{r['RS_Rank']:.0f}{lead}{ind}"
 
 
 def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int]:

@@ -35,6 +35,9 @@ NEAR_HIGH_PCT   = -5.0   # 「高値近接」閾値（52週高値の5%以内）
 HISTORY_DAYS    = 90     # 推移グラフに使う日数（日付付き CSV は 90 日で自動削除される）
 TREND_LOOKBACK  = 5      # ランキングの「5日前比」
 INDUSTRY_TOP    = 15     # 業種ランキングで最初に表示する件数
+LEADER_TOP      = 10     # 業種ランキングでこの順位以内を「リーダー業種」とする（トレンドテンプレート側と共通）
+# 業種ランキングから外す業種。SPAC は信託金で株価がほぼ動かず、強さと無関係に「新高値」が大量に出る
+EXCLUDE_INDUSTRIES = {"Shell Companies"}
 
 AGG_COLUMNS = ["AT_High_Count", "Near_High_Count", "Avg_Pct_From_High", "Top_Tickers"]
 
@@ -117,6 +120,21 @@ def aggregate_sectors(stocks_df: pd.DataFrame) -> pd.DataFrame:
 
 def aggregate_industries(stocks_df: pd.DataFrame) -> pd.DataFrame:
     return aggregate_groups(stocks_df, "Industry")
+
+
+def industry_ranks(industry_df: pd.DataFrame | None) -> dict:
+    """業種ランキングの順位 {業種（英語）: 順位}。ページの業種別ランキングと同じ順（未取得・SPAC は除く）"""
+    if industry_df is None or industry_df.empty:
+        return {}
+    names = [x for x in industry_df["Industry"] if _ranked(x, "Industry")]
+    return {name: rank for rank, name in enumerate(names, start=1)}
+
+
+def _ranked(name, col: str) -> bool:
+    """ランキングで順位を付ける分類か（未取得と、業種の SPAC は除く）"""
+    if not isinstance(name, str) or not name or name == sector_data.UNKNOWN:
+        return False
+    return not (col == "Industry" and name in EXCLUDE_INDUSTRIES)
 
 
 # ────────────────────────────────────────────────────────────
@@ -233,8 +251,7 @@ def _delta_cell(d) -> str:
 def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
                 with_sector: bool = False, top: int | None = None) -> str:
     """ランキング表（セクター / 業種共通）。top を超える行は「すべて表示」で開く"""
-    known = df[df[col].map(lambda x: isinstance(x, str) and x and x != sector_data.UNKNOWN)] \
-        if not df.empty else df
+    known = df[df[col].map(lambda x: _ranked(x, col))] if not df.empty else df
     ncol = 6 + bool(deltas) + with_sector
     if known.empty:
         return f'<div class="wrap"><table><tbody><tr><td colspan="{ncol}" class="empty">データなし</td></tr></tbody></table></div>'
@@ -297,7 +314,8 @@ def _industry_table(industry_df: pd.DataFrame, ind_hist: dict | None = None) -> 
     deltas = _deltas(ind_hist and ind_hist.get("groups"), len(ind_hist["dates"]) if ind_hist else 0)
     return (
         '<h2>業種別ランキング<span class="note">リーダーはセクターより細かい業種単位で現れやすい ・ '
-        '行をタップで下の銘柄を絞り込み</span></h2>'
+        f'{LEADER_TOP}位以内をリーダー業種としてトレンドテンプレートのページに表示 ・ '
+        'SPAC（シェル企業）は除外 ・ 行をタップで下の銘柄を絞り込み</span></h2>'
         + _rank_table(industry_df, "Industry", industry_ja, deltas, "ind",
                       with_sector=True, top=INDUSTRY_TOP)
     )
@@ -319,6 +337,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         sections += _industry_table(industry_df, ind_hist)
     sections += rh.trend_section(hist, TREND_LOOKBACK)
 
+    ranks = industry_ranks(industry_df)
     rows = []
     for _, r in stocks_df.iterrows():
         t = str(r["Ticker"])
@@ -328,6 +347,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
             "n":  rh.clean_company(name_map.get(t, "")),
             "s":  sector_ja(r.get("Sector")),
             "i":  industry_ja(r.get("Industry")),
+            "ir": ranks.get(r.get("Industry")),
             "p":  rh._num(r["Price"]),
             "d":  rh.day_change(close),
             "h":  rh._num(r["Pct_From_52W_High"], 1),
@@ -340,13 +360,14 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
             {"k": "t", "label": "ティッカー", "type": "ticker"},
             {"k": "n", "label": "会社名",   "type": "name", "hm": True},
             {"k": "s", "label": "セクター", "type": "sector"},
+            {"k": "ir", "label": "業種（順位）", "type": "industry", "num": True, "asc": True, "hm": True},
             {"k": "p", "label": "株価",     "type": "price", "num": True},
             {"k": "d", "label": "前日比",   "type": "chg",   "num": True},
             {"k": "h", "label": "高値比",   "type": "high",  "num": True},
         ],
         "card":  ["h"],
         "sorts": [
-            ["h", "高値に近い順", "desc"], ["d", "前日比 上昇順", "desc"],
+            ["h", "高値に近い順", "desc"], ["ir", "業種が強い順", "asc"], ["d", "前日比 上昇順", "desc"],
             ["d", "前日比 下落順", "asc"], ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
         ],
         "sort": "h", "dir": "desc",
@@ -354,6 +375,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
             {"id": "at",  "k": "at", "flag": True, "label": "新高値（1%以内）のみ"},
             {"id": "p10", "k": "p",  "min": 10,    "label": "株価 $10以上"},
         ],
+        "lead": LEADER_TOP,
     }
 
     return rh.render_page(
@@ -448,7 +470,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         fh.write(page_html)
     log.info("HTML レポート保存: docs/new_highs_sector.html")
 
-    return sector_df
+    return sector_df, industry_df
 
 
 if __name__ == "__main__":

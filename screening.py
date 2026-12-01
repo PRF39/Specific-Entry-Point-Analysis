@@ -14,6 +14,7 @@ import pandas as pd
 
 import market_data
 import market_env
+import new_highs_sector
 import report_html as rh
 import sector_data
 import vcp
@@ -41,6 +42,9 @@ RS_LINE_DAYS   = 252        # 52 週
 MIN_PRICE      = 10.0       # 株価 $10 以上
 MIN_AVG_VOLUME = 200_000    # 50日平均出来高 20 万株以上
 VOLUME_DAYS    = 50
+
+# 業種の強さ（52週新高値ページの業種別ランキングの順位）
+LEADER_TOP     = new_highs_sector.LEADER_TOP     # この順位以内を「リーダー業種」とする
 
 
 # 1〜2. ティッカー・株価の取得 → market_data.py（new_highs_sector.py と共通、1 回だけ取得）
@@ -361,6 +365,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "n":   rh.clean_company(r.get("Company", "")),
             "s":   sector_ja(r.get("Sector")),
             "i":   industry_ja(r.get("Industry")),
+            "ir":  int(r["Industry_Rank"]) if pd.notna(r.get("Industry_Rank")) else None,
             "p":   rh._num(r["Price"]),
             "d":   rh.day_change(close),
             "rs":  rh._num(r["RS_Rank"], 1),
@@ -374,6 +379,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     n_rll  = sum(1 for x in rows if x["rll"])
     n_near = sum(1 for x in rows if x["vs"] == vcp.NEAR)
     n_rec  = sum(1 for x in rows if x["vs"] == vcp.RECENT)
+    n_lead = sum(1 for x in rows if x["ir"] is not None and x["ir"] <= LEADER_TOP)
 
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
     if has_past:
@@ -383,6 +389,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         (n_rec,  "直近ブレイク（VCP）"),
         (n_near, "ブレイク待ち（VCP）"),
         (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else ""),
+        (n_lead, f"リーダー業種（上位{LEADER_TOP}位）"),
         (rs90,   "RS 90以上"),
         (near5,  "高値から5%以内"),
     ]
@@ -391,6 +398,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "t",  "label": "ティッカー", "type": "ticker"},
         {"k": "n",  "label": "会社名",   "type": "name", "hm": True},
         {"k": "s",  "label": "セクター", "type": "sector", "hm": True},
+        {"k": "ir", "label": "業種（順位）", "short": "業種", "type": "industry", "num": True, "asc": True},
         {"k": "p",  "label": "株価",     "type": "price", "num": True},
         {"k": "d",  "label": "前日比",   "type": "chg",   "num": True},
         {"k": "rs", "label": "RSランク", "short": "RS", "type": "rs", "num": True},
@@ -408,6 +416,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     sorts = [
         ["vk", "買い場に近い順（VCP）", "desc"],
         ["rk", "RS線 新高値（先行を優先）", "desc"],
+        ["ir", "業種が強い順（新高値の業種順位）", "asc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
@@ -417,6 +426,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"id": "vcp1", "k": "vs", "min": vcp.FORMING, "label": "VCPの形あり"},
         {"id": "rll",  "k": "rll", "flag": True, "label": "RS線 先行"},
         {"id": "rlh",  "k": "rlh", "flag": True, "label": "RS線 新高値"},
+        {"id": "lead", "k": "ir",  "max": LEADER_TOP, "label": f"リーダー業種（上位{LEADER_TOP}位）"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
     ]
@@ -426,7 +436,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
     cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
-           "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()}}
+           "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
+           "lead": LEADER_TOP}
 
     return rh.render_page(
         page="index.html",
@@ -450,10 +461,21 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 # main
 # ─────────────────────────────────────────────────────────────
 
-def main(md=None, env: dict | None = None, date_str: str | None = None):
+def load_industry_rank(date_str: str, results_dir: str = "results") -> dict:
+    """同じ取引日の業種別ランキング（new_highs_sector.py の出力）から {業種: 順位}。無ければ空"""
+    path = os.path.join(results_dir, f"new_highs_industry_{date_str}.csv")
+    try:
+        return new_highs_sector.industry_ranks(pd.read_csv(path))
+    except (FileNotFoundError, ValueError, KeyError):
+        return {}
+
+
+def main(md=None, env: dict | None = None, date_str: str | None = None,
+         industry_rank: dict | None = None):
     """
     md（market_data.MarketData）/ env（market_env.compute の結果）を渡すと
     株価を取り直さずに使う（run_daily.py から呼ぶ場合）。単体で実行した場合は自分で取得する。
+    industry_rank（{業種: 新高値の業種ランキングの順位}）を渡さないときは、同じ日の CSV があれば読む。
     """
     run_dt = rh.now_jst()
     if md is None:
@@ -504,13 +526,21 @@ def main(md=None, env: dict | None = None, date_str: str | None = None):
         for r in results:
             r["Sector"], r["Industry"] = sector_map[r["Ticker"]]
 
+    # ── 業種の順位（新高値の業種別ランキング。新高値の銘柄が無い業種は空欄）──
+    if industry_rank is None:
+        industry_rank = load_industry_rank(date_str)
+    if not industry_rank:
+        log.warning("業種ランキングが無いため、業種の順位を省略します")
+    for r in results:
+        r["Industry_Rank"] = industry_rank.get(r.get("Industry"))
+
     # ── 結果 DataFrame 整形 ──────────────────────────────────
     # 既存列の並びは変えず、追加列は末尾に足す（CSV 利用側の互換性維持）
     cols = [
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
-        *VCP_COLUMNS, *RS_LINE_COLUMNS,
+        *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank",
     ]
     df = (
         pd.DataFrame(results, columns=cols)

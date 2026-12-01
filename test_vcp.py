@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-vcp.py・RS 線（screening.rs_line）・地合いの判定（market_env.verdict）のテスト（ネットワーク不要・合成データ）
+vcp.py・RS 線（screening.rs_line）・地合いの判定（market_env.verdict）・業種の順位のテスト（ネットワーク不要・合成データ）
 
     python test_vcp.py
 
@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 import market_env
+import new_highs_sector
 import vcp
 from screening import rs_line
 
@@ -142,6 +143,12 @@ def main():
     ok &= check("地合い 注意（補助条件が 1 つだけ）",
                 market_env.verdict(env(above50=False, nl=200))["level"] == market_env.CAUTION)
     ok &= check("指数が無ければ判定しない", market_env.verdict({"indexes": []}) is None)
+
+    # 9. 業種の順位（新高値の業種別ランキングと同じ順。未取得・SPAC は順位に含めない）
+    ind = pd.DataFrame({"Industry": ["Shell Companies", "Semiconductors", "Unknown", "Biotechnology", None]})
+    rk = new_highs_sector.industry_ranks(ind)
+    ok &= check("業種の順位", rk == {"Semiconductors": 1, "Biotechnology": 2}, str(rk))
+    ok &= check("業種ランキングが無ければ空", new_highs_sector.industry_ranks(None) == {})
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

@@ -28,8 +28,9 @@ def main():
     date_str = rh.market_date(md.close).replace("-", "") or datetime.utcnow().strftime("%Y%m%d")
     log.info(f"取引日: {date_str} / 新高値 {env['new_highs']} ・ 新安値 {env['new_lows']}")
 
-    screening.main(md, env, date_str)
-    new_highs_sector.main(md, env, date_str)
+    # 業種ランキング（新高値の集計）を先に作り、トレンドテンプレート側で各銘柄の業種の順位として使う
+    _, industry_df = new_highs_sector.main(md, env, date_str)
+    screening.main(md, env, date_str, industry_rank=new_highs_sector.industry_ranks(industry_df))
 
     # 前回比の表示は記録前の CSV を参照するので、HTML を作った後に今日の分を記録する
     market_env.record(env)
