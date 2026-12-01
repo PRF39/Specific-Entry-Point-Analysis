@@ -84,9 +84,13 @@ def find_near_highs(close_map: dict) -> pd.DataFrame:
 # 5. セクター / 業種別の集計
 # ────────────────────────────────────────────────────────────
 
+# ランキング表の 2 列目に出す上位の分類（業種 → セクター、テーマ → 業種）
+PARENT = {"Industry": "Sector", "Theme": "Industry"}
+
+
 def aggregate_groups(stocks_df: pd.DataFrame, col: str) -> pd.DataFrame:
-    """col（Sector / Industry）ごとの新高値数・高値近接数など"""
-    extra = ["Sector"] if col == "Industry" else []
+    """col（Sector / Industry / Theme）ごとの新高値数・高値近接数など"""
+    extra = [PARENT[col]] if col in PARENT else []
     if stocks_df.empty or col not in stocks_df.columns:
         return pd.DataFrame(columns=[col] + extra + AGG_COLUMNS)
 
@@ -95,8 +99,8 @@ def aggregate_groups(stocks_df: pd.DataFrame, col: str) -> pd.DataFrame:
         if not isinstance(name, str) or not name:
             continue
         row = {col: name}
-        if extra:
-            row["Sector"] = Counter(grp["Sector"]).most_common(1)[0][0]
+        for p in extra:
+            row[p] = Counter(grp[p]).most_common(1)[0][0]
         row.update({
             "AT_High_Count":     int((grp["Pct_From_52W_High"] >= AT_HIGH_PCT).sum()),
             "Near_High_Count":   len(grp),
@@ -123,16 +127,30 @@ def aggregate_industries(stocks_df: pd.DataFrame) -> pd.DataFrame:
     return aggregate_groups(stocks_df, "Industry")
 
 
-def industry_ranks(industry_df: pd.DataFrame | None) -> dict:
-    """業種ランキングの順位 {業種（英語）: 順位}。ページの業種別ランキングと同じ順（未取得・SPAC は除く）"""
-    if industry_df is None or industry_df.empty:
+def aggregate_themes(stocks_df: pd.DataFrame) -> pd.DataFrame:
+    return aggregate_groups(stocks_df, "Theme")
+
+
+def group_ranks(df: pd.DataFrame | None, col: str) -> dict:
+    """ランキングの順位 {分類名: 順位}。ページのランキング表と同じ順（未取得・SPAC・テーマなしは除く）"""
+    if df is None or df.empty or col not in df.columns:
         return {}
-    names = [x for x in industry_df["Industry"] if _ranked(x, "Industry")]
+    names = [x for x in df[col] if _ranked(x, col)]
     return {name: rank for rank, name in enumerate(names, start=1)}
 
 
+def industry_ranks(industry_df: pd.DataFrame | None) -> dict:
+    """業種ランキングの順位 {業種（英語）: 順位}"""
+    return group_ranks(industry_df, "Industry")
+
+
+def theme_ranks(theme_df: pd.DataFrame | None) -> dict:
+    """テーマ別ランキングの順位 {テーマ: 順位}"""
+    return group_ranks(theme_df, "Theme")
+
+
 def _ranked(name, col: str) -> bool:
-    """ランキングで順位を付ける分類か（未取得と、業種の SPAC は除く）"""
+    """ランキングで順位を付ける分類か（未取得・テーマなしと、業種の SPAC は除く）"""
     if not isinstance(name, str) or not name or name == sector_data.UNKNOWN:
         return False
     return not (col == "Industry" and name in EXCLUDE_INDUSTRIES)
@@ -254,11 +272,17 @@ def _delta_cell(d) -> str:
     return f'<td class="r num {cls}">{txt}</td>'
 
 
+COL_LABEL = {"Sector": "セクター", "Industry": "業種", "Theme": "テーマ"}
+
+
 def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
                 with_sector: bool = False, top: int | None = None) -> str:
-    """ランキング表（セクター / 業種共通）。top を超える行は「すべて表示」で開く"""
+    """ランキング表（セクター / 業種 / テーマ共通）。top を超える行は「すべて表示」で開く。
+    with_sector: 2 列目に上位の分類（業種ならセクター、テーマなら業種）を出す"""
     known = df[df[col].map(lambda x: _ranked(x, col))] if not df.empty else df
     ncol = 6 + bool(deltas) + with_sector
+    parent = PARENT.get(col, "Sector")
+    parent_label = industry_ja if parent == "Industry" else sector_ja
     if known.empty:
         return f'<div class="wrap"><table><tbody><tr><td colspan="{ncol}" class="empty">データなし</td></tr></tbody></table></div>'
 
@@ -273,7 +297,7 @@ def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
             f'<tr class="click" data-{attr}="{name}" title="クリックで下の銘柄をこの分類に絞り込み"{hidden}>'
             f'<td class="rk num">{rank}</td>'
             f'<td class="sc">{name}</td>'
-            + (f'<td class="sc mu hm">{html.escape(sector_ja(r["Sector"]))}</td>' if with_sector else "")
+            + (f'<td class="sc mu hm">{html.escape(parent_label(r[parent]))}</td>' if with_sector else "")
             + f'<td class="r num"><div class="bar"><span class="t"><span class="f" style="width:{width}%"></span></span>'
             f'<b class="at">{int(r["AT_High_Count"])}</b></div></td>'
             + (_delta_cell(deltas.get(label(r[col]))) if deltas else "")
@@ -283,8 +307,8 @@ def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
             f'</tr>'
         )
     head = (
-        '<th>順位</th><th>' + ("業種" if col == "Industry" else "セクター") + '</th>'
-        + ('<th class="hm">セクター</th>' if with_sector else "")
+        '<th>順位</th><th>' + COL_LABEL[col] + '</th>'
+        + (f'<th class="hm">{COL_LABEL[parent]}</th>' if with_sector else "")
         + '<th class="r">新高値</th>'
         + (f'<th class="r">{TREND_LOOKBACK}日前比</th>' if deltas else "")
         + '<th class="r hm">高値5%以内</th><th class="r hm">平均高値比</th><th class="hm">代表銘柄（上位5）</th>'
@@ -295,7 +319,7 @@ def _rank_table(df: pd.DataFrame, col: str, label, deltas: dict, attr: str,
     if rest > 0:
         out += (f'<button class="more" onclick="this.remove();'
                 f'document.querySelectorAll(\'#{tid} tr[hidden]\').forEach(function(r){{r.hidden=false;}})">'
-                f'すべての業種を表示（残り {rest}）</button>')
+                f'すべての{COL_LABEL[col]}を表示（残り {rest}）</button>')
     return out
 
 
@@ -327,11 +351,20 @@ def _industry_table(industry_df: pd.DataFrame, ind_hist: dict | None = None) -> 
     )
 
 
+def _theme_table(theme_df: pd.DataFrame) -> str:
+    return (
+        '<h2>テーマ別ランキング<span class="note">業種をさらに細かく分けたもの（例: インフラ・ソフトウェア → '
+        'サイバーセキュリティ）・ 会社の事業説明のキーワードから自動で分類（ソフトウェア・製薬・バイオ・医療機器が対象）'
+        ' ・ 行をタップで下の銘柄を絞り込み</span></h2>'
+        + _rank_table(theme_df, "Theme", str, {}, "thm", with_sector=True, top=INDUSTRY_TOP)
+    )
+
+
 def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
                   close_map: dict | None = None, name_map: dict | None = None,
                   mkt_date: str = "", hist: dict | None = None,
                   industry_df: pd.DataFrame | None = None, ind_hist: dict | None = None,
-                  market: str = "", badge: str = "") -> str:
+                  market: str = "", badge: str = "", theme_df: pd.DataFrame | None = None) -> str:
     close_map = close_map or {}
     name_map  = name_map or {}
     total_near  = len(stocks_df)
@@ -341,19 +374,25 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
     sections, _ = _sector_table(sector_df, hist)
     if industry_df is not None:
         sections += _industry_table(industry_df, ind_hist)
+    if theme_df is not None and not theme_df.empty:
+        sections += _theme_table(theme_df)
     sections += rh.trend_section(hist, TREND_LOOKBACK)
 
     ranks = industry_ranks(industry_df)
+    tranks = theme_ranks(theme_df)
     rows = []
     for _, r in stocks_df.iterrows():
         t = str(r["Ticker"])
         close = close_map.get(t)
+        th = r.get("Theme") if isinstance(r.get("Theme"), str) else ""
         rows.append({
             "t":  t,
             "n":  rh.clean_company(name_map.get(t, "")),
             "s":  sector_ja(r.get("Sector")),
             "i":  industry_ja(r.get("Industry")),
             "ir": ranks.get(r.get("Industry")),
+            "th": th or None,
+            "tr": tranks.get(th),
             "p":  rh._num(r["Price"]),
             "d":  rh.day_change(close),
             "h":  rh._num(r["Pct_From_52W_High"], 1),
@@ -373,7 +412,8 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         ],
         "card":  ["h"],
         "sorts": [
-            ["h", "高値に近い順", "desc"], ["ir", "業種が強い順", "asc"], ["d", "前日比 上昇順", "desc"],
+            ["h", "高値に近い順", "desc"], ["ir", "業種が強い順", "asc"], ["tr", "テーマが強い順", "asc"],
+            ["d", "前日比 上昇順", "desc"],
             ["d", "前日比 下落順", "asc"], ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
         ],
         "sort": "h", "dir": "desc",
@@ -436,6 +476,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         log.warning("高値近接銘柄が見つかりませんでした")
         stocks_df["Sector"]   = pd.Series(dtype=str)
         stocks_df["Industry"] = pd.Series(dtype=str)
+        stocks_df["Theme"]    = pd.Series(dtype=str)
     else:
         # 4. セクター情報取得（高値近接銘柄のみ。取得失敗はキャッシュせず次回再取得）
         sector_cache = {} if refresh_cache else sector_data.load_cache()
@@ -448,6 +489,8 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         sector_data.save_cache(sector_cache)
         stocks_df["Sector"]   = stocks_df["Ticker"].map(lambda t: sector_map[t][0])
         stocks_df["Industry"] = stocks_df["Ticker"].map(lambda t: sector_map[t][1])
+        # 業種より細かいテーマ（事業説明のキーワードから。説明が未取得の銘柄は空欄）
+        stocks_df["Theme"]    = stocks_df["Ticker"].map(lambda t: sector_data.theme_of(sector_cache.get(t)))
         # 社名で見分けられなかった SPAC（今回はじめて業種を取得したもの）もここで除く
         spac = stocks_df["Industry"] == market_data.SPAC_INDUSTRY
         if spac.any():
@@ -458,7 +501,9 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
     log.info("セクター・業種別に集計中...")
     sector_df   = aggregate_sectors(stocks_df)
     industry_df = aggregate_industries(stocks_df)
-    log.info(f"セクター数: {len(sector_df)} / 業種数: {len(industry_df)}")
+    theme_df    = aggregate_themes(stocks_df)
+    log.info(f"セクター数: {len(sector_df)} / 業種数: {len(industry_df)} / テーマ数: {len(theme_df)}"
+             f"（テーマ判明 {int((stocks_df['Theme'] != '').sum())} 銘柄）")
     cache    = sector_data.load_cache()
     history  = load_history(date_str, stocks_df, exclude=md.spacs)
     hist     = sector_history(history, {t: e["sector"] for t, e in cache.items() if e.get("sector")})
@@ -468,7 +513,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
 
     # 6. 出力
     for name, df in (("new_highs_sector", sector_df), ("new_highs_industry", industry_df),
-                     ("new_highs_stocks", stocks_df)):
+                     ("new_highs_theme", theme_df), ("new_highs_stocks", stocks_df)):
         df.to_csv(f"results/{name}_{date_str}.csv", index=False)
         df.to_csv(f"results/{name}.csv", index=False)
     log.info("CSV 保存完了")
@@ -477,12 +522,12 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
                               name_map=name_map, mkt_date=mkt_date, hist=hist,
                               industry_df=industry_df, ind_hist=ind_hist,
                               market=rh.market_html(env, market_env.previous(env)),
-                              badge=rh.market_badge(env))
+                              badge=rh.market_badge(env), theme_df=theme_df)
     with open("docs/new_highs_sector.html", "w", encoding="utf-8") as fh:
         fh.write(page_html)
     log.info("HTML レポート保存: docs/new_highs_sector.html")
 
-    return sector_df, industry_df
+    return sector_df, industry_df, theme_df
 
 
 if __name__ == "__main__":

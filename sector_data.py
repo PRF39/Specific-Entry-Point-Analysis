@@ -3,8 +3,11 @@
 セクター / 業種情報の取得とキャッシュ（screening.py / new_highs_sector.py 共通）
 
 キャッシュ形式 (results/sector_cache.json):
-    {"AAPL": {"sector": "Technology", "industry": "Consumer Electronics"}, ...}
+    {"AAPL": {"sector": "Technology", "industry": "Consumer Electronics", "summary": "Apple Inc. designs..."}, ...}
     {"XXXX": {"sector": null, "checked": "2026-11-30"}}   # Yahoo にセクター自体が無い銘柄
+
+summary は事業説明（英語・先頭 SUMMARY_CHARS 文字）。業種より細かいテーマ（themes.py）の判定に使う。
+summary を持たない古いエントリは、取得枠の範囲で少しずつ取り直す（MAX_BACKFILL）。
 
 取得「失敗」（レート制限・通信エラー）はキャッシュしない。
 以前は失敗を "Unknown" として保存していたため、一度失敗した銘柄が永久に Unknown のままになっていた。
@@ -18,12 +21,16 @@ from datetime import date, timedelta
 
 import yfinance as yf
 
+import themes
+
 log = logging.getLogger(__name__)
 
 CACHE_FILE      = "results/sector_cache.json"
 UNKNOWN         = "Unknown"
 NEGATIVE_TTL    = 14     # セクター無しと判明した銘柄を再確認するまでの日数
 MAX_FETCH       = 800    # 1 回の実行で新規取得する上限（実行時間の上限を抑える）
+MAX_BACKFILL    = 400    # そのうち、取得済み銘柄の業種・事業説明の補完に使う上限
+SUMMARY_CHARS   = 1000   # 保存する事業説明の長さ（キャッシュが大きくなりすぎないように）
 REQUEST_SLEEP   = 0.25
 FAIL_STREAK_MAX = 5      # 連続失敗がこの回数に達したら待機
 COOLDOWN_SEC    = 30
@@ -62,11 +69,11 @@ def save_cache(cache: dict, path: str = CACHE_FILE) -> None:
 
 
 def _needs_fetch(entry: dict | None, today: date) -> int:
-    """取得の優先度。0 = 不要, 1 = 業種だけ欠けている, 2 = 未取得/期限切れ"""
+    """取得の優先度。0 = 不要, 1 = 業種か事業説明が欠けている, 2 = 未取得/期限切れ"""
     if entry is None:
         return 2
     if entry.get("sector"):
-        return 0 if "industry" in entry else 1
+        return 0 if "industry" in entry and "summary" in entry else 1
     try:
         checked = date.fromisoformat(entry.get("checked", ""))
     except ValueError:
@@ -74,7 +81,8 @@ def _needs_fetch(entry: dict | None, today: date) -> int:
     return 2 if today - checked >= timedelta(days=NEGATIVE_TTL) else 0
 
 
-def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH) -> dict:
+def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH,
+                  max_backfill: int = MAX_BACKFILL) -> dict:
     """
     tickers のセクター/業種を返す: {ticker: (sector, industry)}。
     cache はその場で更新される（呼び出し側で save_cache すること）。
@@ -82,8 +90,10 @@ def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH) -> dic
     """
     today = date.today()
     prio = {t: _needs_fetch(cache.get(t), today) for t in tickers}
-    to_fetch = sorted((t for t in tickers if prio[t]), key=lambda t: -prio[t])
-    skipped = max(0, len(to_fetch) - max_fetch)
+    new = [t for t in tickers if prio[t] == 2]
+    backfill = [t for t in tickers if prio[t] == 1]     # tickers の並び順（呼び出し側の優先順）で補完
+    to_fetch = new + backfill[:max_backfill]
+    skipped = max(0, len(to_fetch) - max_fetch) + max(0, len(backfill) - max_backfill)
     to_fetch = to_fetch[:max_fetch]
     log.info(
         f"セクター取得: 対象 {len(tickers)} 件 / 新規取得 {len(to_fetch)} 件"
@@ -112,10 +122,12 @@ def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH) -> dic
         streak = 0
         sector = info.get("sector")
         if sector:
-            cache[ticker] = {"sector": sector, "industry": info.get("industry") or ""}
+            cache[ticker] = {"sector": sector, "industry": info.get("industry") or "",
+                             "summary": (info.get("longBusinessSummary") or "")[:SUMMARY_CHARS]}
             ok += 1
         elif cache.get(ticker, {}).get("sector"):
-            pass  # 旧キャッシュのセクターは残す（業種だけ取れなかった）
+            # 旧キャッシュのセクターは残す（業種・事業説明が取れなかった）。毎回取り直さないよう印を付ける
+            cache[ticker].setdefault("summary", "")
         elif info.get("quoteType") or info.get("symbol"):
             # 応答はあるがセクター情報が無い（SPAC・新規上場など）→ しばらく再確認しない
             cache[ticker] = {"sector": None, "checked": today.isoformat()}
@@ -128,6 +140,12 @@ def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH) -> dic
         e = cache.get(t) or {}
         out[t] = (e.get("sector") or UNKNOWN, e.get("industry") or "")
     return out
+
+
+def theme_of(entry: dict | None) -> str:
+    """キャッシュのエントリから業種より細かいテーマ（themes.py）。事業説明が未取得なら空文字"""
+    e = entry or {}
+    return themes.classify(e.get("industry"), e.get("summary"))
 
 
 if __name__ == "__main__":

@@ -204,6 +204,9 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .ir3{background:var(--s2);color:var(--m)}
 td.ind{font-size:.75rem;max-width:200px;overflow:hidden;text-overflow:ellipsis}
 td.ind .irb{margin-right:.3rem}
+.thb{flex:none;display:inline-block;font-size:.58rem;font-weight:700;border-radius:.25rem;padding:0 .3rem;
+  white-space:nowrap;color:var(--pv);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4)}
+td.ind .thb{margin-right:.3rem}
 .c-mid{display:flex;align-items:baseline;justify-content:space-between;margin-top:.1rem}
 .c-chg{font-size:1.25rem;font-weight:800}
 .c-px{font-size:.85rem;font-weight:600}
@@ -381,7 +384,7 @@ JS = r"""
 var D=JSON.parse(document.getElementById('stock-data').textContent);
 var CFG=D.cfg, ROWS=D.rows, PAGE=CFG.page||96;
 var COLS={};CFG.cols.forEach(function(c){COLS[c.k]=c;});
-var st={q:'',sec:'',ind:'',f:{},sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
+var st={q:'',sec:'',ind:'',thm:'',f:{},sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
 try{var v=localStorage.getItem('view');if(v==='card'||v==='table')st.view=v;}catch(e){}
 
 var $=function(id){return document.getElementById(id);};
@@ -419,6 +422,7 @@ function rows(){
   var out=ROWS.filter(function(r){
     if(st.sec&&r.s!==st.sec)return false;
     if(st.ind&&r.i!==st.ind)return false;
+    if(st.thm&&r.th!==st.thm)return false;
     if(q&&r.t.indexOf(q)<0&&String(r.n||'').toUpperCase().indexOf(q)<0)return false;
     for(var i=0;i<CFG.filters.length;i++){
       var f=CFG.filters[i];if(!st.f[f.id])continue;
@@ -501,6 +505,11 @@ function irbadge(r){  // 業種の順位バッジ（新高値の銘柄が無い�
   var L=CFG.lead||20,c=r.ir<=Math.ceil(L/2)?'ir1':r.ir<=L?'ir2':'ir3';
   return '<span class="irb '+c+'" title="52週新高値の業種別ランキング '+r.ir+'位'+(r.ir<=L?'（リーダー業種）':'')+'">#'+r.ir+'</span>';
 }
+function thbadge(r){  // 業種より細かいテーマ（事業説明から自動分類）と、その新高値ランキングの順位
+  if(!r.th)return '';
+  return '<span class="thb" title="テーマ（事業説明から自動分類）'+(r.tr!=null?' ・ 新高値のテーマ別ランキング '+r.tr+'位':'')+'">'
+    +(r.tr!=null?'#'+r.tr+' ':'')+esc(r.th)+'</span>';
+}
 function card(r){
   var foot=CFG.card.map(function(k){var c=COLS[k];
     return '<span>'+esc(c.short||c.label)+' <b class="num '+tone(c.type,r[k])+'">'+esc(fmt(c.type,r[k]))+'</b></span>';}).join('');
@@ -508,7 +517,7 @@ function card(r){
     +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(r.new?'<span class="badge">新規</span>':r.sk>1?'<span class="c-sk num" title="トレンドテンプレートを連続で通過している日数">'+r.sk+'日連続</span>':'')
     +'<span class="c-sec" title="'+esc(r.i||'')+'">'+esc(fmt('sector',r.s))+'</span></div>'
     +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
-    +(r.i?'<div class="c-ind">'+irbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
+    +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
     +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r))+vcpLine(r)+'<div class="c-ft">'+foot+'</div></a>';
@@ -519,7 +528,7 @@ function cell(c,r){
   if(c.type==='ticker')return '<td class="tk '+cl+'"><a href="'+TV+encodeURIComponent(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>'+(r.new?' <span class="badge">新規</span>':'')+'</td>';
   if(c.type==='name')return '<td class="nm '+cl+'" title="'+esc(v)+'">'+esc(v)+'</td>';
   if(c.type==='sector')return '<td class="sc '+cl+'" title="'+esc(r.i||'')+'">'+esc(fmt('sector',v))+'</td>';
-  if(c.type==='industry')return '<td class="ind '+(c.hm?'hm':'')+'" title="'+esc(r.i||'')+'">'+(irbadge(r)||'<span class="irb ir3">—</span>')+esc(r.i||'')+'</td>';
+  if(c.type==='industry')return '<td class="ind '+(c.hm?'hm':'')+'" title="'+esc(r.i||'')+'">'+(irbadge(r)||'<span class="irb ir3">—</span>')+thbadge(r)+esc(r.i||'')+'</td>';
   if(c.type==='rsline')return '<td class="'+cl+'">'+(rlbadge(r)||'<span class="mu">'+esc(r.rlp==null?'—':r.rlp.toFixed(1)+'%')+'</span>')+'</td>';
   if(c.type==='vcp')return '<td class="'+cl+'">'+(vbadge(r)||'<span class="mu">—</span>')+'</td>';
   if(c.type==='checks')return '<td class="ckx '+(c.hm?'hm':'')+'">'+checks(r.ck)+'</td>';
@@ -540,7 +549,7 @@ function table(list){
 function render(){
   var list=rows(),out=$('list-body');
   $('list-count').textContent=list.length+' / '+ROWS.length+' 銘柄';
-  $('sec').value=st.sec;$('ind').value=st.ind;
+  $('sec').value=st.sec;$('ind').value=st.ind;$('thm').value=st.thm;
   $('legend').style.display=st.view==='card'?'':'none';
   if(st.view==='table'){out.innerHTML=table(list);}
   else if(!list.length){out.innerHTML='<div class="empty">条件に合う銘柄がありません</div>';}
@@ -576,6 +585,14 @@ var inds=Object.keys(icnt).sort(function(a,b){
 $('ind').innerHTML='<option value="">全業種</option>'+inds.map(function(s){
   return '<option value="'+esc(s)+'">'+(irk[s]!=null?'#'+irk[s]+' ':'')+esc(s==='Unknown'?'未取得':s)+' ('+icnt[s]+')</option>';}).join('');
 if(!inds.length)$('ind').style.display='none';
+// テーマメニュー: テーマの順位（強い順）→ 銘柄数の多い順
+var tcnt={},trk={};ROWS.forEach(function(r){if(!r.th)return;tcnt[r.th]=(tcnt[r.th]||0)+1;if(r.tr!=null)trk[r.th]=r.tr;});
+var thms=Object.keys(tcnt).sort(function(a,b){
+  var x=trk[a],y=trk[b];
+  if(x!=null&&y!=null)return x-y;if(x!=null)return -1;if(y!=null)return 1;return tcnt[b]-tcnt[a];});
+$('thm').innerHTML='<option value="">全テーマ</option>'+thms.map(function(s){
+  return '<option value="'+esc(s)+'">'+(trk[s]!=null?'#'+trk[s]+' ':'')+esc(s)+' ('+tcnt[s]+')</option>';}).join('');
+if(!thms.length)$('thm').style.display='none';
 $('sort').innerHTML=CFG.sorts.map(function(s){
   return '<option value="'+s[0]+':'+s[2]+'">'+esc(s[1])+'</option>';}).join('');
 $('chips').innerHTML=CFG.filters.map(function(f){
@@ -584,6 +601,7 @@ $('chips').innerHTML=CFG.filters.map(function(f){
 $('q').addEventListener('input',function(e){st.q=e.target.value.trim();st.limit=PAGE;render();});
 $('sec').addEventListener('change',function(e){st.sec=e.target.value;st.limit=PAGE;render();});
 $('ind').addEventListener('change',function(e){st.ind=e.target.value;st.limit=PAGE;render();});
+$('thm').addEventListener('change',function(e){st.thm=e.target.value;st.limit=PAGE;render();});
 $('sort').addEventListener('change',function(e){var p=e.target.value.split(':');st.sort=p[0];st.dir=p[1];render();});
 $('chips').addEventListener('click',function(e){
   var c=e.target.closest('.chip');if(!c)return;e.preventDefault();
@@ -598,11 +616,13 @@ $('list-body').addEventListener('click',function(e){
   if(st.sort===k)st.dir=st.dir==='asc'?'desc':'asc';
   else{st.sort=k;st.dir=COLS[k].num&&!COLS[k].asc?'desc':'asc';}
   render();});
-/* セクター / 業種ランキングの行クリック → 絞り込み */
-var sel=document.querySelectorAll('tr[data-sec],tr[data-ind]');
+/* セクター / 業種 / テーマランキングの行クリック → 絞り込み */
+var sel=document.querySelectorAll('tr[data-sec],tr[data-ind],tr[data-thm]');
 for(var i=0;i<sel.length;i++)sel[i].addEventListener('click',function(){
-  if(this.hasAttribute('data-ind')){st.ind=this.getAttribute('data-ind');st.sec='';}
-  else{st.sec=this.getAttribute('data-sec');st.ind='';}
+  st.sec=st.ind=st.thm='';
+  if(this.hasAttribute('data-thm'))st.thm=this.getAttribute('data-thm');
+  else if(this.hasAttribute('data-ind'))st.ind=this.getAttribute('data-ind');
+  else st.sec=this.getAttribute('data-sec');
   st.limit=PAGE;render();
   $('list').scrollIntoView({behavior:'smooth',block:'start'});});
 render();
@@ -893,6 +913,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
     <input type="search" id="q" placeholder="ティッカー・会社名で検索" aria-label="検索">
     <select id="sec" aria-label="セクター"></select>
     <select id="ind" aria-label="業種"></select>
+    <select id="thm" aria-label="テーマ"></select>
     <select id="sort" aria-label="並べ替え"></select>
     <span id="chips" style="display:contents"></span>
     <span class="seg" id="view"><button data-v="card">カード</button><button data-v="table">表</button></span>

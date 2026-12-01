@@ -366,6 +366,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "s":   sector_ja(r.get("Sector")),
             "i":   industry_ja(r.get("Industry")),
             "ir":  int(r["Industry_Rank"]) if pd.notna(r.get("Industry_Rank")) else None,
+            "th":  r.get("Theme") if isinstance(r.get("Theme"), str) and r.get("Theme") else None,
+            "tr":  int(r["Theme_Rank"]) if pd.notna(r.get("Theme_Rank")) else None,
             "p":   rh._num(r["Price"]),
             "d":   rh.day_change(close),
             "rs":  rh._num(r["RS_Rank"], 1),
@@ -417,6 +419,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         ["vk", "買い場に近い順（VCP）", "desc"],
         ["rk", "RS線 新高値（先行を優先）", "desc"],
         ["ir", "業種が強い順（新高値の業種順位）", "asc"],
+        ["tr", "テーマが強い順（新高値のテーマ順位）", "asc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
@@ -461,17 +464,18 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 # main
 # ─────────────────────────────────────────────────────────────
 
-def load_industry_rank(date_str: str, results_dir: str = "results") -> dict:
-    """同じ取引日の業種別ランキング（new_highs_sector.py の出力）から {業種: 順位}。無ければ空"""
-    path = os.path.join(results_dir, f"new_highs_industry_{date_str}.csv")
+def load_industry_rank(date_str: str, results_dir: str = "results", kind: str = "industry") -> dict:
+    """同じ取引日の業種別（kind="theme" ならテーマ別）ランキング（new_highs_sector.py の出力）から
+    {分類: 順位}。無ければ空"""
+    path = os.path.join(results_dir, f"new_highs_{kind}_{date_str}.csv")
     try:
-        return new_highs_sector.industry_ranks(pd.read_csv(path))
+        return new_highs_sector.group_ranks(pd.read_csv(path), kind.capitalize())
     except (FileNotFoundError, ValueError, KeyError):
         return {}
 
 
 def main(md=None, env: dict | None = None, date_str: str | None = None,
-         industry_rank: dict | None = None):
+         industry_rank: dict | None = None, theme_rank: dict | None = None):
     """
     md（market_data.MarketData）/ env（market_env.compute の結果）を渡すと
     株価を取り直さずに使う（run_daily.py から呼ぶ場合）。単体で実行した場合は自分で取得する。
@@ -525,14 +529,18 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         sector_data.save_cache(cache)
         for r in results:
             r["Sector"], r["Industry"] = sector_map[r["Ticker"]]
+            r["Theme"] = sector_data.theme_of(cache.get(r["Ticker"]))
 
     # ── 業種の順位（新高値の業種別ランキング。新高値の銘柄が無い業種は空欄）──
     if industry_rank is None:
         industry_rank = load_industry_rank(date_str)
     if not industry_rank:
         log.warning("業種ランキングが無いため、業種の順位を省略します")
+    if theme_rank is None:
+        theme_rank = load_industry_rank(date_str, kind="theme")
     for r in results:
         r["Industry_Rank"] = industry_rank.get(r.get("Industry"))
+        r["Theme_Rank"] = theme_rank.get(r.get("Theme"))
 
     # ── 結果 DataFrame 整形 ──────────────────────────────────
     # 既存列の並びは変えず、追加列は末尾に足す（CSV 利用側の互換性維持）
@@ -540,7 +548,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
-        *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank",
+        *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank", "Theme", "Theme_Rank",
     ]
     df = (
         pd.DataFrame(results, columns=cols)

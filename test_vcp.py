@@ -16,6 +16,8 @@ import pandas as pd
 import market_data
 import market_env
 import new_highs_sector
+import sector_data
+import themes
 import vcp
 from screening import rs_line
 
@@ -160,6 +162,32 @@ def main():
     sp = market_data.spac_symbols(tk, cache={"CEPO": {"industry": "Shell Companies"},
                                              "AAPL": {"industry": "Consumer Electronics"}})
     ok &= check("SPAC の判定（社名・業種）", sp == {"ABCD", "CEPO"}, str(sp))
+
+    # 11. テーマ（事業説明のキーワードから。冒頭の社名は無視し、いちばん先に出てくるキーワードで決める）
+    cases = [
+        ("Software - Infrastructure", "Palo Alto Networks, Inc. provides cybersecurity solutions worldwide.",
+         "サイバーセキュリティ"),
+        ("Software - Infrastructure", "Okta, Inc. operates as an identity partner in the United States.",
+         "サイバーセキュリティ"),
+        ("Software - Application", "DocuSign, Inc. provides electronic signature solution. The company offers "
+         "AI-powered tools.", "業務SaaS"),
+        ("Biotechnology", "Spyre Therapeutics, Inc. develops therapeutics for inflammatory bowel disease.",
+         "免疫・炎症"),
+        ("Medical Devices", "Glaukos Corporation develops therapies for glaucoma and retinal disease.", "眼科"),
+        ("Banks - Regional", "First Bank provides cybersecurity training.", ""),     # 対象外の業種
+        ("Biotechnology", "", ""),                                                     # 説明が未取得
+    ]
+    got = [themes.classify(i, s) for i, s, _ in cases]
+    ok &= check("テーマの分類", got == [x for _, _, x in cases], str(got))
+    ok &= check("キャッシュのエントリからテーマ",
+                sector_data.theme_of({"industry": "Software - Infrastructure",
+                                      "summary": "Zscaler, Inc. operates as a cloud security company."})
+                == "サイバーセキュリティ" and sector_data.theme_of(None) == "")
+
+    # 12. テーマ別ランキングの順位（テーマなしは除く）
+    tdf = pd.DataFrame({"Theme": ["サイバーセキュリティ", "", "眼科"]})
+    ok &= check("テーマの順位", new_highs_sector.theme_ranks(tdf) == {"サイバーセキュリティ": 1, "眼科": 2},
+                str(new_highs_sector.theme_ranks(tdf)))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1
