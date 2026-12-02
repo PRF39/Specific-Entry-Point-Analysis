@@ -353,8 +353,9 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     has_past = bool(past)
     prev = past[0] if has_past else None
     count = len(df)
-    rs90  = int((df["RS_Rank"] >= 90).sum()) if count else 0
-    near5 = int((df["Pct_From_52W_High"] >= -5).sum()) if count else 0
+    tk_rs90  = set(df.loc[df["RS_Rank"] >= 90, "Ticker"].astype(str)) if count else set()
+    tk_near5 = set(df.loc[df["Pct_From_52W_High"] >= -5, "Ticker"].astype(str)) if count else set()
+    rs90, near5 = len(tk_rs90), len(tk_near5)
 
     rows = []
     for _, r in df.iterrows():
@@ -383,17 +384,25 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     n_rec  = sum(1 for x in rows if x["vs"] == vcp.RECENT)
     n_lead = sum(1 for x in rows if x["ir"] is not None and x["ir"] <= LEADER_TOP)
 
+    def tickers(pred):
+        """パネルに並べる・タップで絞り込む銘柄（RS の高い順）"""
+        hit = [x for x in rows if pred(x)]
+        return [x["t"] for x in sorted(hit, key=lambda x: -(x["rs"] if x["rs"] is not None else -1))]
+
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
     if has_past:
-        kpis.append((sum(1 for x in rows if x["new"]), "新規通過（前回比）"))
+        tk_new = tickers(lambda x: x["new"])
+        kpis.append((len(tk_new), "新規通過（前回比）", "", tk_new))
     kpis += [
-        (n_bo,   "本日ブレイク（VCP）"),
-        (n_rec,  "直近ブレイク（VCP）"),
-        (n_near, "ブレイク待ち（VCP）"),
-        (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else ""),
-        (n_lead, f"リーダー業種（上位{LEADER_TOP}位）"),
-        (rs90,   "RS 90以上"),
-        (near5,  "高値から5%以内"),
+        (n_bo,   "本日ブレイク（VCP）", "", tickers(lambda x: x["vs"] == vcp.BREAKOUT)),
+        (n_rec,  "直近ブレイク（VCP）", "", tickers(lambda x: x["vs"] == vcp.RECENT)),
+        (n_near, "ブレイク待ち（VCP）", "", tickers(lambda x: x["vs"] == vcp.NEAR)),
+        (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else "",
+         tickers(lambda x: x["rlh"])),
+        (n_lead, f"リーダー業種（上位{LEADER_TOP}位）", "",
+         tickers(lambda x: x["ir"] is not None and x["ir"] <= LEADER_TOP)),
+        (rs90,   "RS 90以上", "", tickers(lambda x: x["t"] in tk_rs90)),
+        (near5,  "高値から5%以内", "", tickers(lambda x: x["t"] in tk_near5)),
     ]
 
     cols = [

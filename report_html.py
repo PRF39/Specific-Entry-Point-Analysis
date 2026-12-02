@@ -159,6 +159,12 @@ main{max-width:1500px;margin:0 auto}
 .kv{font-size:1.45rem;font-weight:800;color:var(--p)}
 .kv small{font-size:.75rem;font-weight:600;margin-left:.3rem}
 .kl{font-size:.68rem;color:var(--m)}
+.kc.tap{cursor:pointer}
+.kc.tap:hover{border-color:var(--p)}
+.kc.on{border-color:var(--p);background:rgba(167,139,250,.15)}
+.ktk{font-size:.7rem;color:var(--t);margin-top:.2rem;line-height:1.35;word-break:break-word}
+.kclr{font:inherit;font-size:.72rem;color:var(--t);background:rgba(167,139,250,.15);border:1px solid var(--p);
+  border-radius:999px;padding:.1rem .55rem;margin-right:.4rem;cursor:pointer}
 
 h2{font-size:.78rem;color:var(--m);letter-spacing:.06em;padding:1rem 1rem .5rem;
    border-top:1px solid var(--b);display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline}
@@ -384,7 +390,7 @@ JS = r"""
 var D=JSON.parse(document.getElementById('stock-data').textContent);
 var CFG=D.cfg, ROWS=D.rows, PAGE=CFG.page||96;
 var COLS={};CFG.cols.forEach(function(c){COLS[c.k]=c;});
-var st={q:'',sec:'',ind:'',thm:'',f:{},sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
+var st={q:'',sec:'',ind:'',thm:'',f:{},tk:null,tkl:'',sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
 try{var v=localStorage.getItem('view');if(v==='card'||v==='table')st.view=v;}catch(e){}
 
 var $=function(id){return document.getElementById(id);};
@@ -423,6 +429,7 @@ function rows(){
     if(st.sec&&r.s!==st.sec)return false;
     if(st.ind&&r.i!==st.ind)return false;
     if(st.thm&&r.th!==st.thm)return false;
+    if(st.tk&&!st.tk[r.t])return false;
     if(q&&r.t.indexOf(q)<0&&String(r.n||'').toUpperCase().indexOf(q)<0)return false;
     for(var i=0;i<CFG.filters.length;i++){
       var f=CFG.filters[i];if(!st.f[f.id])continue;
@@ -548,7 +555,10 @@ function table(list){
 
 function render(){
   var list=rows(),out=$('list-body');
-  $('list-count').textContent=list.length+' / '+ROWS.length+' 銘柄';
+  $('list-count').innerHTML=(st.tk?'<button type="button" class="kclr" id="kclr" title="絞り込みを解除">✕ '+esc(st.tkl)+'</button>':'')
+    +list.length+' / '+ROWS.length+' 銘柄';
+  var kc=document.querySelectorAll('.kc.tap');
+  for(var j=0;j<kc.length;j++)kc[j].classList.toggle('on',!!st.tk&&kc[j].getAttribute('data-kl')===st.tkl);
   $('sec').value=st.sec;$('ind').value=st.ind;$('thm').value=st.thm;
   $('legend').style.display=st.view==='card'?'':'none';
   if(st.view==='table'){out.innerHTML=table(list);}
@@ -616,6 +626,25 @@ $('list-body').addEventListener('click',function(e){
   if(st.sort===k)st.dir=st.dir==='asc'?'desc':'asc';
   else{st.sort=k;st.dir=COLS[k].num&&!COLS[k].asc?'desc':'asc';}
   render();});
+/* 上の数字のパネル（本日ブレイクなど）のタップ → その銘柄だけに絞り込み。もう一度タップで解除 */
+function kpiPick(el){
+  var l=el.getAttribute('data-kl');
+  if(st.tk&&st.tkl===l){st.tk=null;st.tkl='';}
+  else{
+    st.tk={};el.getAttribute('data-tk').split(',').forEach(function(t){st.tk[t]=1;});st.tkl=l;
+    // ほかの絞り込みは外す（パネルの数字と一覧の件数をそろえる）
+    st.q=st.sec=st.ind=st.thm='';$('q').value='';st.f={};
+    var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.remove('on');
+  }
+  st.limit=PAGE;render();
+  if(st.tk)$('list').scrollIntoView({behavior:'smooth',block:'start'});
+}
+var kps=document.querySelectorAll('.kc.tap');
+for(var i=0;i<kps.length;i++){
+  kps[i].addEventListener('click',function(){kpiPick(this);});
+  kps[i].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();kpiPick(this);}});}
+$('list-count').addEventListener('click',function(e){
+  if(e.target.id==='kclr'){st.tk=null;st.tkl='';st.limit=PAGE;render();}});
 /* セクター / 業種 / テーマランキングの行クリック → 絞り込み */
 var sel=document.querySelectorAll('tr[data-sec],tr[data-ind],tr[data-thm]');
 for(var i=0;i<sel.length;i++)sel[i].addEventListener('click',function(){
@@ -829,14 +858,27 @@ def market_html(env: dict | None, prev: dict | None = None) -> str:
     )
 
 
+KPI_TICKERS_MAX = 8   # パネルにティッカーを並べるのはこの銘柄数まで（多いときはタップで一覧）
+
+
 def _kpi_html(kpis) -> str:
+    """KPI パネル。(値, ラベル[, 前回比などの補足[, 該当ティッカーのリスト]])
+    ティッカーのリストがあるパネルは、タップすると下の一覧がその銘柄だけに絞られる"""
     out = []
     for k in kpis:
         value, label = k[0], k[1]
         sub = k[2] if len(k) > 2 and k[2] else ""
+        tks = k[3] if len(k) > 3 and k[3] else None
+        head = f'<div class="kv num">{html.escape(str(value))}{sub}</div><div class="kl">{html.escape(label)}</div>'
+        if not tks:
+            out.append(f'<div class="kc">{head}</div>')
+            continue
+        shown = (" ".join(tks) if len(tks) <= KPI_TICKERS_MAX
+                 else " ".join(tks[:KPI_TICKERS_MAX]) + f" 他{len(tks) - KPI_TICKERS_MAX}")
         out.append(
-            f'<div class="kc"><div class="kv num">{html.escape(str(value))}{sub}</div>'
-            f'<div class="kl">{html.escape(label)}</div></div>'
+            f'<div class="kc tap" role="button" tabindex="0" title="タップで一覧をこの銘柄だけに絞り込む"'
+            f' data-tk="{html.escape(",".join(tks))}" data-kl="{html.escape(label)}">{head}'
+            f'<div class="ktk num">{html.escape(shown)}</div></div>'
         )
     return '<div class="kpi">' + "".join(out) + "</div>"
 
