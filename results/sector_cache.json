@@ -13,7 +13,8 @@
  },
  "AAMI": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AAPL": {
   "industry": "Consumer Electronics",
@@ -43,7 +44,8 @@
  },
  "ABLV": {
   "industry": "Specialty Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "ABM": {
   "industry": "Specialty Business Services",
@@ -131,7 +133,8 @@
  },
  "ACVA": {
   "industry": "Auto & Truck Dealerships",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "ADAC": {
   "industry": "Shell Companies",
@@ -143,7 +146,8 @@
  },
  "ADAM": {
   "industry": "REIT - Mortgage",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "ADC": {
   "industry": "REIT - Retail",
@@ -187,7 +191,8 @@
  },
  "ADUS": {
   "industry": "Medical Care Facilities",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ADV": {
   "industry": "Advertising Agencies",
@@ -255,7 +260,8 @@
  },
  "AGCO": {
   "industry": "Farm & Heavy Construction Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "AGEN": {
   "industry": "Biotechnology",
@@ -276,7 +282,8 @@
  },
  "AGNC": {
   "industry": "REIT - Mortgage",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "AGX": {
   "industry": "Engineering & Construction",
@@ -336,7 +343,8 @@
  },
  "AIRT": {
   "industry": "Conglomerates",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "AIT": {
   "industry": "Industrial Distribution",
@@ -421,7 +429,8 @@
  },
  "ALNT": {
   "industry": "Electronic Components",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "ALOT": {
   "industry": "Computer Hardware",
@@ -439,7 +448,8 @@
  },
  "ALSN": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "ALTO": {
   "industry": "Specialty Chemicals",
@@ -451,7 +461,8 @@
  },
  "ALV": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "ALX": {
   "industry": "REIT - Retail",
@@ -464,7 +475,8 @@
  },
  "AMAL": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AMAT": {
   "industry": "Semiconductor Equipment & Materials",
@@ -472,7 +484,8 @@
  },
  "AMBP": {
   "industry": "Packaging & Containers",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "AMBQ": {
   "industry": "Semiconductors",
@@ -480,11 +493,13 @@
  },
  "AMC": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "AMCR": {
   "industry": "Packaging & Containers",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "AMCX": {
   "industry": "Entertainment",
@@ -493,7 +508,8 @@
  },
  "AMD": {
   "industry": "Semiconductors",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "AMG": {
   "industry": "Asset Management",
@@ -516,7 +532,8 @@
  },
  "AMP": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AMPH": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -539,7 +556,8 @@
  },
  "AMTB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AMTD": {
   "industry": "Asset Management",
@@ -547,7 +565,8 @@
  },
  "AMWL": {
   "industry": "Health Information Services",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "AMZN": {
   "industry": "Internet Retail",
@@ -613,7 +632,8 @@
  },
  "AOUT": {
   "industry": "Leisure",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "APA": {
   "industry": "Oil & Gas E&P",
@@ -650,7 +670,8 @@
  },
  "APH": {
   "industry": "Electronic Components",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "APOG": {
   "industry": "Building Products & Equipment",
@@ -717,19 +738,23 @@
  },
  "ARTW": {
   "industry": "Farm & Heavy Construction Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "ARW": {
   "industry": "Electronics & Computer Distribution",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "ARWR": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ASB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ASBP": {
   "industry": "Auto Parts",
@@ -752,7 +777,8 @@
  },
  "ASMB": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ASMH": {
   "checked": "2026-11-30",
@@ -764,7 +790,8 @@
  },
  "ASRV": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ASTE": {
   "industry": "Farm & Heavy Construction Machinery",
@@ -826,7 +853,8 @@
  },
  "ATNI": {
   "industry": "Telecom Services",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "ATR": {
   "industry": "Medical Instruments & Supplies",
@@ -852,11 +880,13 @@
  },
  "AUB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AUBN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "AUDC": {
   "industry": "Communication Equipment",
@@ -909,11 +939,13 @@
  },
  "AVT": {
   "industry": "Electronics & Computer Distribution",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "AVTR": {
   "industry": "Medical Instruments & Supplies",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "AVY": {
   "industry": "Packaging & Containers",
@@ -1003,15 +1035,18 @@
  },
  "BANL": {
   "industry": "Oil & Gas Midstream",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "BANR": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BAP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BATRA": {
   "industry": "Entertainment",
@@ -1053,7 +1088,8 @@
  },
  "BBT": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BBVA": {
   "industry": "Banks - Diversified",
@@ -1095,7 +1131,8 @@
  },
  "BCPC": {
   "industry": "Specialty Chemicals",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "BCRX": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -1103,7 +1140,8 @@
  },
  "BCS": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BCSF": {
   "industry": "Asset Management",
@@ -1127,7 +1165,8 @@
  },
  "BDSX": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BDX": {
   "industry": "Medical Instruments & Supplies",
@@ -1175,11 +1214,13 @@
  },
  "BFH": {
   "industry": "Credit Services",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BFLY": {
   "industry": "Medical Devices",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BFRI": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -1225,15 +1266,18 @@
  },
  "BHP": {
   "industry": "Other Industrial Metals & Mining",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "BHRB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BIAF": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BIIB": {
   "industry": "Drug Manufacturers - General",
@@ -1299,7 +1343,8 @@
  },
  "BLFS": {
   "industry": "Medical Instruments & Supplies",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BLK": {
   "industry": "Asset Management",
@@ -1351,7 +1396,8 @@
  },
  "BMO": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BMRC": {
   "industry": "Banks - Regional",
@@ -1359,7 +1405,8 @@
  },
  "BMRN": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BMY": {
   "industry": "Drug Manufacturers - General",
@@ -1439,7 +1486,8 @@
  },
  "BPOP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BPRN": {
   "industry": "Banks - Regional",
@@ -1479,7 +1527,8 @@
  },
  "BRTX": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "BRUN": {
   "industry": "Software - Infrastructure",
@@ -1514,7 +1563,8 @@
  },
  "BSRR": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BSVN": {
   "industry": "Banks - Regional",
@@ -1532,7 +1582,8 @@
  },
  "BTLN": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "BTOC": {
   "industry": "Integrated Freight & Logistics",
@@ -1553,7 +1604,8 @@
  },
  "BUSE": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BVFL": {
   "industry": "Banks - Regional",
@@ -1566,7 +1618,8 @@
  },
  "BWB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BWEN": {
   "industry": "Specialty Industrial Machinery",
@@ -1601,7 +1654,8 @@
  },
  "BY": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "BYD": {
   "industry": "Resorts & Casinos",
@@ -1623,7 +1677,8 @@
  },
  "C": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CAC": {
   "industry": "Banks - Regional",
@@ -1641,7 +1696,8 @@
  },
  "CADL": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CAH": {
   "industry": "Medical Distribution",
@@ -1650,7 +1706,8 @@
  },
  "CAI": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CAKE": {
   "industry": "Restaurants",
@@ -1702,7 +1759,8 @@
  },
  "CASS": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "CASY": {
   "industry": "Specialty Retail",
@@ -1714,7 +1772,8 @@
  },
  "CATY": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CB": {
   "industry": "Insurance - Property & Casualty",
@@ -1723,11 +1782,13 @@
  },
  "CBAN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CBAT": {
   "industry": "Electrical Equipment & Parts",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "CBC": {
   "industry": "Banks - Regional",
@@ -1765,7 +1826,8 @@
  },
  "CBNK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CBOE": {
   "industry": "Financial Data & Stock Exchanges",
@@ -1779,7 +1841,8 @@
  },
  "CBSH": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CBT": {
   "industry": "Specialty Chemicals",
@@ -1791,7 +1854,8 @@
  },
  "CBZ": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "CCAQ": {
   "industry": "Shell Companies",
@@ -1799,7 +1863,8 @@
  },
  "CCBG": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CCCC": {
   "industry": "Biotechnology",
@@ -1831,7 +1896,8 @@
  },
  "CCNE": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CCO": {
   "industry": "Advertising Agencies",
@@ -1844,7 +1910,8 @@
  },
  "CCSI": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "CDLR": {
   "industry": "Engineering & Construction",
@@ -1857,7 +1924,8 @@
  },
  "CDRO": {
   "industry": "Gambling",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "CDW": {
   "industry": "Information Technology Services",
@@ -1927,7 +1995,8 @@
  },
  "CFFN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CFG": {
   "industry": "Banks - Regional",
@@ -1935,11 +2004,13 @@
  },
  "CFR": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CGEM": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CGNX": {
   "industry": "Scientific & Technical Instruments",
@@ -1993,7 +2064,8 @@
  },
  "CHMG": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CHMI": {
   "industry": "REIT - Mortgage",
@@ -2024,7 +2096,8 @@
  },
  "CI": {
   "industry": "Healthcare Plans",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CIA": {
   "industry": "Insurance - Life",
@@ -2045,7 +2118,8 @@
  },
  "CIVB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CIX": {
   "industry": "Security & Protection Services",
@@ -2064,7 +2138,8 @@
  },
  "CLAR": {
   "industry": "Leisure",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "CLBK": {
   "industry": "Banks - Regional",
@@ -2121,7 +2196,8 @@
  },
  "CM": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CMBT": {
   "industry": "Oil & Gas Midstream",
@@ -2165,7 +2241,8 @@
  },
  "CNC": {
   "industry": "Healthcare Plans",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CNI": {
   "industry": "Railroads",
@@ -2174,7 +2251,8 @@
  },
  "CNK": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "CNMD": {
   "industry": "Medical Devices",
@@ -2192,7 +2270,8 @@
  },
  "CNOB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CNP": {
   "industry": "Utilities - Regulated Electric",
@@ -2209,7 +2288,8 @@
  },
  "CNXN": {
   "industry": "Electronics & Computer Distribution",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "COCO": {
   "industry": "Beverages - Non-Alcoholic",
@@ -2279,7 +2359,8 @@
  },
  "CORT": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CORZ": {
   "industry": "Software - Infrastructure",
@@ -2322,7 +2403,8 @@
  },
  "CPHC": {
   "industry": "Resorts & Casinos",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "CPIX": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -2438,7 +2520,8 @@
  },
  "CRWD": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "CRWS": {
   "industry": "Furnishings, Fixtures & Appliances",
@@ -2486,7 +2569,8 @@
  },
  "CTBI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CTKB": {
   "industry": "Medical Devices",
@@ -2500,7 +2584,8 @@
  },
  "CTO": {
   "industry": "REIT - Diversified",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "CTOS": {
   "industry": "Rental & Leasing Services",
@@ -2520,7 +2605,8 @@
  },
  "CTSO": {
   "industry": "Medical Devices",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CTVA": {
   "industry": "Agricultural Inputs",
@@ -2537,11 +2623,13 @@
  },
  "CUBI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CUE": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "CURB": {
   "industry": "REIT - Retail",
@@ -2557,7 +2645,8 @@
  },
  "CVBF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CVCO": {
   "industry": "Residential Construction",
@@ -2610,7 +2699,8 @@
  },
  "CWBC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CWST": {
   "industry": "Waste Management",
@@ -2645,7 +2735,8 @@
  },
  "CYPH": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CYRX": {
   "industry": "Integrated Freight & Logistics",
@@ -2658,7 +2749,8 @@
  },
  "CZFS": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "CZNC": {
   "industry": "Banks - Regional",
@@ -2723,7 +2815,8 @@
  },
  "DC": {
   "industry": "Gold",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "DCO": {
   "industry": "Aerospace & Defense",
@@ -2731,7 +2824,8 @@
  },
  "DCOM": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "DCTH": {
   "industry": "Medical Devices",
@@ -2753,7 +2847,8 @@
  },
  "DDS": {
   "industry": "Department Stores",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "DE": {
   "industry": "Farm & Heavy Construction Machinery",
@@ -2767,7 +2862,8 @@
  },
  "DELL": {
   "industry": "Computer Hardware",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "DEO": {
   "industry": "Beverages - Wineries & Distilleries",
@@ -2785,11 +2881,13 @@
  },
  "DGICA": {
   "industry": "Insurance - Property & Casualty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "DGICB": {
   "industry": "Insurance - Property & Casualty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "DGII": {
   "industry": "Communication Equipment",
@@ -2831,7 +2929,8 @@
  },
  "DJCO": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "DK": {
   "industry": "Oil & Gas Refining & Marketing",
@@ -2852,7 +2951,8 @@
  },
  "DLTH": {
   "industry": "Apparel Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "DLTR": {
   "industry": "Discount Stores",
@@ -2889,7 +2989,8 @@
  },
  "DNOW": {
   "industry": "Industrial Distribution",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "DNTH": {
   "industry": "Biotechnology",
@@ -2940,7 +3041,8 @@
  },
  "DRTS": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "DSAC": {
   "industry": "Shell Companies",
@@ -2948,7 +3050,8 @@
  },
  "DSGN": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "DSGR": {
   "industry": "Industrial Distribution",
@@ -2962,7 +3065,8 @@
  },
  "DSP": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "DSX": {
   "industry": "Marine Shipping",
@@ -2997,7 +3101,8 @@
  },
  "DV": {
   "industry": "Advertising Agencies",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "DVA": {
   "industry": "Medical Care Facilities",
@@ -3005,7 +3110,8 @@
  },
  "DVN": {
   "industry": "Oil & Gas E&P",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "DWSN": {
   "industry": "Oil & Gas Equipment & Services",
@@ -3013,7 +3119,8 @@
  },
  "DX": {
   "industry": "REIT - Mortgage",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "DXC": {
   "industry": "Information Technology Services",
@@ -3026,7 +3133,8 @@
  },
  "DXPE": {
   "industry": "Industrial Distribution",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "DYN": {
   "industry": "Biotechnology",
@@ -3052,7 +3160,8 @@
  },
  "EBAY": {
   "industry": "Internet Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "EBC": {
   "industry": "Banks - Regional",
@@ -3060,7 +3169,8 @@
  },
  "EBF": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "EBMT": {
   "industry": "Banks - Regional",
@@ -3087,7 +3197,8 @@
  },
  "ECOR": {
   "industry": "Medical Devices",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ECPG": {
   "industry": "Credit Services",
@@ -3151,7 +3262,8 @@
  },
  "EGY": {
   "industry": "Oil & Gas E&P",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "EHC": {
   "industry": "Medical Care Facilities",
@@ -3160,11 +3272,13 @@
  },
  "EHLD": {
   "industry": "Marine Shipping",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "EIG": {
   "industry": "Insurance - Specialty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "EIX": {
   "industry": "Utilities - Regulated Electric",
@@ -3216,15 +3330,18 @@
  },
  "ELV": {
   "industry": "Healthcare Plans",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ELVN": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "EMBJ": {
   "industry": "Aerospace & Defense",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "EML": {
   "industry": "Tools & Accessories",
@@ -3249,7 +3366,8 @@
  },
  "ENIC": {
   "industry": "Utilities - Renewable",
-  "sector": "Utilities"
+  "sector": "Utilities",
+  "summary": ""
  },
  "ENR": {
   "industry": "Electrical Equipment & Parts",
@@ -3309,7 +3427,8 @@
  },
  "EPRX": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "EQ": {
   "industry": "Biotechnology",
@@ -3317,7 +3436,8 @@
  },
  "EQBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "EQH": {
   "industry": "Asset Management",
@@ -3326,7 +3446,8 @@
  },
  "EQIX": {
   "industry": "REIT - Specialty",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "ERIE": {
   "industry": "Insurance Brokers",
@@ -3370,7 +3491,8 @@
  },
  "ESTC": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "ETD": {
   "industry": "Furnishings, Fixtures & Appliances",
@@ -3378,7 +3500,8 @@
  },
  "ETN": {
   "industry": "Specialty Industrial Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "ETO": {
   "industry": "Asset Management",
@@ -3396,7 +3519,8 @@
  },
  "ETS": {
   "industry": "Trucking",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "ETSY": {
   "industry": "Internet Retail",
@@ -3422,7 +3546,8 @@
  },
  "EVN": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "EVOX": {
   "industry": "Shell Companies",
@@ -3448,7 +3573,8 @@
  },
  "EWBC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "EWTX": {
   "industry": "Biotechnology",
@@ -3515,7 +3641,8 @@
  },
  "FAF": {
   "industry": "Insurance - Specialty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FANG": {
   "industry": "Oil & Gas E&P",
@@ -3547,11 +3674,13 @@
  },
  "FBNC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FBP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FBRX": {
   "industry": "Biotechnology",
@@ -3576,7 +3705,8 @@
  },
  "FCCO": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FCEL": {
   "industry": "Electrical Equipment & Parts",
@@ -3584,11 +3714,13 @@
  },
  "FCF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FCFS": {
   "industry": "Credit Services",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FCN": {
   "industry": "Consulting Services",
@@ -3597,11 +3729,13 @@
  },
  "FCNCA": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FCPT": {
   "industry": "REIT - Retail",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "FCRS": {
   "industry": "Shell Companies",
@@ -3609,11 +3743,13 @@
  },
  "FCX": {
   "industry": "Copper",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "FDBC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FDGX": {
   "industry": "Shell Companies",
@@ -3644,7 +3780,8 @@
  },
  "FEIM": {
   "industry": "Communication Equipment",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "FELE": {
   "industry": "Specialty Industrial Machinery",
@@ -3670,7 +3807,8 @@
  },
  "FET": {
   "industry": "Oil & Gas Equipment & Services",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "FFAI": {
   "industry": "Auto Manufacturers",
@@ -3686,7 +3824,8 @@
  },
  "FFIV": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "FGBI": {
   "industry": "Banks - Regional",
@@ -3705,11 +3844,13 @@
  },
  "FHI": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FHN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FHTX": {
   "industry": "Biotechnology",
@@ -3717,7 +3858,8 @@
  },
  "FIBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FIGS": {
   "industry": "Apparel Manufacturing",
@@ -3731,7 +3873,8 @@
  },
  "FISI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FITB": {
   "industry": "Banks - Regional",
@@ -3739,7 +3882,8 @@
  },
  "FIVE": {
   "industry": "Specialty Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "FIVN": {
   "industry": "Software - Infrastructure",
@@ -3794,7 +3938,8 @@
  },
  "FMBH": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FMBM": {
   "industry": "Banks - Regional",
@@ -3803,7 +3948,8 @@
  },
  "FMNB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FMX": {
   "industry": "Beverages - Brewers",
@@ -3812,7 +3958,8 @@
  },
  "FNB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FNF": {
   "industry": "Insurance - Specialty",
@@ -3868,11 +4015,13 @@
  },
  "FRAF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FRBA": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FRD": {
   "industry": "Steel",
@@ -3909,7 +4058,8 @@
  },
  "FRST": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FRT": {
   "industry": "REIT - Retail",
@@ -3917,11 +4067,13 @@
  },
  "FSBC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FSBW": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FSEA": {
   "industry": "Banks - Regional",
@@ -3942,7 +4094,8 @@
  },
  "FSUN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FT": {
   "industry": "Asset Management",
@@ -3955,7 +4108,8 @@
  },
  "FTH": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "FTK": {
   "industry": "Oil & Gas Equipment & Services",
@@ -3963,7 +4117,8 @@
  },
  "FTNT": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "FTRE": {
   "industry": "Biotechnology",
@@ -3981,11 +4136,13 @@
  },
  "FULT": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FUNC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "FUSB": {
   "industry": "Banks - Regional",
@@ -4027,11 +4184,13 @@
  },
  "GAB": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "GABC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "GAM": {
   "industry": "Asset Management",
@@ -4108,7 +4267,8 @@
  },
  "GENC": {
   "industry": "Farm & Heavy Construction Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "GEV": {
   "industry": "Specialty Industrial Machinery",
@@ -4121,7 +4281,8 @@
  },
  "GGB": {
   "industry": "Steel",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "GGT": {
   "industry": "Asset Management",
@@ -4179,7 +4340,8 @@
  },
  "GLBE": {
   "industry": "Internet Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "GLBS": {
   "industry": "Marine Shipping",
@@ -4204,7 +4366,8 @@
  },
  "GM": {
   "industry": "Auto Manufacturers",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "GME": {
   "industry": "Specialty Retail",
@@ -4217,7 +4380,8 @@
  },
  "GNK": {
   "industry": "Marine Shipping",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "GNL": {
   "industry": "REIT - Diversified",
@@ -4252,7 +4416,8 @@
  },
  "GPC": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "GPN": {
   "industry": "Specialty Business Services",
@@ -4264,7 +4429,8 @@
  },
  "GRAL": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "GRBK": {
   "industry": "Residential Construction",
@@ -4302,7 +4468,8 @@
  },
  "GROW": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "GS": {
   "industry": "Capital Markets",
@@ -4329,7 +4496,8 @@
  },
  "GTBP": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "GTE": {
   "industry": "Oil & Gas E&P",
@@ -4376,7 +4544,8 @@
  },
  "GUT": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "GVA": {
   "industry": "Engineering & Construction",
@@ -4399,7 +4568,8 @@
  },
  "HAFC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HALO": {
   "industry": "Biotechnology",
@@ -4430,11 +4600,13 @@
  },
  "HBB": {
   "industry": "Furnishings, Fixtures & Appliances",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "HBCP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HBIO": {
   "industry": "Medical Instruments & Supplies",
@@ -4447,11 +4619,13 @@
  },
  "HBNC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HBT": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HCAC": {
   "industry": "Shell Companies",
@@ -4487,11 +4661,13 @@
  },
  "HELP": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "HFBL": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HFWA": {
   "industry": "Banks - Regional",
@@ -4521,7 +4697,8 @@
  },
  "HIG": {
   "industry": "Insurance - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HIHO": {
   "industry": "Metal Fabrication",
@@ -4546,7 +4723,8 @@
  },
  "HLP": {
   "industry": "Steel",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "HLT": {
   "industry": "Lodging",
@@ -4559,7 +4737,8 @@
  },
  "HMC": {
   "industry": "Auto Manufacturers",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "HMN": {
   "industry": "Insurance - Property & Casualty",
@@ -4568,7 +4747,8 @@
  },
  "HMR": {
   "industry": "Marine Shipping",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "HNGE": {
   "industry": "Health Information Services",
@@ -4606,7 +4786,8 @@
  },
  "HOMB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HON": {
   "industry": "Conglomerates",
@@ -4614,7 +4795,8 @@
  },
  "HOPE": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HOWL": {
   "industry": "Biotechnology",
@@ -4627,7 +4809,8 @@
  },
  "HPE": {
   "industry": "Communication Equipment",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "HPK": {
   "industry": "Oil & Gas E&P",
@@ -4641,7 +4824,8 @@
  },
  "HQI": {
   "industry": "Staffing & Employment Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "HQY": {
   "industry": "Health Information Services",
@@ -4654,7 +4838,8 @@
  },
  "HRB": {
   "industry": "Personal Services",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "HRI": {
   "industry": "Rental & Leasing Services",
@@ -4681,7 +4866,8 @@
  },
  "HSCS": {
   "industry": "Medical Devices",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "HSIC": {
   "industry": "Medical Distribution",
@@ -4736,7 +4922,8 @@
  },
  "HURC": {
   "industry": "Specialty Industrial Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "HURN": {
   "industry": "Consulting Services",
@@ -4749,7 +4936,8 @@
  },
  "HVT": {
   "industry": "Home Improvement Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "HWBK": {
   "industry": "Banks - Regional",
@@ -4758,7 +4946,8 @@
  },
  "HWC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HWM": {
   "industry": "Aerospace & Defense",
@@ -4783,7 +4972,8 @@
  },
  "HYNE": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "HZO": {
   "industry": "Specialty Retail",
@@ -4800,11 +4990,13 @@
  },
  "IBCP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "IBKR": {
   "industry": "Capital Markets",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "IBN": {
   "industry": "Banks - Regional",
@@ -4917,7 +5109,8 @@
  },
  "IKT": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "ILLR": {
   "industry": "Software - Application",
@@ -4925,11 +5118,13 @@
  },
  "ILMN": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "IMAX": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "IMKTA": {
   "industry": "Grocery Stores",
@@ -4937,7 +5132,8 @@
  },
  "IMMR": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "IMMX": {
   "industry": "Biotechnology",
@@ -4967,7 +5163,8 @@
  },
  "INBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "INCR": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -4980,7 +5177,8 @@
  },
  "INDB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "INDV": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -5006,7 +5204,8 @@
  },
  "INMB": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "INN": {
   "industry": "REIT - Hotel & Motel",
@@ -5045,7 +5244,8 @@
  },
  "INVH": {
   "industry": "REIT - Residential",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "INVX": {
   "industry": "Oil & Gas Equipment & Services",
@@ -5072,7 +5272,8 @@
  },
  "IOVA": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "IPAR": {
   "industry": "Household & Personal Products",
@@ -5085,7 +5286,8 @@
  },
  "IPDN": {
   "industry": "Staffing & Employment Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "IPEX": {
   "sector": "Financial Services",
@@ -5103,7 +5305,8 @@
  },
  "IRD": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "IRDM": {
   "industry": "Telecom Services",
@@ -5240,7 +5443,8 @@
  },
  "JILL": {
   "industry": "Apparel Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "JJSF": {
   "industry": "Packaged Foods",
@@ -5256,7 +5460,8 @@
  },
  "JMSB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "JNJ": {
   "industry": "Drug Manufacturers - General",
@@ -5353,11 +5558,13 @@
  },
  "KEYS": {
   "industry": "Scientific & Technical Instruments",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "KFFB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "KFII": {
   "industry": "Shell Companies",
@@ -5383,7 +5590,8 @@
  },
  "KHC": {
   "industry": "Packaged Foods",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "KIDS": {
   "industry": "Medical Devices",
@@ -5397,7 +5605,8 @@
  },
  "KINS": {
   "industry": "Insurance - Property & Casualty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "KLAC": {
   "industry": "Semiconductor Equipment & Materials",
@@ -5510,7 +5719,8 @@
  },
  "KRO": {
   "industry": "Specialty Chemicals",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "KRSA": {
   "industry": "Biotechnology",
@@ -5523,7 +5733,8 @@
  },
  "KRT": {
   "industry": "Packaging & Containers",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "KRYS": {
   "industry": "Biotechnology",
@@ -5545,7 +5756,8 @@
  },
  "KURA": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "KVAC": {
   "sector": "Financial Services"
@@ -5617,7 +5829,8 @@
  },
  "LEGH": {
   "industry": "Residential Construction",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "LEO": {
   "industry": "Asset Management",
@@ -5650,7 +5863,8 @@
  },
  "LGL": {
   "industry": "Scientific & Technical Instruments",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "LGND": {
   "industry": "Biotechnology",
@@ -5738,7 +5952,8 @@
  },
  "LMNR": {
   "industry": "Farm Products",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "LMT": {
   "industry": "Aerospace & Defense",
@@ -5746,7 +5961,8 @@
  },
  "LNC": {
   "industry": "Insurance - Life",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "LNG": {
   "industry": "Oil & Gas Midstream",
@@ -5810,7 +6026,8 @@
  },
  "LQDT": {
   "industry": "Internet Retail",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "LRCX": {
   "industry": "Semiconductor Equipment & Materials",
@@ -5826,7 +6043,8 @@
  },
  "LSE": {
   "industry": "Oil & Gas Equipment & Services",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "LTC": {
   "industry": "REIT - Healthcare Facilities",
@@ -5923,7 +6141,8 @@
  },
  "MAMK": {
   "industry": "Conglomerates",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "MAN": {
   "industry": "Staffing & Employment Services",
@@ -5978,7 +6197,8 @@
  },
  "MBIN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MBVI": {
   "industry": "Shell Companies",
@@ -6000,7 +6220,8 @@
  },
  "MCBS": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MCHB": {
   "sector": "Financial Services"
@@ -6010,7 +6231,8 @@
  },
  "MCI": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MCK": {
   "industry": "Medical Distribution",
@@ -6039,7 +6261,8 @@
  },
  "MCY": {
   "industry": "Insurance - Property & Casualty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MD": {
   "industry": "Medical Care Facilities",
@@ -6077,7 +6300,8 @@
  },
  "MEDP": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "MEI": {
   "industry": "Electronic Components",
@@ -6099,11 +6323,13 @@
  },
  "META": {
   "industry": "Internet Content & Information",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "MFC": {
   "industry": "Insurance - Life",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MFG": {
   "industry": "Banks - Regional",
@@ -6117,7 +6343,8 @@
  },
  "MG": {
   "industry": "Security & Protection Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "MGA": {
   "industry": "Auto Parts",
@@ -6200,7 +6427,8 @@
  },
  "MKDW": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "MKLY": {
   "industry": "Shell Companies",
@@ -6232,7 +6460,8 @@
  },
  "MLR": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "MMI": {
   "industry": "Real Estate Services",
@@ -6263,11 +6492,13 @@
  },
  "MNOV": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "MNPR": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "MNSB": {
   "industry": "Banks - Regional",
@@ -6280,7 +6511,8 @@
  },
  "MNTK": {
   "industry": "Specialty Chemicals",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "MOD": {
   "sector": "Consumer Cyclical"
@@ -6304,7 +6536,8 @@
  },
  "MPB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MPC": {
   "industry": "Oil & Gas Refining & Marketing",
@@ -6316,7 +6549,8 @@
  },
  "MPU": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "MQ": {
   "industry": "Software - Infrastructure",
@@ -6324,7 +6558,8 @@
  },
  "MRBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MRCY": {
   "industry": "Aerospace & Defense",
@@ -6332,7 +6567,8 @@
  },
  "MRDN": {
   "industry": "Gambling",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "MRK": {
   "industry": "Drug Manufacturers - General",
@@ -6371,7 +6607,8 @@
  },
  "MS": {
   "industry": "Capital Markets",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MSA": {
   "industry": "Security & Protection Services",
@@ -6379,7 +6616,8 @@
  },
  "MSBI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MSCI": {
   "industry": "Financial Data & Stock Exchanges",
@@ -6407,11 +6645,13 @@
  },
  "MSGM": {
   "industry": "Electronic Gaming & Multimedia",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "MSGS": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "MSI": {
   "industry": "Communication Equipment",
@@ -6420,11 +6660,13 @@
  },
  "MSM": {
   "industry": "Industrial Distribution",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "MTB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "MTCH": {
   "industry": "Internet Content & Information",
@@ -6438,7 +6680,8 @@
  },
  "MTDR": {
   "industry": "Oil & Gas E&P",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "MTG": {
   "industry": "Insurance - Specialty",
@@ -6550,7 +6793,8 @@
  },
  "NBBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NBHC": {
   "sector": "Financial Services"
@@ -6565,11 +6809,13 @@
  },
  "NBN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NBTB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NCEW": {
   "sector": "Industrials"
@@ -6593,7 +6839,8 @@
  },
  "NECB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NEO": {
   "industry": "Diagnostics & Research",
@@ -6630,7 +6877,8 @@
  },
  "NFE": {
   "industry": "Oil & Gas Midstream",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "NGNE": {
   "sector": "Healthcare"
@@ -6644,7 +6892,8 @@
  },
  "NHC": {
   "industry": "Medical Care Facilities",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "NHIC": {
   "checked": "2026-11-30",
@@ -6655,7 +6904,8 @@
  },
  "NIC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NIQ": {
   "checked": "2026-11-30",
@@ -6667,14 +6917,16 @@
  },
  "NKSH": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NKTX": {
   "sector": "Healthcare"
  },
  "NLY": {
   "industry": "REIT - Mortgage",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "NMIH": {
   "industry": "Insurance - Specialty",
@@ -6728,7 +6980,8 @@
  },
  "NP": {
   "industry": "Insurance Brokers",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NPAC": {
   "industry": "Shell Companies",
@@ -6761,7 +7014,8 @@
  },
  "NREF": {
   "industry": "REIT - Mortgage",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "NRIM": {
   "industry": "Banks - Regional",
@@ -6773,7 +7027,8 @@
  },
  "NRSN": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "NRT": {
   "industry": "Oil & Gas E&P",
@@ -6809,11 +7064,13 @@
  },
  "NTAP": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "NTB": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NTCT": {
   "industry": "Software - Infrastructure",
@@ -6821,7 +7078,8 @@
  },
  "NTIP": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "NTNX": {
   "industry": "Software - Infrastructure",
@@ -6829,15 +7087,18 @@
  },
  "NTRA": {
   "industry": "Diagnostics & Research",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "NTRB": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "NTRS": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "NTSK": {
   "industry": "Software - Infrastructure",
@@ -6850,7 +7111,8 @@
  },
  "NTWK": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "NTWO": {
   "industry": "Shell Companies",
@@ -6866,7 +7128,8 @@
  },
  "NUTX": {
   "industry": "Medical Care Facilities",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "NUVL": {
   "industry": "Biotechnology",
@@ -6885,14 +7148,16 @@
  },
  "NVDA": {
   "industry": "Semiconductors",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "NVEC": {
   "sector": "Technology"
  },
  "NVGS": {
   "industry": "Oil & Gas Midstream",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "NVMI": {
   "sector": "Technology"
@@ -6961,15 +7226,18 @@
  },
  "NX": {
   "industry": "Building Products & Equipment",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "NXDR": {
   "industry": "Internet Content & Information",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "NXDT": {
   "industry": "REIT - Diversified",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "NXL": {
   "industry": "Medical Devices",
@@ -7023,14 +7291,16 @@
  },
  "OCFC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ODC": {
   "sector": "Basic Materials"
  },
  "OESX": {
   "industry": "Electrical Equipment & Parts",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "OFG": {
   "industry": "Banks - Regional",
@@ -7063,7 +7333,8 @@
  },
  "OII": {
   "industry": "Oil & Gas Equipment & Services",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "OKE": {
   "industry": "Oil & Gas Midstream",
@@ -7098,7 +7369,8 @@
  },
  "OMF": {
   "industry": "Credit Services",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "OMH": {
   "industry": "Advertising Agencies",
@@ -7110,7 +7382,8 @@
  },
  "ONB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ONFO": {
   "industry": "Internet Content & Information",
@@ -7125,11 +7398,13 @@
  },
  "OOMA": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "OPBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "OPHC": {
   "industry": "Banks - Regional",
@@ -7150,7 +7425,8 @@
  },
  "OPTT": {
   "industry": "Specialty Industrial Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "OPY": {
   "industry": "Capital Markets",
@@ -7159,7 +7435,8 @@
  },
  "ORI": {
   "industry": "Insurance - Property & Casualty",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ORIC": {
   "sector": "Healthcare"
@@ -7193,7 +7470,8 @@
  },
  "OSCR": {
   "industry": "Healthcare Plans",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "OSPN": {
   "industry": "Software - Infrastructure",
@@ -7248,7 +7526,8 @@
  },
  "P": {
   "industry": "Computer Hardware",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "PACB": {
   "industry": "Medical Devices",
@@ -7294,7 +7573,8 @@
  },
  "PARR": {
   "industry": "Oil & Gas Refining & Marketing",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "PATH": {
   "industry": "Software - Infrastructure",
@@ -7317,15 +7597,18 @@
  },
  "PAYS": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "PAYX": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "PB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PBA": {
   "industry": "Oil & Gas Midstream",
@@ -7354,7 +7637,8 @@
  },
  "PBI": {
   "industry": "Integrated Freight & Logistics",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "PBT": {
   "industry": "Oil & Gas Midstream",
@@ -7416,7 +7700,8 @@
  },
  "PDEX": {
   "industry": "Medical Instruments & Supplies",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "PDFS": {
   "industry": "Software - Application",
@@ -7447,7 +7732,8 @@
  },
  "PEBO": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PECO": {
   "industry": "REIT - Retail",
@@ -7471,7 +7757,8 @@
  },
  "PESI": {
   "industry": "Waste Management",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "PFE": {
   "industry": "Drug Manufacturers - General",
@@ -7480,7 +7767,8 @@
  },
  "PFG": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PFGC": {
   "industry": "Food Distribution",
@@ -7511,11 +7799,13 @@
  },
  "PGC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PGEN": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "PGNY": {
   "industry": "Healthcare Plans",
@@ -7539,7 +7829,8 @@
  },
  "PHVS": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "PI": {
   "industry": "Semiconductors",
@@ -7559,7 +7850,8 @@
  },
  "PJT": {
   "industry": "Capital Markets",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PK": {
   "industry": "REIT - Hotel & Motel",
@@ -7568,7 +7860,8 @@
  },
  "PKBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PKE": {
   "industry": "Aerospace & Defense",
@@ -7639,7 +7932,8 @@
  },
  "PM": {
   "industry": "Tobacco",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "PMM": {
   "sector": "Financial Services"
@@ -7653,7 +7947,8 @@
  },
  "PMTS": {
   "industry": "Credit Services",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PMVP": {
   "industry": "Biotechnology",
@@ -7661,7 +7956,8 @@
  },
  "PNC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PNFP": {
   "industry": "Banks - Regional",
@@ -7669,7 +7965,8 @@
  },
  "PNTG": {
   "industry": "Medical Care Facilities",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "PNW": {
   "industry": "Utilities - Regulated Electric",
@@ -7752,7 +8049,8 @@
  },
  "PRLB": {
   "industry": "Metal Fabrication",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "PRLD": {
   "industry": "Biotechnology",
@@ -7798,7 +8096,8 @@
  },
  "PRTS": {
   "industry": "Auto Parts",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "PRU": {
   "industry": "Insurance - Life",
@@ -7873,7 +8172,8 @@
  },
  "PURR": {
   "industry": "Capital Markets",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "PVH": {
   "industry": "Apparel Manufacturing",
@@ -7897,7 +8197,8 @@
  },
  "PYPD": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "PYPL": {
   "industry": "Credit Services",
@@ -7906,7 +8207,8 @@
  },
  "QCRH": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "QETA": {
   "industry": "Shell Companies",
@@ -7919,7 +8221,8 @@
  },
  "QMCO": {
   "industry": "Computer Hardware",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "QNBC": {
   "industry": "Banks - Regional",
@@ -7933,7 +8236,8 @@
  },
  "QRVO": {
   "industry": "Semiconductors",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "QSEA": {
   "industry": "Shell Companies",
@@ -7950,7 +8254,8 @@
  },
  "QUAD": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "QUMS": {
   "industry": "Shell Companies",
@@ -7992,7 +8297,8 @@
  },
  "RBB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "RBC": {
   "industry": "Tools & Accessories",
@@ -8000,7 +8306,8 @@
  },
  "RBCAA": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "RBKB": {
   "industry": "Banks - Regional",
@@ -8009,7 +8316,8 @@
  },
  "RBRK": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "RCBC": {
   "industry": "Banks - Regional",
@@ -8042,7 +8350,8 @@
  },
  "RCUS": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "RDAG": {
   "industry": "Shell Companies",
@@ -8055,7 +8364,8 @@
  },
  "RDIB": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "RDN": {
   "industry": "Insurance - Specialty",
@@ -8148,7 +8458,8 @@
  },
  "RGEN": {
   "industry": "Medical Instruments & Supplies",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "RGNX": {
   "industry": "Biotechnology",
@@ -8183,7 +8494,8 @@
  },
  "RIGL": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "RIO": {
   "industry": "Other Industrial Metals & Mining",
@@ -8245,7 +8557,8 @@
  },
  "RMT": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "RMTI": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -8389,11 +8702,13 @@
  },
  "RUSHB": {
   "industry": "Auto & Truck Dealerships",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "RVMD": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "RVSB": {
   "industry": "Banks - Regional",
@@ -8420,7 +8735,8 @@
  },
  "RY": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "RYAN": {
   "industry": "Insurance Brokers",
@@ -8444,7 +8760,8 @@
  },
  "SABR": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SAC": {
   "industry": "Shell Companies",
@@ -8494,11 +8811,13 @@
  },
  "SBC": {
   "industry": "Consulting Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "SBCF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SBFG": {
   "industry": "Banks - Regional",
@@ -8544,7 +8863,8 @@
  },
  "SCCO": {
   "industry": "Copper",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "SCHL": {
   "industry": "Publishing",
@@ -8552,7 +8872,8 @@
  },
  "SCHW": {
   "industry": "Capital Markets",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SCI": {
   "industry": "Personal Services",
@@ -8563,7 +8884,8 @@
  },
  "SCL": {
   "industry": "Specialty Chemicals",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "SCPQ": {
   "industry": "Shell Companies",
@@ -8571,7 +8893,8 @@
  },
  "SCSC": {
   "industry": "Electronics & Computer Distribution",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SDGR": {
   "industry": "Health Information Services",
@@ -8646,15 +8969,18 @@
  },
  "SFNC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SFST": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SFWL": {
   "industry": "Integrated Freight & Logistics",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "SG": {
   "industry": "Restaurants",
@@ -8693,7 +9019,8 @@
  },
  "SHBI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SHC": {
   "industry": "Diagnostics & Research",
@@ -8743,7 +9070,8 @@
  },
  "SILC": {
   "industry": "Communication Equipment",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SIMA": {
   "industry": "Shell Companies",
@@ -8809,7 +9137,8 @@
  },
  "SLF": {
   "industry": "Insurance - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SLG": {
   "industry": "REIT - Office",
@@ -8850,7 +9179,8 @@
  },
  "SMBK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SMC": {
   "industry": "Oil & Gas Midstream",
@@ -8878,7 +9208,8 @@
  },
  "SMTC": {
   "industry": "Semiconductors",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SMTI": {
   "industry": "Medical Instruments & Supplies",
@@ -8931,7 +9262,8 @@
  },
  "SNOW": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SNPS": {
   "industry": "Software - Infrastructure",
@@ -8939,7 +9271,8 @@
  },
  "SNX": {
   "industry": "Electronics & Computer Distribution",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SO": {
   "industry": "Utilities - Regulated Electric",
@@ -8962,7 +9295,8 @@
  },
  "SOPH": {
   "industry": "Health Information Services",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "SOTK": {
   "industry": "Scientific & Technical Instruments",
@@ -8974,7 +9308,8 @@
  },
  "SPB": {
   "industry": "Household & Personal Products",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "SPEG": {
   "industry": "Shell Companies",
@@ -8982,7 +9317,8 @@
  },
  "SPFI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SPG": {
   "industry": "REIT - Retail",
@@ -9034,7 +9370,8 @@
  },
  "SRRK": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "SRTA": {
   "industry": "Medical Care Facilities",
@@ -9051,7 +9388,8 @@
  },
  "SSB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SSBI": {
   "sector": "Financial Services"
@@ -9066,11 +9404,13 @@
  },
  "SSNC": {
   "industry": "Software - Application",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "SSRM": {
   "industry": "Gold",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "ST": {
   "sector": "Technology"
@@ -9085,7 +9425,8 @@
  },
  "STBA": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "STE": {
   "industry": "Medical Devices",
@@ -9110,7 +9451,8 @@
  },
  "STLN": {
   "industry": "Medical Care Facilities",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "STM": {
   "sector": "Technology"
@@ -9122,7 +9464,8 @@
  },
  "STRA": {
   "industry": "Education & Training Services",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "STRR": {
   "sector": "Industrials"
@@ -9132,7 +9475,8 @@
  },
  "STRW": {
   "industry": "REIT - Healthcare Facilities",
-  "sector": "Real Estate"
+  "sector": "Real Estate",
+  "summary": ""
  },
  "STT": {
   "industry": "Asset Management",
@@ -9175,7 +9519,8 @@
  },
  "SVRN": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "SW": {
   "sector": "Consumer Cyclical"
@@ -9273,7 +9618,8 @@
  },
  "TARS": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TASK": {
   "industry": "Information Technology Services",
@@ -9316,7 +9662,8 @@
  },
  "TCBX": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TCMD": {
   "sector": "Healthcare"
@@ -9369,7 +9716,8 @@
  },
  "TECK": {
   "industry": "Copper",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "TECX": {
   "industry": "Biotechnology",
@@ -9393,14 +9741,16 @@
  },
  "TEVA": {
   "industry": "Drug Manufacturers - Specialty & Generic",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TEX": {
   "sector": "Industrials"
  },
  "TFC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TFIN": {
   "industry": "Banks - Regional",
@@ -9431,7 +9781,8 @@
  },
  "TH": {
   "industry": "Specialty Business Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "THC": {
   "industry": "Medical Care Facilities",
@@ -9440,7 +9791,8 @@
  },
  "THFF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "THRM": {
   "industry": "Auto Parts",
@@ -9469,7 +9821,8 @@
  },
  "TITN": {
   "industry": "Industrial Distribution",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "TJGC": {
   "industry": "Advertising Agencies",
@@ -9486,7 +9839,8 @@
  },
  "TKNO": {
   "industry": "Drug Manufacturers - Specialty & Generic",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TKO": {
   "industry": "Entertainment",
@@ -9536,7 +9890,8 @@
  },
  "TMP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TNC": {
   "industry": "Specialty Industrial Machinery",
@@ -9544,7 +9899,8 @@
  },
  "TNET": {
   "industry": "Staffing & Employment Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "TNGX": {
   "industry": "Biotechnology",
@@ -9572,11 +9928,13 @@
  },
  "TORO": {
   "industry": "Oil & Gas Midstream",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "TOWN": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TPC": {
   "industry": "Engineering & Construction",
@@ -9618,7 +9976,8 @@
  },
  "TRMK": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TRN": {
   "industry": "Railroads",
@@ -9714,7 +10073,8 @@
  },
  "TTRX": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TTWO": {
   "industry": "Electronic Gaming & Multimedia",
@@ -9740,15 +10100,18 @@
  },
  "TWFG": {
   "industry": "Insurance Brokers",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "TWIN": {
   "industry": "Specialty Industrial Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "TWLO": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "TWLV": {
   "industry": "Shell Companies",
@@ -9756,11 +10119,13 @@
  },
  "TWST": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TXG": {
   "industry": "Medical Devices",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "TXN": {
   "industry": "Semiconductors",
@@ -9794,7 +10159,8 @@
  },
  "UBCP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "UBS": {
   "industry": "Banks - Diversified",
@@ -9803,11 +10169,13 @@
  },
  "UBSI": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "UCB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "UCFI": {
   "industry": "Packaged Foods",
@@ -9824,7 +10192,8 @@
  },
  "UEIC": {
   "industry": "Consumer Electronics",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "UFCS": {
   "industry": "Insurance - Property & Casualty",
@@ -9916,7 +10285,8 @@
  },
  "UNTY": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "UPBD": {
   "industry": "Software - Application",
@@ -9948,7 +10318,8 @@
  },
  "USB": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "USCB": {
   "industry": "Banks - Regional",
@@ -10005,7 +10376,8 @@
  },
  "UVSP": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "UVV": {
   "sector": "Consumer Defensive"
@@ -10030,7 +10402,8 @@
  },
  "VALU": {
   "industry": "Financial Data & Stock Exchanges",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "VATE": {
   "industry": "Engineering & Construction",
@@ -10063,7 +10436,8 @@
  },
  "VEEA": {
   "industry": "Information Technology Services",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "VEEV": {
   "industry": "Health Information Services",
@@ -10135,11 +10509,13 @@
  },
  "VKTX": {
   "industry": "Biotechnology",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "VLGEA": {
   "industry": "Grocery Stores",
-  "sector": "Consumer Defensive"
+  "sector": "Consumer Defensive",
+  "summary": ""
  },
  "VLO": {
   "industry": "Oil & Gas Refining & Marketing",
@@ -10217,7 +10593,8 @@
  },
  "VRA": {
   "industry": "Footwear & Accessories",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "VRDN": {
   "industry": "Biotechnology",
@@ -10231,7 +10608,8 @@
  },
  "VRME": {
   "industry": "Security & Protection Services",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "VRNS": {
   "industry": "Software - Infrastructure",
@@ -10334,7 +10712,8 @@
  },
  "WABC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WAFD": {
   "sector": "Financial Services"
@@ -10351,7 +10730,8 @@
  },
  "WBD": {
   "industry": "Entertainment",
-  "sector": "Communication Services"
+  "sector": "Communication Services",
+  "summary": ""
  },
  "WBS": {
   "industry": "Banks - Regional",
@@ -10359,7 +10739,8 @@
  },
  "WCC": {
   "industry": "Industrial Distribution",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "WCCB": {
   "industry": "Banks - Regional",
@@ -10376,7 +10757,8 @@
  },
  "WEAV": {
   "industry": "Health Information Services",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "WEC": {
   "industry": "Utilities - Regulated Electric",
@@ -10407,19 +10789,23 @@
  },
  "WEX": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "WEYS": {
   "industry": "Footwear & Accessories",
-  "sector": "Consumer Cyclical"
+  "sector": "Consumer Cyclical",
+  "summary": ""
  },
  "WF": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WFC": {
   "industry": "Banks - Diversified",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WFF": {
   "industry": "Specialty Industrial Machinery",
@@ -10427,7 +10813,8 @@
  },
  "WFG": {
   "industry": "Lumber & Wood Production",
-  "sector": "Basic Materials"
+  "sector": "Basic Materials",
+  "summary": ""
  },
  "WH": {
   "industry": "Lodging",
@@ -10440,7 +10827,8 @@
  },
  "WHG": {
   "industry": "Asset Management",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WHWK": {
   "industry": "Biotechnology",
@@ -10471,7 +10859,8 @@
  },
  "WMB": {
   "industry": "Oil & Gas Midstream",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "WMG": {
   "industry": "Entertainment",
@@ -10488,7 +10877,8 @@
  },
  "WNC": {
   "industry": "Farm & Heavy Construction Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": ""
  },
  "WNEB": {
   "industry": "Banks - Regional",
@@ -10508,7 +10898,8 @@
  },
  "WSBC": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WSBF": {
   "industry": "Banks - Regional",
@@ -10522,7 +10913,8 @@
  },
  "WSFS": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WSM": {
   "industry": "Specialty Retail",
@@ -10530,7 +10922,8 @@
  },
  "WST": {
   "industry": "Medical Instruments & Supplies",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": ""
  },
  "WT": {
   "industry": "Asset Management",
@@ -10539,7 +10932,8 @@
  },
  "WTBA": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "WTFC": {
   "sector": "Financial Services"
@@ -10647,7 +11041,8 @@
  },
  "XPRO": {
   "industry": "Oil & Gas Equipment & Services",
-  "sector": "Energy"
+  "sector": "Energy",
+  "summary": ""
  },
  "XRAY": {
   "industry": "Medical Instruments & Supplies",
@@ -10665,7 +11060,8 @@
  },
  "XYZ": {
   "industry": "Software - Infrastructure",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "YARW": {
   "industry": "Biotechnology",
@@ -10699,7 +11095,8 @@
  },
  "ZBRA": {
   "industry": "Communication Equipment",
-  "sector": "Technology"
+  "sector": "Technology",
+  "summary": ""
  },
  "ZD": {
   "industry": "Advertising Agencies",
@@ -10722,7 +11119,8 @@
  },
  "ZION": {
   "industry": "Banks - Regional",
-  "sector": "Financial Services"
+  "sector": "Financial Services",
+  "summary": ""
  },
  "ZIP": {
   "industry": "Internet Content & Information",
