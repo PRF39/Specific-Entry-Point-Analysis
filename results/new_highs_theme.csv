@@ -1,1 +1,14 @@
 Theme,Industry,AT_High_Count,Near_High_Count,Avg_Pct_From_High,Top_Tickers
+呼吸器,Biotechnology,2,2,-0.1,"SMMT, ANTX"
+ゲーム・3D,Electronic Gaming & Multimedia,1,1,0.0,GCL
+内分泌,Biotechnology,1,1,0.0,ENTX
+神経・精神,Biotechnology,0,3,-3.0,"BHC, JAZZ, KRSA"
+AI・データ分析,Software - Application,0,2,-3.7,"RMNI, G"
+希少疾患・遺伝子,Biotechnology,0,2,-3.9,"BBIO, VRTX"
+診断・検査,Medical Devices,0,2,-4.4,"VREX, DHR"
+がん,Biotechnology,0,1,-1.9,CBIO
+ジェネリック・市販薬,Drug Manufacturers - Specialty & Generic,0,1,-3.5,PRGO
+分析・研究機器,Diagnostics & Research,0,1,-2.7,TMO
+創薬支援・ロイヤリティ,Biotechnology,0,1,-2.6,LGND
+整形外科・脊椎,Medical Devices,0,1,-4.3,ZBH
+眼科,Biotechnology,0,1,-2.2,SRZN
