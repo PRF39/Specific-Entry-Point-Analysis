@@ -30,7 +30,7 @@ https://<あなたのユーザー名>.github.io/<リポジトリ名>/
 | **テーマ（業種より細かい分類）** | 「インフラ・ソフトウェア → サイバーセキュリティ」のように、会社の事業説明から業種より細かいテーマを自動で付け、テーマ別の新高値ランキングと絞り込みメニューを表示（ソフトウェア・製薬・バイオ・医療機器が対象） |
 | **52週新高値セクター分析** | 高値更新銘柄が集中するセクター・業種を自動ランキング。セクター別の新高値数の推移グラフ（直近90営業日）と5日前比で、リーダーセクターの立ち上がりを確認 |
 | **地合い（市場環境）** | 地合いを「◎良好 / △注意 / ✕悪い」の3段階で判定し、ヘッダーと両ページ上部に大きく表示（LINE 通知にも記載）。判定の軸は S&P500 が上向きの200日線より上か（10年の検証でブレイクの成績に差が出た条件）。S&P500・NASDAQ総合・ラッセル2000と50日線・200日線の位置関係、52週新高値・新安値の数、200日線より上の銘柄の割合も表示 |
-| **毎日自動実行** | GitHub Actions で JST 火〜土 8:00 に自動実行（PCは不要） |
+| **毎日自動実行** | JST 火〜土 8:00 に cron-job.org が GitHub Actions を起動（PCは不要） |
 | **スマホ対応レポート** | 銘柄ごとのミニチャート（株価・50日線・200日線）付きカード表示 / 表表示を切替。検索・セクター/業種絞り込み・並べ替え・前回からの新規通過と連続通過日数を表示。GitHub Pages で公開 |
 | **CSV 出力** | 日付付き CSV と最新版を `results/` に保存 |
 
@@ -320,6 +320,28 @@ python test_vcp.py
 | 木曜 08:00 | 水曜引け後 |
 | 金曜 08:00 | 木曜引け後 |
 | 土曜 08:00 | 金曜引け後 |
+
+GitHub Actions の予定実行（schedule）は混雑時に数時間〜半日遅れることがあるため使っていません。
+外部の無料タイマー **cron-job.org** が、毎朝 GitHub の API を呼んでワークフローを起動します。
+
+### cron-job.org の設定
+
+1. **GitHub のトークンを作る**（GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens）
+   - Repository access: **Only select repositories** → このリポジトリだけ
+   - Permissions: **Actions → Read and write**（ほかは不要）
+   - 期限が切れると実行されなくなるので、期限日をメモしておく
+2. **cron-job.org でジョブを作る**（https://cron-job.org に登録 → CREATE CRONJOB）
+   - URL: `https://api.github.com/repos/PRF39/Specific-Entry-Point-Analysis/actions/workflows/main.yml/dispatches`
+   - Execution schedule: Custom → 曜日 **火〜土**、時 **8**、分 **0**、タイムゾーン **Asia/Tokyo**
+   - ADVANCED タブ
+     - Request method: **POST**
+     - Headers:
+       - `Authorization: Bearer <作ったトークン>`
+       - `Accept: application/vnd.github+json`
+       - `X-GitHub-Api-Version: 2022-11-28`
+     - Request body: `{"ref":"main"}`
+   - 失敗時のメール通知をオンにしておく
+3. **テスト実行**（TEST RUN）で応答が **204** なら成功。GitHub の Actions タブに `workflow_dispatch` の実行が出る
 
 ---
 

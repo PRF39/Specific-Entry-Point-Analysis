@@ -1,10 +1,10 @@
 name: Daily Stock Screening
 
 on:
-  schedule:
-    # 毎週月〜金の UTC 23:00 = JST 火〜土 08:00 (米国市場引け後)
-    - cron: '0 23 * * 1-5'
-  workflow_dispatch:   # GitHub UI からの手動実行も可能
+  # 毎朝の実行は外部のタイマー（cron-job.org）が API でこのワークフローを起動する
+  # （JST 火〜土 08:00 = 米国市場引け後）。GitHub の schedule は数時間〜半日遅れることがあるため使わない。
+  # GitHub UI の「Run workflow」からの手動実行も可能
+  workflow_dispatch:
 
 permissions:
   contents: write      # 結果 CSV をリポジトリに push するため
