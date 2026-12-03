@@ -37,6 +37,7 @@ def main():
     # 保有銘柄（ブラウザに保存）の損切り・利確判定に使う、全銘柄の直近の株価
     rh.write_prices(md.close, md.high, md.low, earnings.upcoming(earnings.load_cache()))
     rh.write_charts(md.close)
+    rh.write_big_charts(md.close, md.high, md.low, md.volume)   # ミニチャートをタップしたときの拡大チャート
 
     # 前回比の表示は記録前の CSV を参照するので、HTML を作った後に今日の分を記録する
     market_env.record(env)

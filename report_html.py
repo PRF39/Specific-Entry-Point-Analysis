@@ -259,6 +259,39 @@ td.ind .thb{margin-right:.3rem}
 .c-ch .bmk{position:absolute;top:1px;font-size:.55rem;font-weight:800;color:#0d1117;
   background:var(--p);border-radius:.2rem;padding:0 .2rem;line-height:1.3}
 .badge.hb{background:var(--p)}
+/* 拡大チャート */
+.c-ch.zm{cursor:zoom-in}
+.c-ch .c-zi{position:absolute;bottom:1px;left:2px;font-size:.55rem;color:var(--m);background:rgba(13,17,23,.75);
+  padding:0 .25rem;border-radius:.2rem;pointer-events:none}
+.bc-ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:8px}
+.bc-ov[hidden]{display:none}
+.bc{background:var(--s);border:1px solid var(--b);border-radius:.7rem;width:min(980px,100%);max-height:100%;overflow:auto;
+  padding:.6rem .7rem .7rem}
+.bc-hd{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.bc-tk{font-size:1.1rem}
+.bc-nm{font-size:.75rem;color:var(--m);flex:1 1 8rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-tv{font-size:.75rem;color:var(--pv)}
+.bc-x{font:inherit;font-size:1rem;line-height:1;color:var(--t);background:var(--s2);border:1px solid var(--b);
+  border-radius:.4rem;padding:.3rem .55rem;cursor:pointer}
+.bc-inf{font-size:.74rem;color:var(--t);margin:.4rem 0 .2rem;min-height:1.3em}
+.bc-cv{touch-action:none;user-select:none;-webkit-user-select:none}
+.bc-svg{display:block}
+.bc-g{stroke:var(--b2);stroke-width:1}
+.bc-ax{font-size:10px;fill:var(--m)}
+.bc-up{stroke:var(--up);fill:none}
+.bc-dn{stroke:var(--dn);fill:none}
+.bc-m50{fill:none;stroke:var(--ma50);stroke-width:1.4}
+.bc-m200{fill:none;stroke:var(--ma200);stroke-width:1.2;stroke-dasharray:4 3}
+.bc-vu{fill:var(--up);opacity:.35}.bc-vd{fill:var(--dn);opacity:.35}
+.bc-vu.hv,.bc-vd.hv{opacity:.85}
+.bc-va{fill:none;stroke:#94a3b8;stroke-width:1.2}
+.bc-hl{stroke-width:1.2}
+.bc-tg{font-size:10px;font-weight:700;fill:#0d1117}
+.bc-bd{stroke:var(--p);stroke-width:1.5}
+.bc-bdt{font-size:10px;font-weight:800;fill:var(--p)}
+.bc-xl{stroke:var(--t);stroke-width:1;stroke-dasharray:2 2;opacity:.7}
+.bc-lg{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.66rem;color:var(--m);margin-top:.35rem}
+.bc-lg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .c-vcp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
 /* 決算日（2 週間以内は警告）と株数の目安 */
 .c-er{font-size:.66rem;margin:0 0 .15rem}
@@ -538,7 +571,7 @@ function buyX(ch,n,bd,dates){
   return null;
 }
 /* hd（保有銘柄）: {bd: 買った日, bp: 買値, sl: 損切り, dates} → 買った日の縦線・買値と損切りの横線 */
-function spark(ch,pv,badge,hd){
+function spark(ch,pv,badge,hd,t){
   if(!ch||!ch.c)return '<div class="c-ch"></div>';
   var cv=dec(ch.c),c=pts(cv),up=cv[cv.length-1]>=cv[0];
   var col=up?'var(--up)':'var(--dn)';
@@ -569,20 +602,163 @@ function spark(ch,pv,badge,hd){
   }
   svg+='</svg>';
   // RS 線バッジは左上の高値ラベルの隣（上昇銘柄は左上が空きやすい）
-  return '<div class="c-ch">'+svg+'<span class="c-tl"><span class="lb num">'+fmt('price',ch.hi)+'</span>'+(badge||'')+'</span>'
-    +'<span class="lb l num">'+fmt('price',ch.lo)+'</span>'+mk+'</div>';
+  // t があればタップで拡大チャート（左下に目印）
+  return '<div class="c-ch'+(t?' zm" data-t="'+esc(t)+'" title="タップで拡大チャート':'')+'">'+svg
+    +'<span class="c-tl"><span class="lb num">'+fmt('price',ch.hi)+'</span>'+(badge||'')+'</span>'
+    +'<span class="lb l num">'+fmt('price',ch.lo)+'</span>'+mk+(t?'<span class="c-zi" aria-hidden="true">⤢ 拡大</span>':'')+'</div>';
 }
 
 /* ── 保有銘柄（保有銘柄の欄でブラウザに保存したもの）: カードに「保有中」と買った日の目印 ── */
-var HOLD={},HSL=__HSL__;
+var HOLD={},HSL=__HSL__,HTP=__HTP__;
 function loadHold(){HOLD={};try{var a=JSON.parse(localStorage.getItem('holdings')||'[]');
   if(Array.isArray(a))a.forEach(function(h){if(h&&h.t)HOLD[h.t]=h;});}catch(e){}}
 loadHold();
 function holdOpt(t,dates){var h=HOLD[t];if(!h)return null;
-  return {bd:h.bd,bp:h.bp,sl:h.sl>0?h.sl:h.bp*(1-HSL),dates:dates};}
+  return {bd:h.bd,bp:h.bp,sl:h.sl>0?h.sl:h.bp*(1-HSL),tp:h.tp>0?h.tp:h.bp*(1+HTP),dates:dates};}
 window.addEventListener('holdings-changed',function(){loadHold();render();});
-// 保有銘柄の欄（別のスクリプト）からも同じミニチャートを使う
-window.MiniChart={spark:function(ch,hd){return spark(ch,null,'',hd);}};
+
+/* ── 拡大チャート（ミニチャートをタップ）: 1 年分の高値・安値・終値の足、50日線・200日線、出来高と 50 日平均 ──
+   データは ohlc/ティッカー.json（Python 側 big_chart_payload と対応）。タップした銘柄の分だけ読む */
+var BC={cache:{},t:null,o:null,d:null,range:126,hist:false,sel:null};
+try{var r0=+localStorage.getItem('bc-range');if(r0===63||r0===126||r0===252)BC.range=r0;}catch(e){}
+function decN(s,w){var a=[];for(var i=0;i<s.length;i+=w){
+  if(s[i]==='-'){a.push(null);continue;}var n=0;for(var k=0;k<w;k++)n=n*32+B32.indexOf(s[i+k]);a.push(n);}return a;}
+function bcDecode(j){
+  var sp=(j.hi-j.lo)||1,P3=function(s){return decN(s,3).map(function(x){return x==null?null:j.lo+x/32767*sp;});};
+  var P2=function(s){return s?decN(s,2).map(function(x){return x==null?null:j.lo+x/1023*sp;}):null;};
+  var V3=function(s){return decN(s,3).map(function(x){return x==null?null:x/32767*j.vx;});};
+  var d=[j.d0],t=Date.parse(j.d0+'T00:00:00Z');
+  decN(j.dd,2).forEach(function(g){t+=g*864e5;d.push(new Date(t).toISOString().slice(0,10));});
+  return {d:d,h:P3(j.h),l:P3(j.l),c:P3(j.c),m50:P2(j.m50),m200:P2(j.m200),v:V3(j.v),va:V3(j.va)};
+}
+function vfmt(v){return v==null?'—':v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));}
+function px(v){return v==null?'—':'$'+(v>=1000?v.toFixed(0):v>=1?v.toFixed(2):v.toFixed(4));}
+function bcEl(){
+  var ov=$('bc-ov');if(ov)return ov;
+  ov=document.createElement('div');ov.id='bc-ov';ov.className='bc-ov';ov.hidden=true;
+  ov.innerHTML='<div class="bc" role="dialog" aria-modal="true" aria-labelledby="bc-t">'
+    +'<div class="bc-hd"><b id="bc-t" class="bc-tk"></b><span id="bc-n" class="bc-nm"></span>'
+    +'<span class="seg bc-rg" id="bc-rg"><button data-r="63">3か月</button><button data-r="126">6か月</button><button data-r="252">1年</button></span>'
+    +'<a id="bc-tv" class="bc-tv" target="_blank" rel="noopener">TradingView</a>'
+    +'<button type="button" class="bc-x" id="bc-x" aria-label="閉じる">✕</button></div>'
+    +'<div class="bc-inf num" id="bc-inf"></div><div class="bc-cv" id="bc-cv"></div>'
+    +'<div class="bc-lg" id="bc-lg"></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click',function(e){
+    if(e.target===ov||e.target.id==='bc-x'){bcClose();return;}
+    var b=e.target.closest('#bc-rg button');
+    if(b){BC.range=+b.getAttribute('data-r');BC.sel=null;try{localStorage.setItem('bc-range',BC.range);}catch(x){}bcDraw();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)bcClose();});
+  window.addEventListener('resize',function(){if(!ov.hidden)bcDraw();});
+  window.addEventListener('popstate',function(){if(BC.hist){BC.hist=false;bcHide();}});
+  var cv=$('bc-cv');
+  function pick(e){if(!BC.geo)return;var r=cv.getBoundingClientRect(),g=BC.geo;
+    var i=g.s+Math.floor((e.clientX-r.left)/g.cw*g.n);BC.sel=Math.max(g.s,Math.min(g.s+g.n-1,i));bcCross();}
+  cv.addEventListener('pointerdown',pick);cv.addEventListener('pointermove',pick);
+  return ov;
+}
+function bcHide(){var ov=$('bc-ov');if(ov)ov.hidden=true;document.body.style.overflow='';}
+function bcClose(){bcHide();if(BC.hist){BC.hist=false;history.back();}}
+function bigChart(t,o){
+  var ov=bcEl();BC.t=t;BC.o=o||{};BC.d=null;BC.sel=null;
+  $('bc-t').textContent=t;$('bc-n').textContent=BC.o.name||'';$('bc-tv').href=TV+encodeURIComponent(t);
+  $('bc-inf').textContent='読み込み中…';$('bc-cv').innerHTML='';$('bc-lg').innerHTML='';
+  ov.hidden=false;document.body.style.overflow='hidden';
+  if(!BC.hist){try{history.pushState({bc:1},'');BC.hist=true;}catch(e){}}
+  var done=function(j){if(BC.t!==t)return;if(!j){$('bc-inf').textContent='チャートのデータがありません';return;}
+    BC.d=bcDecode(j);bcDraw();};
+  if(BC.cache[t])return done(BC.cache[t]);
+  fetch('__OHLC__/'+encodeURIComponent(t)+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(j)BC.cache[t]=j;done(j);}).catch(function(){done(null);});
+}
+function bcCross(){
+  var D=BC.d,g=BC.geo;if(!D||!g)return;var i=BC.sel==null?D.c.length-1:BC.sel;
+  var ln=$('bc-xl');if(ln){var x=g.x(i).toFixed(1);ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display=BC.sel==null?'none':'';}
+  var ch=i>0&&D.c[i-1]?(D.c[i]/D.c[i-1]-1)*100:null,vr=D.va[i]?D.v[i]/D.va[i]*100:null;
+  $('bc-inf').innerHTML=esc(D.d[i].replace(/-/g,'/'))+' 終値 <b>'+px(D.c[i])+'</b>'
+    +(ch!=null?' <span class="'+(ch>=0?'up':'dn')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>':'')
+    +' ・ 高 '+px(D.h[i])+' 安 '+px(D.l[i])+' ・ 出来高 '+vfmt(D.v[i])
+    +(vr!=null?' <span class="'+(vr>=150?'up':'mu')+'">（50日平均の'+Math.round(vr)+'%）</span>':'');
+}
+function bcDraw(){
+  var D=BC.d,cv=$('bc-cv');if(!D)return;
+  var rg=document.querySelectorAll('#bc-rg button');
+  for(var q=0;q<rg.length;q++)rg[q].classList.toggle('on',+rg[q].getAttribute('data-r')===BC.range);
+  var o=BC.o,N=D.c.length,n=Math.min(BC.range,N),s=N-n;
+  var W=Math.max(280,cv.clientWidth),AX=50,cw=W-AX,PH=Math.round(Math.min(340,Math.max(200,window.innerHeight*.45))),
+      GAP=6,VH=Math.round(PH*.28),XH=16,H=PH+GAP+VH+XH,T=14;
+  var lo=Infinity,hi=-Infinity,i,k;
+  for(i=s;i<N;i++){[D.h[i],D.l[i],D.m50&&D.m50[i]].forEach(function(v){if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v;}});}
+  // 200日線は離れていると足がつぶれるので、値幅の 35% までしか広げない（はみ出た部分は切る）
+  if(D.m200){var r35=(hi-lo)*.35,a2=Infinity,b2=-Infinity;for(i=s;i<N;i++){var m2=D.m200[i];if(m2!=null){if(m2<a2)a2=m2;if(m2>b2)b2=m2;}}
+    if(a2<lo)lo=Math.max(a2,lo-r35);if(b2>hi)hi=Math.min(b2,hi+r35);}
+  // ピボット・買値・損切りは必ず入れる。利確は遠すぎなければ入れる
+  var H_=[];
+  if(o.pv>0)H_.push(['ピボット',o.pv,'var(--pv)','2 3']);
+  if(o.tp>0)H_.push(['利確',o.tp,'var(--up)','1.5 2.5']);
+  if(o.bp>0)H_.push(['買',o.bp,'var(--p)','5 3']);
+  if(o.sl>0)H_.push(['損切',o.sl,'var(--dn)','1.5 2.5']);
+  H_.forEach(function(L){if(L[0]==='利確'&&L[1]>hi*1.25)return;if(L[1]<lo)lo=L[1];if(L[1]>hi)hi=L[1];});
+  var pad=(hi-lo)*.04||hi*.02||1;lo-=pad;hi+=pad;
+  var x=function(j){return (j-s+.5)/n*cw;},y=function(p){return T+(hi-p)/(hi-lo)*(PH-T-2);};
+  BC.geo={s:s,n:n,cw:cw,x:x};
+  var bw=cw/n,sw=Math.max(1,Math.min(bw*.55,4)).toFixed(2),out=[];
+  out.push('<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" class="bc-svg" aria-label="'+esc(BC.t)+' のチャート">'
+    +'<clipPath id="bc-clip"><rect x="0" y="0" width="'+cw+'" height="'+PH+'"/></clipPath>');
+  // 価格の目盛り（右側）と横の補助線
+  var step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),m=(hi-lo)/4/step;step*=m>5?10:m>2?5:m>1?2:1;
+  for(var p=Math.ceil(lo/step)*step;p<=hi;p+=step){var yy=y(p).toFixed(1);
+    out.push('<line x1="0" x2="'+cw+'" y1="'+yy+'" y2="'+yy+'" class="bc-g"/><text x="'+(cw+4)+'" y="'+yy+'" class="bc-ax" dy=".35em">'+px(p)+'</text>');}
+  // 月の区切り（縦の補助線と、下に「◯月」）
+  for(i=s+1;i<N;i++){if(D.d[i].slice(5,7)!==D.d[i-1].slice(5,7)){var xx=(x(i)-bw/2).toFixed(1),mo=+D.d[i].slice(5,7);
+    out.push('<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(PH+GAP+VH)+'" class="bc-g"/>'
+      +'<text x="'+xx+'" y="'+(H-4)+'" class="bc-ax" text-anchor="middle">'+(mo===1?D.d[i].slice(0,4)+'/1':mo+'月')+'</text>');}}
+  // 移動平均
+  var poly=function(a,cls){if(!a)return;var pt=[];for(var j=s;j<N;j++)if(a[j]!=null)pt.push(x(j).toFixed(1)+','+y(a[j]).toFixed(1));
+    if(pt.length>1)out.push('<polyline points="'+pt.join(' ')+'" class="'+cls+'" clip-path="url(#bc-clip)"/>');};
+  poly(D.m200,'bc-m200');poly(D.m50,'bc-m50');
+  // 足（高値〜安値の縦線と、右に終値の横線。前日より上げた日は緑、下げた日は赤）
+  var up=[],dn=[];
+  for(i=s;i<N;i++){if(D.c[i]==null)continue;var xi=x(i),u=i===0||D.c[i-1]==null||D.c[i]>=D.c[i-1];
+    var seg='M'+xi.toFixed(1)+','+y(D.h[i]).toFixed(1)+'V'+y(D.l[i]).toFixed(1)
+      +(bw>=3?'M'+xi.toFixed(1)+','+y(D.c[i]).toFixed(1)+'h'+(bw*.45).toFixed(1):'');
+    (u?up:dn).push(seg);}
+  out.push('<path d="'+up.join('')+'" class="bc-up" stroke-width="'+sw+'"/><path d="'+dn.join('')+'" class="bc-dn" stroke-width="'+sw+'"/>');
+  // 出来高（50 日平均を超えた日は濃く）と 50 日平均の線
+  var vmax=0;for(i=s;i<N;i++)if(D.v[i]>vmax)vmax=D.v[i];vmax=vmax||1;
+  var vy=function(v){return PH+GAP+VH-v/vmax*VH;},vb=Math.max(1,bw*.7);
+  for(i=s;i<N;i++){if(!D.v[i])continue;var u2=i===0||D.c[i]>=D.c[i-1],hiV=D.va[i]&&D.v[i]>=D.va[i];
+    out.push('<rect x="'+(x(i)-vb/2).toFixed(1)+'" y="'+vy(D.v[i]).toFixed(1)+'" width="'+vb.toFixed(1)+'" height="'+(PH+GAP+VH-vy(D.v[i])).toFixed(1)
+      +'" class="'+(u2?'bc-vu':'bc-vd')+(hiV?' hv':'')+'"/>');}
+  var vp=[];for(i=s;i<N;i++)if(D.va[i]!=null)vp.push(x(i).toFixed(1)+','+vy(D.va[i]).toFixed(1));
+  if(vp.length>1)out.push('<polyline points="'+vp.join(' ')+'" class="bc-va"/>');
+  out.push('<text x="'+(cw+4)+'" y="'+(PH+GAP+10)+'" class="bc-ax">'+vfmt(vmax)+'</text>');
+  // 買った日の縦線
+  if(o.bd){var bi=-1;for(i=0;i<N;i++)if(D.d[i]>=o.bd){bi=i;break;}if(bi<0&&o.bd>D.d[N-1])bi=N-1;
+    if(bi>=s){var bx=x(bi).toFixed(1);out.push('<line x1="'+bx+'" x2="'+bx+'" y1="'+T+'" y2="'+PH+'" class="bc-bd"/>'
+      +'<text x="'+bx+'" y="10" class="bc-bdt" text-anchor="middle">買 '+(+o.bd.slice(5,7))+'/'+(+o.bd.slice(8,10))+'</text>');}}
+  // 横線（ピボット・買値・損切り・利確）。値札は左端（右側の直近の足を隠さない）、重ならないようにずらす
+  var tags=[];
+  H_.forEach(function(L){if(L[1]<lo||L[1]>hi)return;var yy=y(L[1]);
+    out.push('<line x1="0" x2="'+cw+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="'+L[2]+'" stroke-dasharray="'+L[3]+'" class="bc-hl"/>');
+    tags.push({y:yy,t:L[0]+' '+px(L[1]),c:L[2]});});
+  tags.sort(function(a,b){return a.y-b.y;});
+  for(k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<15)tags[k].y=tags[k-1].y+15;
+  tags.push({y:y(D.c[N-1]),t:px(D.c[N-1]),c:'var(--line)',last:1});   // 最後の終値は右の目盛りの位置に
+  tags.forEach(function(g){var w=g.t.length*5.6+8,tx=g.last?cw+1:2;
+    out.push('<rect x="'+tx.toFixed(1)+'" y="'+(g.y-7).toFixed(1)+'" width="'+w.toFixed(1)+'" height="14" rx="3" fill="'+g.c+'"/>'
+      +'<text x="'+(tx+4).toFixed(1)+'" y="'+g.y.toFixed(1)+'" dy=".35em" class="bc-tg">'+esc(g.t)+'</text>');});
+  out.push('<line id="bc-xl" x1="0" x2="0" y1="'+T+'" y2="'+(PH+GAP+VH)+'" class="bc-xl" style="display:none"/></svg>');
+  cv.innerHTML=out.join('');
+  var lg=[['var(--up)','上げた日の足'],['var(--dn)','下げた日の足'],['var(--ma50)','50日線'],['var(--ma200)','200日線（点線）'],['#94a3b8','出来高の50日平均']];
+  H_.forEach(function(L){lg.push([L[2],L[0]==='損切'?'損切り':L[0]==='買'?'買値':L[0]]);});
+  $('bc-lg').innerHTML=lg.map(function(z){return '<span><i style="background:'+z[0]+'"></i>'+esc(z[1])+'</span>';}).join('')
+    +'<span class="mu">チャートをなぞるとその日の値・出来高が出ます。出来高が50日平均を超えた日は濃い色</span>';
+  bcCross();
+}
+// 保有銘柄の欄（別のスクリプト）からも同じミニチャート・拡大チャートを使う
+window.MiniChart={spark:function(ch,hd,t){return spark(ch,null,'',hd,t);},big:bigChart};
 
 function vbadge(r){
   if(!(r.vs>0)||!CFG.vcp)return '';
@@ -629,7 +805,7 @@ function card(r){
     +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates))+vcpLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+vcpLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -721,8 +897,12 @@ $('chips').addEventListener('click',function(e){
 $('view').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;st.view=b.getAttribute('data-v');
   try{localStorage.setItem('view',st.view);}catch(x){}render();});
+var RBY={};ROWS.forEach(function(r){RBY[r.t]=r;});
 $('list-body').addEventListener('click',function(e){
   if(e.target.id==='more'){st.limit+=PAGE;render();return;}
+  var z=e.target.closest('.c-ch.zm');   // カードのチャートは拡大チャート（それ以外の場所は TradingView）
+  if(z){e.preventDefault();var t=z.getAttribute('data-t'),r=RBY[t]||{},o=holdOpt(t,null)||{};
+    o.name=r.n||'';if(r.vs>0&&r.pv>0)o.pv=r.pv;bigChart(t,o);return;}
   var th=e.target.closest('th[data-k]');if(!th)return;
   var k=th.getAttribute('data-k');
   if(st.sort===k)st.dir=st.dir==='asc'?'desc':'asc';
@@ -1010,7 +1190,7 @@ def delta_html(cur, prev) -> str:
 
 # ── 保有銘柄（買った銘柄と損切り・利確ライン）────────────────────────
 # サイトは公開されているので、保有銘柄はサーバーに置かず、見ている端末のブラウザ（localStorage）にだけ保存する。
-# 株価は毎朝の実行で docs/prices.json（全銘柄の直近 1 日の終値・高値・安値）に書き出し、ブラウザで読んで判定する。
+# 株価は毎日の実行で docs/prices.json（全銘柄の直近 1 日の終値・高値・安値）に書き出し、ブラウザで読んで判定する。
 HOLD_SL, HOLD_TP, HOLD_BE = 0.075, 0.20, 0.10
 EARNINGS_WARN_DAYS = 14   # 決算までこの日数以内なら警告   # 空欄のときの損切り -7.5% / 利確 +20% / 損切りを買値へ上げる目安 +10%
 PRICES_FILE = "prices.json"
@@ -1070,6 +1250,90 @@ def write_charts(close: dict, out_dir: str = os.path.join("docs", CHARTS_DIR)) -
     return sum(len(g) for g in groups.values())
 
 
+# ── 拡大チャート（ミニチャートをタップしたときに開く。高値・安値・終値の足と出来高）────────
+BIG_DAYS = 252      # 1 年分
+OHLC_DIR = "ohlc"
+
+
+def _enc(s, lo: float, span: float, width: int) -> str:
+    """lo〜lo+span を 0〜32^width-1 に正規化して 32 進 width 桁に詰める。欠損は "-" × width"""
+    top = 32 ** width - 1
+    out = []
+    for v in s:
+        if v is None or pd.isna(v):
+            out.append("-" * width)
+            continue
+        n = min(top, max(0, int(round((float(v) - lo) / span * top))))
+        out.append("".join(_B32[(n >> (5 * k)) & 31] for k in range(width - 1, -1, -1)))
+    return "".join(out)
+
+
+def big_chart_payload(close: pd.Series, high=None, low=None, volume=None, days: int = BIG_DAYS):
+    """
+    拡大チャート用の 1 銘柄分のデータ。
+      d0 / dd: 最初の日付と、そこからの日数の差（32 進 2 桁ずつ）
+      h, l, c: 高値・安値・終値（lo〜hi を 32 進 3 桁）  m50, m200: 移動平均（同 2 桁）
+      v, va:   出来高と 50 日平均（0〜vx を 32 進 3 桁）
+    """
+    if close is None:
+        return None
+    c = close.dropna()
+    if len(c) < 30:
+        return None
+    idx = c.index
+
+    def align(s, fill):
+        if s is None or not len(s):
+            return fill.copy()
+        return s.reindex(idx).astype(float).fillna(fill)
+
+    h = align(high, c)
+    lw = align(low, c)
+    h, lw = h.where(h >= c, c), lw.where(lw <= c, c)
+    v = align(volume, pd.Series(0.0, index=idx)).clip(lower=0)
+    m50, m200, va = c.rolling(50).mean(), c.rolling(200).mean(), v.rolling(50).mean()
+
+    sl = slice(-days, None)
+    c, h, lw, v, m50, m200, va = (s.iloc[sl] for s in (c, h, lw, v, m50, m200, va))
+    allv = pd.concat([h, lw, m50, m200]).dropna()
+    lo, hi = float(allv.min()), float(allv.max())
+    span = (hi - lo) or 1.0
+    vx = float(max(v.max(), va.max() if va.notna().any() else 0)) or 1.0
+
+    d = c.index
+    gaps = [(d[i] - d[i - 1]).days for i in range(1, len(d))]
+    out = {
+        "d0": d[0].strftime("%Y-%m-%d"),
+        "dd": "".join(_B32[min(g, 1023) >> 5] + _B32[min(g, 1023) & 31] for g in gaps),
+        "lo": _num(lo, 4), "hi": _num(hi, 4), "vx": int(round(vx)),
+        "h": _enc(h, lo, span, 3), "l": _enc(lw, lo, span, 3), "c": _enc(c, lo, span, 3),
+        "m50": _enc(m50, lo, span, 2),
+        "v": _enc(v, 0.0, vx, 3), "va": _enc(va, 0.0, vx, 3),
+    }
+    if m200.notna().any():
+        out["m200"] = _enc(m200, lo, span, 2)
+    return out
+
+
+def write_big_charts(close: dict, high: dict, low: dict, volume: dict,
+                     out_dir: str = os.path.join("docs", OHLC_DIR)) -> int:
+    """全銘柄の拡大チャートを 1 銘柄 1 ファイル（ohlc/SYRE.json）に書く。ブラウザはタップした銘柄の分だけ読む"""
+    os.makedirs(out_dir, exist_ok=True)
+    for f in os.listdir(out_dir):          # 前回の古いファイル（上場廃止の銘柄など）を消す
+        if f.endswith(".json"):
+            os.remove(os.path.join(out_dir, f))
+    n = 0
+    for t, c in close.items():
+        if not re.fullmatch(r"[A-Z][A-Z.\-]{0,9}", str(t)):
+            continue
+        p = big_chart_payload(c, high.get(t), low.get(t), volume.get(t))
+        if p:
+            with open(os.path.join(out_dir, f"{t}.json"), "w", encoding="utf-8") as fh:
+                json.dump(p, fh, ensure_ascii=False, separators=(",", ":"))
+            n += 1
+    return n
+
+
 HOLD_CSS = """
 .hold{border-bottom:1px solid var(--b);padding-bottom:.7rem}
 .hold h2{border-top:0}
@@ -1116,6 +1380,25 @@ HOLD_CSS = """
 .hc-er{margin-top:.15rem;font-size:.72rem;color:var(--m)}
 .hc-er.warn{color:var(--dn);font-weight:700}
 .hf-btn button[type=submit]{color:#0d1117;background:var(--p);border-color:var(--p);font-weight:700;font-size:.8rem;padding:.35rem 1rem}
+#sell-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--y);border-radius:.6rem;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+#sell-form[hidden]{display:none}
+#sell-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
+#sell-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;padding:.4rem .5rem;font-size:16px;min-width:0}
+.sf-t{grid-column:1/-1;margin:0;font-size:.8rem;font-weight:700}
+.hc-act button[data-s]{color:var(--y);border-color:rgba(234,179,8,.5)}
+.hs-sum{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.75rem;margin:.5rem 0 .3rem}
+.hs-sum b{font-size:.85rem}
+.hs-tb{width:100%;border-collapse:collapse;font-size:.74rem}
+.hs-tb th,.hs-tb td{padding:.3rem .35rem;border-bottom:1px solid var(--b);text-align:left;white-space:nowrap}
+.hs-tb th{color:var(--m);font-weight:600;font-size:.68rem}
+.hs-tb td.r,.hs-tb th.r{text-align:right}
+.hs-tb button{font:inherit;font-size:.68rem;color:var(--m);background:none;border:1px solid var(--b);border-radius:.3rem;padding:.05rem .4rem;cursor:pointer}
+.hs-wrap{overflow-x:auto}
+.xf p{font-size:.72rem;line-height:1.5;margin:.5rem 0}
+.xf textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;
+  padding:.4rem .5rem;font-size:14px;font-family:ui-monospace,monospace}
+.xf .hf-btn{margin-top:.4rem}
 """
 
 HOLD_HTML = """
@@ -1132,7 +1415,27 @@ HOLD_HTML = """
     <label>買った日（米国の現地日付・任意）<input name="bd" type="date" title="日本時間の 0 時〜朝 6 時に約定した場合は、前の日の日付"></label>
     <div class="hf-btn"><button type="submit">保存</button><button type="button" id="hold-cancel">キャンセル</button></div>
   </form>
+  <form id="sell-form" hidden autocomplete="off">
+    <p class="sf-t" id="sell-t"></p>
+    <label>売値（$）<input name="sp" type="number" step="any" min="0" required inputmode="decimal"></label>
+    <label>売った日（米国の現地日付）<input name="sd" type="date" required title="日本時間の 0 時〜朝 6 時に約定した場合は、前の日の日付"></label>
+    <label>売った株数（空欄なら全部）<input name="sh" type="number" step="any" min="0" inputmode="decimal"></label>
+    <div class="hf-btn"><button type="submit">売却を記録</button><button type="button" id="sell-cancel">キャンセル</button></div>
+  </form>
   <div class="hold-tools"><button type="button" id="hold-add">＋ 買った銘柄を追加</button><span id="hold-date"></span></div>
+  <details class="sz" id="hist">
+    <summary>売買の履歴<span id="hist-sum" class="mu"></span></summary>
+    <div id="hist-body"></div>
+  </details>
+  <details class="sz" id="xfer">
+    <summary>書き出し・読み込み<span class="mu">（別の端末へ移す・バックアップ）</span></summary>
+    <div class="xf">
+      <p class="mu">保有銘柄（買った日を含む）・売買の履歴（売った日を含む）・株数の計算の設定をまとめた文字列です。
+        「書き出してコピー」→ LINE の自分宛てメモなどで別の端末へ送る → その端末で下の欄に貼り付けて「読み込み」。</p>
+      <textarea id="xf-text" rows="4" spellcheck="false" placeholder="ここに貼り付けて「読み込み」"></textarea>
+      <div class="hf-btn"><button type="button" id="xf-out">書き出してコピー</button><button type="button" id="xf-in">読み込み</button></div>
+    </div>
+  </details>
   <details class="sz" id="sz">
     <summary>株数の計算（資金・リスク）<span id="sz-sum" class="mu"></span></summary>
     <form id="sz-form" autocomplete="off">
@@ -1160,7 +1463,11 @@ function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Arr
 function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));
   try{window.dispatchEvent(new Event('holdings-changed'));}catch(x){}return true;}
   catch(e){alert('この端末のブラウザでは保存できませんでした（プライベートモードなど）');return false;}}
-var H=load(),P=null,edit=-1,CH={},CHA={};
+var TK='trades';
+function loadT(){try{var a=JSON.parse(localStorage.getItem(TK)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function storeT(a){try{localStorage.setItem(TK,JSON.stringify(a));return true;}
+  catch(e){alert('この端末のブラウザでは保存できませんでした（プライベートモードなど）');return false;}}
+var H=load(),T=loadT(),P=null,edit=-1,CH={},CHA={};
 function usd(v){return v==null?'—':'$'+(v>=1?v.toFixed(2):v.toFixed(4));}
 function pct(v){return (v>0?'+':'')+v.toFixed(1)+'%';}
 function cls(v){return v>0?'up':v<0?'dn':'mu';}
@@ -1180,9 +1487,10 @@ function card(h,i){
   var q=P&&P.p?P.p[h.t]:null,L=lines(h),s=status(h,q,L);
   var x='<div class="hc st-'+s[0]+'"><div class="hc-top"><a class="c-tk" href="'+TV+encodeURIComponent(h.t)
     +'" target="_blank" rel="noopener">'+esc(h.t)+'</a><span class="hs st-'+s[0]+'">'+esc(s[1])+'</span>'
-    +'<span class="hc-act"><button type="button" data-e="'+i+'">編集</button><button type="button" data-d="'+i+'">削除</button></span></div>';
+    +'<span class="hc-act"><button type="button" data-s="'+i+'">売った</button><button type="button" data-e="'+i+'">編集</button>'
+    +'<button type="button" data-d="'+i+'">削除</button></span></div>';
   var cf=CH[h.t[0]];
-  if(cf&&cf.c&&cf.c[h.t]&&window.MiniChart)x+=window.MiniChart.spark(cf.c[h.t],{bd:h.bd,bp:h.bp,sl:L.sl,dates:cf.dates});
+  if(cf&&cf.c&&cf.c[h.t]&&window.MiniChart)x+=window.MiniChart.spark(cf.c[h.t],{bd:h.bd,bp:h.bp,sl:L.sl,dates:cf.dates},h.t);
   if(q){
     var c=q[0],pl=(c/h.bp-1)*100,amt=h.sh>0?' （'+(c>=h.bp?'+':'−')+'$'+Math.abs((c-h.bp)*h.sh).toFixed(0)+'）':'';
     x+='<div class="hc-px num">現在 <b>'+usd(c)+'</b> <span class="'+cls(q[3])+'">'+pct(q[3])+'</span>'
@@ -1207,7 +1515,7 @@ function render(){
   var alerts={stop:[],take:[],ma:[],be:[],er:[]},out=H.map(function(h,i){var r=card(h,i);if(alerts[r[1]])alerts[r[1]].push(h.t);
     if(r[2]!=null)alerts.er.push(h.t+'（'+(r[2]===0?'今日':r[2]+'日後')+'）');return r[0];});
   $('hold-list').innerHTML=H.length?'<div class="hgrid">'+out.join('')+'</div>'
-    :'<p class="hold-empty">買った銘柄を登録すると、損切り・利確ラインに届いたときにここで知らせます（毎朝の更新時の判定）。</p>';
+    :'<p class="hold-empty">買った銘柄を登録すると、損切り・利確ラインに届いたときにここで知らせます（毎日 19 時ごろの更新時の判定）。</p>';
   var a=[];
   if(alerts.stop.length)a.push('<div class="dn">⚠ 損切りライン到達：'+esc(alerts.stop.join('、'))+'</div>');
   if(alerts.take.length)a.push('<div class="up">✔ 利確ライン到達：'+esc(alerts.take.join('、'))+'</div>');
@@ -1216,9 +1524,87 @@ function render(){
   if(alerts.er.length)a.push('<div style="color:var(--y)">📅 決算が近い：'+esc(alerts.er.join('、'))+'</div>');
   $('hold-alert').innerHTML=a.join('');
   $('hold-date').textContent=H.length&&P&&P.date?'株価は '+P.date+' の終値（高値・安値でライン到達を判定）':'';
+  history_();
 }
+/* ── 売買の履歴（売った銘柄）: {t, bp: 買値, sh: 株数, bd: 買った日, sp: 売値, sd: 売った日} ── */
+function md(s){return s?(+s.slice(5,7))+'/'+(+s.slice(8,10)):'—';}
+function days(a,b){return a&&b?Math.round((Date.parse(b)-Date.parse(a))/864e5):null;}
+function history_(){
+  var b=$('hist-body');if(!b)return;
+  if(!T.length){$('hist-sum').textContent='：まだありません（保有銘柄の「売った」で記録）';
+    b.innerHTML='<p class="hold-empty" style="padding:0;margin:.5rem 0">保有銘柄のカードの「売った」を押すと、ここに損益が記録されます。</p>';return;}
+  var rows=T.map(function(r,i){return {r:r,i:i,pl:(r.sp/r.bp-1)*100,amt:r.sh>0?(r.sp-r.bp)*r.sh:null};});
+  rows.sort(function(a,b){return (b.r.sd||'').localeCompare(a.r.sd||'')||b.i-a.i;});
+  var w=rows.filter(function(x){return x.pl>0;}),l=rows.filter(function(x){return x.pl<=0;});
+  var avg=function(a){return a.length?a.reduce(function(s,x){return s+x.pl;},0)/a.length:null;};
+  var tot=rows.reduce(function(s,x){return s+(x.amt||0);},0),hasAmt=rows.some(function(x){return x.amt!=null;});
+  var aw=avg(w),al=avg(l);
+  $('hist-sum').textContent='：'+rows.length+'回・勝率 '+Math.round(w.length/rows.length*100)+'%'+(hasAmt?'・合計 '+(tot>=0?'+':'−')+'$'+Math.abs(tot).toFixed(0):'');
+  b.innerHTML='<div class="hs-sum num"><span>勝ち <b class="up">'+w.length+'</b>（平均 '+(aw!=null?pct(aw):'—')+'）</span>'
+    +'<span>負け <b class="dn">'+l.length+'</b>（平均 '+(al!=null?pct(al):'—')+'）</span>'
+    +(aw!=null&&al!=null&&al<0?'<span>損益比 <b>'+(aw/-al).toFixed(2)+'</b></span>':'')
+    +(hasAmt?'<span>合計 <b class="'+cls(tot)+'">'+(tot>=0?'+':'−')+'$'+Math.abs(tot).toFixed(0)+'</b></span>':'')+'</div>'
+    +'<div class="hs-wrap"><table class="hs-tb"><thead><tr><th>銘柄</th><th>買った日→売った日</th><th class="r">買値→売値</th>'
+    +'<th class="r">損益</th><th class="r">金額</th><th></th></tr></thead><tbody>'
+    +rows.map(function(x){var r=x.r,d=days(r.bd,r.sd);
+      return '<tr><td><b>'+esc(r.t)+'</b></td><td class="num">'+md(r.bd)+' → '+md(r.sd)+(d!=null?' <span class="mu">('+d+'日)</span>':'')+'</td>'
+        +'<td class="r num">'+usd(r.bp)+' → '+usd(r.sp)+'</td><td class="r num '+cls(x.pl)+'">'+pct(x.pl)+'</td>'
+        +'<td class="r num '+(x.amt!=null?cls(x.amt):'mu')+'">'+(x.amt!=null?(x.amt>=0?'+':'−')+'$'+Math.abs(x.amt).toFixed(0)+' <span class="mu">'+r.sh+'株</span>':'—')+'</td>'
+        +'<td class="r"><button type="button" data-hd="'+x.i+'">削除</button></td></tr>';}).join('')
+    +'</tbody></table></div>';
+}
+$('hist-body').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-hd]');if(!b)return;var i=+b.getAttribute('data-hd'),r=T[i];
+  if(!confirm(r.t+'（'+md(r.sd)+' 売り）の記録を削除しますか？'))return;
+  var n=T.slice();n.splice(i,1);if(storeT(n)){T=n;history_();}
+});
+var sellI=-1;
+function nyToday(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});}catch(e){return '';}}
+function openSell(i){
+  var h=H[i],f=$('sell-form'),q=P&&P.p?P.p[h.t]:null;sellI=i;$('hold-form').hidden=true;f.hidden=false;
+  $('sell-t').textContent=h.t+' を売った（買値 '+usd(h.bp)+(h.sh>0?'・'+h.sh+'株':'')+'）';
+  f.elements.sp.value=q?q[0]:'';f.elements.sd.value=nyToday();f.elements.sh.value='';
+  f.elements.sh.placeholder=h.sh>0?'全部: '+h.sh:'';f.elements.sp.focus();
+}
+$('sell-cancel').addEventListener('click',function(){$('sell-form').hidden=true;});
+$('sell-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,h=H[sellI];if(!h)return;
+  var sp=parseFloat(f.elements.sp.value),sd=f.elements.sd.value,sh=parseFloat(f.elements.sh.value);
+  if(!(sp>0)||!sd){alert('売値と売った日を入れてください');return;}
+  if(h.bd&&sd<h.bd&&!confirm('売った日が買った日より前です。このまま記録しますか？'))return;
+  var part=h.sh>0&&sh>0&&sh<h.sh;
+  if(h.sh>0&&sh>h.sh){alert('保有株数（'+h.sh+'株）より多くは売れません');return;}
+  var tr={t:h.t,bp:h.bp,sh:sh>0?sh:(h.sh||null),bd:h.bd||null,sp:sp,sd:sd},n=H.slice();
+  if(part)n[sellI]=Object.assign({},h,{sh:+(h.sh-sh).toFixed(6)});else n.splice(sellI,1);
+  var nt=T.concat([tr]);if(!storeT(nt))return;T=nt;
+  if(!store(n))return;H=n;f.hidden=true;render();
+  $('hist').open=true;
+});
+/* ── 書き出し・読み込み（保有銘柄・履歴・株数の設定。別の端末へ移す） ── */
+$('xf-out').addEventListener('click',function(){
+  var sz=null;try{sz=JSON.parse(localStorage.getItem('sizing')||'null');}catch(x){}
+  var s=JSON.stringify({app:'minervini',v:1,at:new Date().toISOString().slice(0,10),holdings:H,trades:T,sizing:sz});
+  var ta=$('xf-text');ta.value=s;ta.select();
+  var ok=function(){alert('コピーしました（保有 '+H.length+' 件・履歴 '+T.length+' 件）。別の端末の同じ欄に貼り付けて「読み込み」を押してください');};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){
+    try{document.execCommand('copy');ok();}catch(x){alert('下の欄の文字列をコピーしてください');}});
+  else{try{document.execCommand('copy');ok();}catch(x){alert('下の欄の文字列をコピーしてください');}}
+});
+function okH(h){return h&&typeof h.t==='string'&&/^[A-Z][A-Z.\-]{0,6}$/.test(h.t)&&h.bp>0;}
+$('xf-in').addEventListener('click',function(){
+  var d;try{d=JSON.parse($('xf-text').value.trim());}catch(x){alert('読み込めませんでした。書き出した文字列を全部貼り付けてください');return;}
+  if(!d||d.app!=='minervini'||!Array.isArray(d.holdings)){alert('この画面で書き出した文字列ではありません');return;}
+  var hs=d.holdings.filter(okH),ts=(Array.isArray(d.trades)?d.trades:[]).filter(function(r){return okH(r)&&r.sp>0;});
+  if(!confirm('保有 '+hs.length+' 件・履歴 '+ts.length+' 件を読み込みます（'+(d.at||'')+' に書き出したもの）。\nこの端末の今の内容（保有 '
+    +H.length+' 件・履歴 '+T.length+' 件）は置き換わります。よろしいですか？'))return;
+  try{
+    localStorage.setItem(KEY,JSON.stringify(hs));localStorage.setItem(TK,JSON.stringify(ts));
+    if(d.sizing&&typeof d.sizing==='object')localStorage.setItem('sizing',JSON.stringify(d.sizing));
+  }catch(x){alert('この端末のブラウザでは保存できませんでした（プライベートモードなど）');return;}
+  location.reload();
+});
 function openForm(i){
-  var f=$('hold-form'),h=i>=0?H[i]:{};edit=i;f.hidden=false;
+  var f=$('hold-form'),h=i>=0?H[i]:{};edit=i;f.hidden=false;$('sell-form').hidden=true;
   ['t','bp','sh','sl','tp','bd'].forEach(function(k){f.elements[k].value=h[k]!=null?h[k]:'';});
   f.elements.t.focus();
 }
@@ -1235,7 +1621,11 @@ $('hold-form').addEventListener('submit',function(e){
   if(!store(n))return;H=n;f.hidden=true;render();
 });
 $('hold-list').addEventListener('click',function(e){
+  var z=e.target.closest('.c-ch.zm');
+  if(z&&window.MiniChart){var t=z.getAttribute('data-t'),h=H.filter(function(x){return x.t===t;})[0];
+    if(h){var L=lines(h);window.MiniChart.big(t,{bp:h.bp,sl:L.sl,tp:L.tp,bd:h.bd});}return;}
   var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-s'))openSell(+b.getAttribute('data-s'));
   if(b.hasAttribute('data-e'))openForm(+b.getAttribute('data-e'));
   if(b.hasAttribute('data-d')){var i=+b.getAttribute('data-d');
     if(confirm(H[i].t+' を保有銘柄から削除しますか？')){var n=H.slice();n.splice(i,1);if(store(n)){H=n;render();}}}
@@ -1257,7 +1647,7 @@ render();
 """.replace("__SL__", str(HOLD_SL)).replace("__EW__", str(EARNINGS_WARN_DAYS)).replace("__TP__", str(HOLD_TP)).replace("__BE__", str(HOLD_BE)) \
    .replace("__PRICES__", PRICES_FILE).replace("__CHARTS__", CHARTS_DIR)
 
-JS = JS.replace("__HSL__", str(HOLD_SL))
+JS = JS.replace("__HSL__", str(HOLD_SL)).replace("__HTP__", str(HOLD_TP)).replace("__OHLC__", OHLC_DIR)
 
 
 # ホーム画面から開いたとき（アドレスバーなし）は再読み込みボタンがないので、
@@ -1336,7 +1726,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
     <span><i style="background:var(--ma50)"></i>50日線</span>
     <span id="lg-m200"><i style="background:repeating-linear-gradient(90deg,var(--ma200) 0 4px,transparent 4px 6px)"></i>200日線</span>
     <span id="lg-pv"><i style="background:repeating-linear-gradient(90deg,var(--pv) 0 2px,transparent 2px 4px)"></i>ピボット（VCP）</span>
-    <span class="tip">カードをクリックで TradingView を開く</span>
+    <span class="tip">チャートをタップで拡大 ・ それ以外をタップで TradingView</span>
   </div>
   <div id="list-body"></div>
 </section>

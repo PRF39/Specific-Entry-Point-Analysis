@@ -3,7 +3,7 @@
 VCP の買い場（本日ブレイク・直近ブレイク・ブレイク待ち）を LINE に通知する
 
 前回のスクリーニング結果と比べて新しく該当した銘柄があるとき、
-または地合いが良くなった日（✕悪い → △注意 / ◎良好、△注意 → ◎良好）に送る（どちらも無い日は送らない）。
+または地合いが変わった日（良くなった日・悪くなった日）に送る（どちらも無い日は送らない）。
 LINE Notify は 2025 年 3 月で終了したため、LINE 公式アカウントの Messaging API で自分宛てに送る。
 
 環境変数（GitHub の Secrets に登録）
@@ -88,7 +88,7 @@ def regime_line(date: str, path: str = BREADTH_CSV) -> str:
 
 
 def regime_change(date: str, path: str = BREADTH_CSV) -> tuple[str, str] | None:
-    """その日に地合いが良くなっていれば (前の判定, その日の判定)。前の判定は、その日より前で最後に記録した日"""
+    """その日に地合いが変わっていれば (前の判定, その日の判定)。前の判定は、その日より前で最後に記録した日"""
     try:
         df = pd.read_csv(path, dtype={"date": str})
     except (FileNotFoundError, ValueError):
@@ -101,7 +101,7 @@ def regime_change(date: str, path: str = BREADTH_CSV) -> tuple[str, str] | None:
     if cur.empty or before.empty:
         return None
     a, b = before["regime"].iloc[-1], cur["regime"].iloc[-1]
-    return (a, b) if REGIME_RANK[b] > REGIME_RANK[a] else None
+    return (a, b) if a != b else None
 
 
 def _line(r, new: bool) -> str:
@@ -124,8 +124,8 @@ def _line(r, new: bool) -> str:
     return f"{'🆕' if new else '・'}{t} ${r['Price']:.2f} {' '.join(parts)}{vol} RS{r['RS_Rank']:.0f}{lead}{ind}"
 
 
-def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int, bool]:
-    """返り値: (本文, 新規の銘柄数, 地合いが良くなったか)"""
+def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int, str]:
+    """返り値: (本文, 新規の銘柄数, 地合いの変化 "改善" / "悪化" / "")"""
     df = _load(today_csv)
     prev = {}
     if prev_csv:
@@ -136,8 +136,17 @@ def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int, bool]
     lines = [f"📈 VCP 買い場 {d[:4]}/{d[4:6]}/{d[6:]}（米国市場の終値）"]
     breadth = os.path.join(os.path.dirname(today_csv), "market_breadth.csv")
     ch = regime_change(d, breadth)
+    chg = ""
     if ch:
-        lines.append(f"🌤 地合いが良くなりました：{REGIME_SHORT[ch[0]]} → {REGIME_SHORT[ch[1]]}")
+        a, b = REGIME_SHORT[ch[0]], REGIME_SHORT[ch[1]]
+        if REGIME_RANK[ch[1]] > REGIME_RANK[ch[0]]:
+            chg = "改善"
+            lines.append(f"🌤 地合いが良くなりました：{a} → {b}")
+        else:
+            chg = "悪化"
+            lines.append(f"🌧 地合いが悪くなりました：{a} → {b}")
+            lines.append("　" + ("新規の買いは見送り。" if ch[1] == "bad" else "新規の買いは少なめに。")
+                         + "保有株の損切りラインを確認")
     rg = regime_line(d, breadth)
     if rg:
         lines.append(rg)
@@ -163,7 +172,7 @@ def build_message(today_csv: str, prev_csv: str | None) -> tuple[str, int, bool]
     text = "\n".join(lines)
     if len(text) > MAX_CHARS:
         text = text[: MAX_CHARS - 1] + "…"
-    return text, n_new, bool(ch)
+    return text, n_new, chg
 
 
 def push(token: str, user_id: str, text: str) -> None:
@@ -184,14 +193,15 @@ def main(argv: list[str]) -> int:
         return 0
     today_csv = files[-1]
     prev_csv = files[-2] if len(files) >= 2 else None
-    text, n_new, improved = build_message(today_csv, prev_csv)
+    text, n_new, chg = build_message(today_csv, prev_csv)
+    note = f"新規 {n_new} 銘柄" + (f"・地合いが{chg}" if chg else "")
 
     if dry:
         print(text)
-        print(f"\n（新規 {n_new} 銘柄{'・地合いが改善' if improved else ''}）")
+        print(f"\n（{note}）")
         return 0
-    if n_new == 0 and not improved and not always:
-        print("新しく該当した銘柄も地合いの改善も無いので通知しません")
+    if n_new == 0 and not chg and not always:
+        print("新しく該当した銘柄も地合いの変化も無いので通知しません")
         return 0
 
     token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
@@ -208,7 +218,7 @@ def main(argv: list[str]) -> int:
     except urllib.error.URLError as exc:
         print(f"LINE への送信に失敗しました: {exc}")
         return 1
-    print(f"LINE に通知しました（新規 {n_new} 銘柄{'・地合いが改善' if improved else ''}）")
+    print(f"LINE に通知しました（{note}）")
     return 0
 
 

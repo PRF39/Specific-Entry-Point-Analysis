@@ -216,7 +216,7 @@ def main():
         {"A": {"date": "2026-12-10", "fetched": "x"}, "B": {"date": "2026-11-01", "fetched": "x"},
          "C": {"date": None, "fetched": "x"}}, td) == {"A": "2026-12-10"})
 
-    # 15. 地合いが良くなった日の判定（LINE 通知）
+    # 15. 地合いが変わった日の判定（LINE 通知。良くなった日・悪くなった日）
     import os
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -224,7 +224,29 @@ def main():
         pd.DataFrame({"date": ["2026-11-28", "2026-11-30", "2026-12-01", "2026-12-02"],
                       "regime": ["caution", "bad", "caution", "caution"]}).to_csv(bp, index=False)
         got = [notify_line.regime_change(d, bp) for d in ("20261130", "20261201", "20261202", "20261128")]
-    ok &= check("地合いの改善", got == [None, ("bad", "caution"), None, None], str(got))
+    ok &= check("地合いの変化", got == [("caution", "bad"), ("bad", "caution"), None, None], str(got))
+
+    # 18. 拡大チャートのデータ（日付の差・高値/安値/終値・出来高を詰めて、戻すと元の値）
+    idx = pd.bdate_range("2026-01-05", periods=260)
+    cs = pd.Series(np.linspace(50.0, 110.0, 260), index=idx)
+    big = report_html.big_chart_payload(cs, cs + 1.0, (cs - 1.0).iloc[:-1], pd.Series(1000.0, index=idx))
+    B = report_html._B32
+    def ints(s, w):          # ブラウザ側 decN と同じ戻し方
+        out = []
+        for i in range(0, len(s), w):
+            n = 0
+            for ch in s[i:i + w]:
+                n = n * 32 + B.index(ch)
+            out.append(n)
+        return out
+    span = big["hi"] - big["lo"]
+    cc = [big["lo"] + n / 32767 * span for n in ints(big["c"], 3)]
+    ll = [big["lo"] + n / 32767 * span for n in ints(big["l"], 3)]
+    gaps = ints(big["dd"], 2)
+    ok &= check("拡大チャートのデータ", len(cc) == report_html.BIG_DAYS and abs(cc[-1] - 110.0) < 0.01
+                and abs(ll[-1] - 110.0) < 0.01                       # 安値が無い日は終値で埋める
+                and big["d0"] == idx[-252].strftime("%Y-%m-%d") and set(gaps) == {1, 3}
+                and big["v"][-3:] == "vvv" and "m200" in big, str({k: big[k] for k in ("d0", "lo", "hi", "vx")}))
 
     # 16. 50日線（保有銘柄の売りの目安）とミニチャートの日付
     idx = pd.bdate_range("2026-06-01", periods=60)
