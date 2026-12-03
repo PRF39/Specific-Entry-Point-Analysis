@@ -233,7 +233,7 @@ def main():
     ok &= check("保有銘柄用の 50日線", pp["p"]["A"][4] == 35.5, str(pp["p"]["A"]))
     dts = report_html.chart_dates({"A": cs, "B": cs.iloc[:-1]}, days=5)
     ch = report_html.chart_payload(cs, days=5, ma200=False)
-    ok &= check("ミニチャートの日付", dts == [d.strftime("%Y-%m-%d") for d in idx[-5:]]
+    ok &= check("ミニチャートの日付", dts == [d.strftime("%Y-%m-%d") for d in idx[-25:]]
                 and ch["e"] == dts[-1] and "m200" not in ch, str(dts))
 
     print("\nすべて合格" if ok else "\n失敗あり")

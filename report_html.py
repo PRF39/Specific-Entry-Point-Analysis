@@ -131,7 +131,8 @@ def chart_dates(close_map: dict, days: int = CHART_DAYS) -> list:
             continue
         if best is None or (s.index[-1], len(s)) > (best.index[-1], len(best)):
             best = s
-    return [] if best is None else [d.strftime("%Y-%m-%d") for d in best.index[-days:]]
+    # 少し多めに持つ（最後の日が古い銘柄の左端も合わせられるように）
+    return [] if best is None else [d.strftime("%Y-%m-%d") for d in best.index[-(days + 20):]]
 
 
 # ────────────────────────────────────────────────────────────
@@ -255,7 +256,7 @@ td.ind .thb{margin-right:.3rem}
 .c-ch .c-tl{position:absolute;top:1px;left:2px;display:flex;align-items:center;gap:3px}
 .c-ch .c-tl .lb{position:static}
 /* 買った日の目印 */
-.c-ch .bmk{position:absolute;bottom:1px;transform:translateX(-50%);font-size:.55rem;font-weight:800;color:#0d1117;
+.c-ch .bmk{position:absolute;top:1px;font-size:.55rem;font-weight:800;color:#0d1117;
   background:var(--p);border-radius:.2rem;padding:0 .2rem;line-height:1.3}
 .badge.hb{background:var(--p)}
 .c-vcp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
@@ -529,9 +530,10 @@ function pts(a){
 /* 買った日の位置（チャートの左端からの %）。dates はチャートの日付（Python 側 chart_dates）。範囲外は null */
 function buyX(ch,n,bd,dates){
   if(!bd||!dates||!dates.length||n<2)return null;
+  // 銘柄の最後の日がほかより古い（データの遅れ）ときも、その日を右端として位置を合わせる
   var end=ch.e?dates.indexOf(ch.e):dates.length-1;if(end<0)end=dates.length-1;
-  var start=end-(n-1);if(start<0||bd<dates[start]||bd>dates[end])return null;
-  for(var k=start;k<=end;k++)if(dates[k]>=bd)return ((k-start)/(n-1)*100).toFixed(2);
+  var start=end-(n-1),s0=Math.max(start,0);if(bd<dates[s0]||bd>dates[end])return null;
+  for(var k=s0;k<=end;k++)if(dates[k]>=bd)return +((k-start)/(n-1)*100).toFixed(2);
   return null;
 }
 /* hd（保有銘柄）: {bd: 買った日, bp: 買値, sl: 損切り, dates} → 買った日の縦線・買値と損切りの横線 */
@@ -557,8 +559,11 @@ function spark(ch,pv,badge,hd){
     }
     var bx=buyX(ch,cv.length,hd.bd,hd.dates);
     if(bx!=null){
-      svg+='<line x1="'+bx+'" x2="'+bx+'" y1="0" y2="40" stroke="var(--p)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
-      mk='<span class="bmk" style="left:'+bx+'%" title="買った日 '+esc(hd.bd)+'">買</span>';
+      var lx=Math.min(bx,99.4);  // 右端でも線が見えるように
+      svg+='<line x1="'+lx+'" x2="'+lx+'" y1="0" y2="40" stroke="var(--p)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+      // 「買」の文字は上側に。端では内側に寄せて切れないようにする
+      var tr=bx>88?'translateX(-100%)':bx<12?'none':'translateX(-50%)';
+      mk='<span class="bmk" style="left:'+lx+'%;transform:'+tr+'" title="買った日 '+esc(hd.bd)+'">買</span>';
     }
   }
   svg+='</svg>';
@@ -1123,7 +1128,7 @@ HOLD_HTML = """
     <label>株数（任意）<input name="sh" type="number" step="any" min="0" inputmode="decimal"></label>
     <label>損切り（$）空欄なら買値 −7.5%<input name="sl" type="number" step="any" min="0" inputmode="decimal"></label>
     <label>利確（$）空欄なら買値 +20%<input name="tp" type="number" step="any" min="0" inputmode="decimal"></label>
-    <label>買った日（任意）<input name="bd" type="date"></label>
+    <label>買った日（米国の現地日付・任意）<input name="bd" type="date" title="日本時間の 0 時〜朝 6 時に約定した場合は、前の日の日付"></label>
     <div class="hf-btn"><button type="submit">保存</button><button type="button" id="hold-cancel">キャンセル</button></div>
   </form>
   <div class="hold-tools"><button type="button" id="hold-add">＋ 買った銘柄を追加</button><span id="hold-date"></span></div>
