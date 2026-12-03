@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -38,7 +38,7 @@ jobs:
 
       # ブレイク 1 件ずつの一覧は大きい（数 MB）のでコミットせず、実行ページからダウンロードできるようにする
       - name: Upload events CSV
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: backtest-vcp-events
           path: results/backtest_vcp_events.csv

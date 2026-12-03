@@ -13,6 +13,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+import earnings
 import market_data
 import market_env
 import new_highs_sector
@@ -197,6 +198,22 @@ def main():
         {"AAA": pd.Series([101.0, 99.0, 104.0], index=idx)}, {})
     ok &= check("保有銘柄用の株価", pp["date"] == "2026-11-27" and list(pp["p"]) == ["AAA"]
                 and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0], str(pp))
+
+    # 14. 決算日: 取り直す条件・次の決算日の選び方・今後の決算日の一覧
+    from datetime import date as _date
+    td = _date(2026, 12, 3)
+    ok &= check("決算日を取り直す条件", [
+        earnings.needs_fetch(None, td),
+        earnings.needs_fetch({"date": "2027-02-17", "fetched": "2026-12-01"}, td),   # 2 日前に取得・先の予定 → 不要
+        earnings.needs_fetch({"date": "2027-02-17", "fetched": "2026-11-25"}, td),   # 8 日前 → 取り直す
+        earnings.needs_fetch({"date": "2026-12-01", "fetched": "2026-12-02"}, td),   # 決算日を過ぎた・昨日取得 → 待つ
+        earnings.needs_fetch({"date": None, "fetched": "2026-11-30"}, td),           # 予定なし・3 日前 → 取り直す
+    ] == [True, False, True, False, True])
+    ok &= check("次の決算日", earnings._next_date({"Earnings Date": [_date(2027, 2, 17), _date(2027, 2, 21)]}, td)
+                == _date(2027, 2, 17) and earnings._next_date(None, td) is None)
+    ok &= check("今後の決算日の一覧", earnings.upcoming(
+        {"A": {"date": "2026-12-10", "fetched": "x"}, "B": {"date": "2026-11-01", "fetched": "x"},
+         "C": {"date": None, "fetched": "x"}}, td) == {"A": "2026-12-10"})
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

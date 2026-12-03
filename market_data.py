@@ -49,6 +49,7 @@ class MarketData:
     low:     dict = field(default_factory=dict)        # {symbol: Series}（同、日中の安値）
     index_close: dict = field(default_factory=dict)    # {"^GSPC": Series, ...}
     spacs:   set  = field(default_factory=set)         # 除外した SPAC（過去の CSV からも除くため）
+    usdjpy:  float | None = None                       # ドル円（株数の計算で円の資金をドルに直す）
 
     @property
     def names(self) -> dict:
@@ -162,6 +163,16 @@ def fetch_indexes() -> dict:
     return out
 
 
+def fetch_usdjpy() -> float | None:
+    """ドル円の直近値（取得できなければ None）"""
+    try:
+        s = yf.download("JPY=X", period="5d", auto_adjust=True, progress=False)["Close"].squeeze().dropna()
+        return round(float(s.iloc[-1]), 2) if len(s) else None
+    except Exception as exc:
+        log.warning(f"ドル円の取得に失敗しました: {exc}")
+        return None
+
+
 def load() -> MarketData:
     """銘柄リスト + 全銘柄の株価 + 指数をまとめて取得"""
     tickers = get_tickers()
@@ -172,4 +183,4 @@ def load() -> MarketData:
     log.info(f"株価データ取得開始 ({len(tickers)} 銘柄)...")
     close, volume, high, low = fetch_prices(tickers["symbol"].tolist())
     return MarketData(tickers=tickers, close=close, volume=volume, high=high, low=low,
-                      index_close=fetch_indexes(), spacs=spacs)
+                      index_close=fetch_indexes(), spacs=spacs, usdjpy=fetch_usdjpy())

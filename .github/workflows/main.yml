@@ -5,6 +5,11 @@ on:
   # （JST 火〜土 08:00 = 米国市場引け後）。GitHub の schedule は数時間〜半日遅れることがあるため使わない。
   # GitHub UI の「Run workflow」からの手動実行も可能
   workflow_dispatch:
+    inputs:
+      force:
+        description: "同じ日の結果が公開済みでも実行する"
+        type: boolean
+        default: false
 
 permissions:
   contents: write      # 結果 CSV をリポジトリに push するため
@@ -17,21 +22,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ── 同じ日の結果が公開済みなら省略する（何回起動されても分析・公開・LINE 通知は 1 回だけ）──
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+      code_sha: ${{ steps.code.outputs.sha }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # コードの版（results/ 以外の最後のコミット）を調べるため
+
+      - name: Find code version
+        id: code
+        run: echo "sha=$(git log -1 --format=%H -- . ':(exclude)results')" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check whether today's results are already published
+        id: guard
+        env:
+          FORCE: ${{ inputs.force }}
+          CODE_SHA: ${{ steps.code.outputs.sha }}
+        run: python check_published.py
+
   screen:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180   # 全米株スクリーニングは最大 3 時間
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
 
     steps:
       # ── リポジトリのチェックアウト ───────────────────────────
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # ── Python セットアップ ──────────────────────────────────
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -46,6 +86,8 @@ jobs:
 
       # ── スクリーニング + 52週新高値セクター分析（株価の取得は 1 回）──
       - name: Run daily analysis
+        env:
+          CODE_SHA: ${{ needs.check.outputs.code_sha }}   # 公開する prices.json に書き、二重実行の判定に使う
         run: python run_daily.py
 
       # ── 90日より古い日付付きCSVを削除 (Git履歴からは復元可能) ──
@@ -82,16 +124,28 @@ jobs:
 
       # ── GitHub Pages へデプロイ（docs/ の HTML を直接公開）────
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
+      # GitHub 側の一時的な不具合（"No artifacts named github-pages were found" など）で失敗することがあるので、
+      # 失敗したら 1 分待ってもう 1 回だけ試す
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
 
       # ── LINE 通知（VCP の買い場に新しい銘柄が出た日だけ。Secrets 未設定なら何もしない）──
       # 通知の失敗で実行全体を失敗にはしない（ログに理由を出す）

@@ -15,6 +15,7 @@ import pandas as pd
 import market_data
 import market_env
 import new_highs_sector
+import earnings
 import report_html as rh
 import sector_data
 import vcp
@@ -45,6 +46,7 @@ VOLUME_DAYS    = 50
 
 # 業種の強さ（52週新高値ページの業種別ランキングの順位）
 LEADER_TOP     = new_highs_sector.LEADER_TOP     # この順位以内を「リーダー業種」とする
+EARNINGS_WARN_DAYS = rh.EARNINGS_WARN_DAYS   # 決算までこの日数以内なら警告（決算をまたいで新規に買わない）
 
 
 # 1〜2. ティッカー・株価の取得 → market_data.py（new_highs_sector.py と共通、1 回だけ取得）
@@ -341,7 +343,8 @@ def _rs_line_fields(r) -> dict:
 
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
                   prev: set | None = None, mkt_date: str = "",
-                  past: list[set] | None = None, market: str = "", badge: str = "") -> str:
+                  past: list[set] | None = None, market: str = "", badge: str = "",
+                  fx: float | None = None) -> str:
     """
     GitHub Pages 用のダークテーマ HTML。
     カード表示（ミニチャート付き）と表表示を切り替えられる。
@@ -369,6 +372,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "ir":  int(r["Industry_Rank"]) if pd.notna(r.get("Industry_Rank")) else None,
             "th":  r.get("Theme") if isinstance(r.get("Theme"), str) and r.get("Theme") else None,
             "tr":  int(r["Theme_Rank"]) if pd.notna(r.get("Theme_Rank")) else None,
+            "ed":  r.get("Earnings_Date") if isinstance(r.get("Earnings_Date"), str) and r.get("Earnings_Date") else None,
             "p":   rh._num(r["Price"]),
             "d":   rh.day_change(close),
             "rs":  rh._num(r["RS_Rank"], 1),
@@ -423,12 +427,16 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "bw", "label": "ベース",   "type": "weeks", "num": True, "hm": True},
         {"k": "dy", "label": "出来高 5日/50日", "type": "pct0", "num": True, "hm": True},
         {"k": "cn", "label": "VCP条件",  "type": "checks", "num": True, "hm": True},
+        {"k": "ek", "label": "決算まで", "type": "earn", "num": True, "asc": True},
+        # 株数の目安（ブラウザに保存した資金・リスクの設定から計算。設定が無ければ空欄）
+        {"k": "sz", "label": "株数（目安）", "type": "size", "num": True, "hm": True},
     ]
     sorts = [
         ["vk", "買い場に近い順（VCP）", "desc"],
         ["rk", "RS線 新高値（先行を優先）", "desc"],
         ["ir", "業種が強い順（新高値の業種順位）", "asc"],
         ["tr", "テーマが強い順（新高値のテーマ順位）", "asc"],
+        ["ek", "決算が近い順", "asc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
@@ -439,6 +447,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"id": "rll",  "k": "rll", "flag": True, "label": "RS線 先行"},
         {"id": "rlh",  "k": "rlh", "flag": True, "label": "RS線 新高値"},
         {"id": "lead", "k": "ir",  "max": LEADER_TOP, "label": f"リーダー業種（上位{LEADER_TOP}位）"},
+        {"id": "noer", "k": "ek", "min": EARNINGS_WARN_DAYS + 1, "nullok": True,
+         "label": f"決算まで{EARNINGS_WARN_DAYS // 7}週間超"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
     ]
@@ -449,7 +459,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 
     cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
            "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
-           "lead": LEADER_TOP}
+           "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS}
 
     return rh.render_page(
         page="index.html",
@@ -541,6 +551,14 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
             r["Sector"], r["Industry"] = sector_map[r["Ticker"]]
             r["Theme"] = sector_data.theme_of(cache.get(r["Ticker"]))
 
+    # ── 次の決算日（決算の直前に新規で買わないため。キャッシュ: results/earnings_cache.json）──
+    if results:
+        ecache = earnings.load_cache()
+        edates = earnings.fetch_earnings([r["Ticker"] for r in results], ecache)
+        earnings.save_cache(ecache)
+        for r in results:
+            r["Earnings_Date"] = edates.get(r["Ticker"])
+
     # ── 業種の順位（新高値の業種別ランキング。新高値の銘柄が無い業種は空欄）──
     if industry_rank is None:
         industry_rank = load_industry_rank(date_str)
@@ -558,7 +576,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         "Ticker", "Company", "Price", "RS_Rank",
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
-        *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank", "Theme", "Theme_Rank",
+        *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank", "Theme", "Theme_Rank", "Earnings_Date",
     ]
     df = (
         pd.DataFrame(results, columns=cols)
@@ -583,7 +601,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
 
     html = generate_html(df, run_dt, close_map=close_map, mkt_date=mkt_date, past=past,
                          market=rh.market_html(env, market_env.previous(env)),
-                         badge=rh.market_badge(env))
+                         badge=rh.market_badge(env), fx=getattr(md, "usdjpy", None))
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")

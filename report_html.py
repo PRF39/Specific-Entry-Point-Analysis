@@ -242,6 +242,11 @@ td.ind .thb{margin-right:.3rem}
 .c-ch .c-tl{position:absolute;top:1px;left:2px;display:flex;align-items:center;gap:3px}
 .c-ch .c-tl .lb{position:static}
 .c-vcp{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
+/* 決算日（2 週間以内は警告）と株数の目安 */
+.c-er{font-size:.66rem;margin:0 0 .15rem}
+.c-er.warn{color:var(--dn);font-weight:700}
+.c-sz{font-size:.66rem;color:var(--t);margin:0 0 .2rem;line-height:1.35}
+.c-sz b{color:var(--p)}
 .ckx i{font-style:normal;font-size:.62rem;display:inline-block;width:1.25em;text-align:center;border-radius:.2rem;margin-right:2px}
 .ckx i.ok{background:var(--up-bg);color:var(--up)}
 .ckx i.ng{background:var(--b2);color:var(--m);text-decoration:line-through}
@@ -410,6 +415,8 @@ function fmt(type,v){
     case 'pivot':return v<0?'あと'+(-v).toFixed(1)+'%':'+'+v.toFixed(1)+'%';
     case 'weeks':return v+'週';
     case 'pct0':return Math.round(v)+'%';
+    case 'earn':return v===0?'今日':v+'日';
+    case 'size':return v+'株';
     default:return v;
   }
 }
@@ -419,7 +426,45 @@ function tone(type,v){
   if(type==='rs')return v>=90?'rs-hi':v>=85?'rs-mid':'';
   if(type==='high')return v>=-1?'at':v>=-5?'near':'mu';
   if(type==='pivot')return v>=0&&v<=5?'at':v<0&&v>=-5?'near':'mu';
+  if(type==='earn')return v<=EW?'dn':'mu';
   return '';
+}
+
+/* ── 決算までの日数（見ている日の日付から数える。過ぎた予定日は「未定」扱い）── */
+var EW=CFG.er_warn||14;
+function daysTo(s){if(!s)return null;var p=s.split('-'),t=new Date();
+  return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);}
+function mdy(s){var p=s.split('-');return (+p[1])+'/'+(+p[2]);}
+ROWS.forEach(function(r){r.ek=daysTo(r.ed);if(r.ek!=null&&r.ek<0)r.ek=null;});
+function erLine(r){
+  if(!('ed' in r))return '';
+  if(r.ek==null)return '<div class="c-er mu">決算 未定</div>';
+  var w=r.ek<=EW;
+  return '<div class="c-er'+(w?' warn':' mu')+'" title="次の決算発表の予定日（'+esc(r.ed)+'）">'+(w?'⚠ ':'')+'決算 '+mdy(r.ed)
+    +'（'+(r.ek===0?'今日':r.ek+'日後')+'）</div>';
+}
+
+/* ── 株数の目安（資金・リスクの設定はこの端末のブラウザだけに保存）── */
+var SZ={cap:null,risk:1,max:25,sl:7.5,fx:null};
+try{var z0=JSON.parse(localStorage.getItem('sizing')||'null');if(z0)for(var k0 in SZ)if(z0[k0]!=null)SZ[k0]=z0[k0];}catch(e){}
+function fxr(){return SZ.fx>0?SZ.fx:(CFG.fx||null);}
+function sizing(){
+  var f=fxr();
+  ROWS.forEach(function(r){r.sz=null;r.szi=null;
+    if(!(SZ.cap>0)||!f||!(r.p>0)||!(SZ.sl>0))return;
+    // VCP のピボットの手前なら「ピボットで買う」、それ以外は現在値で買う想定
+    var atPv=r.vs>0&&r.pv>0&&r.p<r.pv,e=atPv?r.pv:r.p,stop=e*(1-SZ.sl/100),usd=SZ.cap/f;
+    var n=Math.max(0,Math.floor(Math.min(usd*SZ.risk/100/(e-stop),usd*SZ.max/100/e)));
+    r.sz=n;r.szi={e:e,pv:atPv,stop:stop,pct:n*e/usd*100,loss:n*(e-stop)*f};
+  });
+}
+sizing();
+function szLine(r){
+  var z=r.szi;if(!z)return '';
+  if(!r.sz)return '<div class="c-sz mu">株数の目安：資金が足りません</div>';
+  return '<div class="c-sz num" title="'+(z.pv?'ピボット':'現在値')+'で買い、−'+SZ.sl+'%で損切りした場合の損失 約'
+    +Math.round(z.loss).toLocaleString('ja-JP')+'円">目安 <b>'+r.sz+'株</b>（'+(z.pv?'ピボット':'現在値')+' '+fmt('price',z.e)
+    +'・資金の'+Math.round(z.pct)+'%）損切り '+fmt('price',z.stop)+'</div>';
 }
 var TV='https://jp.tradingview.com/chart/?symbol=';
 
@@ -435,7 +480,7 @@ function rows(){
     for(var i=0;i<CFG.filters.length;i++){
       var f=CFG.filters[i];if(!st.f[f.id])continue;
       var v=r[f.k];
-      if(f.min!=null&&(v==null||v<f.min))return false;
+      if(f.min!=null&&(v==null?!f.nullok:v<f.min))return false;
       if(f.max!=null&&(v==null||v>f.max))return false;
       if(f.flag&&!v)return false;
     }
@@ -528,7 +573,7 @@ function card(r){
     +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r))+vcpLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r))+vcpLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -627,6 +672,20 @@ $('list-body').addEventListener('click',function(e){
   if(st.sort===k)st.dir=st.dir==='asc'?'desc':'asc';
   else{st.sort=k;st.dir=COLS[k].num&&!COLS[k].asc?'desc':'asc';}
   render();});
+/* 株数の計算の設定（保有銘柄の欄の下）*/
+var szf=$('sz-form');
+function szSum(){var t=SZ.cap>0?'：'+(SZ.cap/10000).toLocaleString('ja-JP')+'万円・損失上限'+SZ.risk+'%・1銘柄'+SZ.max+'%まで・損切り−'+SZ.sl+'%'
+  +'・ドル円 '+(fxr()||'—')+(SZ.fx>0?'':'（自動）'):'：未設定（資金を入れるとカードに株数の目安が出ます）';$('sz-sum').textContent=t;}
+if(szf){
+  ['cap','risk','max','sl','fx'].forEach(function(k){szf.elements[k].value=SZ[k]!=null?SZ[k]:'';});
+  if(CFG.fx)szf.elements.fx.placeholder='自動: '+CFG.fx;
+  szSum();
+  szf.addEventListener('submit',function(e){
+    e.preventDefault();var num=function(k){var v=parseFloat(szf.elements[k].value);return v>0?v:null;};
+    SZ={cap:num('cap'),risk:num('risk')||1,max:num('max')||25,sl:num('sl')||7.5,fx:num('fx')};
+    try{localStorage.setItem('sizing',JSON.stringify(SZ));}catch(x){alert('この端末のブラウザでは保存できませんでした');}
+    sizing();szSum();$('sz').open=false;render();});
+}
 /* 上の数字のパネル（本日ブレイクなど）のタップ → その銘柄だけに絞り込み。もう一度タップで解除 */
 function kpiPick(el){
   var l=el.getAttribute('data-kl');
@@ -896,7 +955,8 @@ def delta_html(cur, prev) -> str:
 # ── 保有銘柄（買った銘柄と損切り・利確ライン）────────────────────────
 # サイトは公開されているので、保有銘柄はサーバーに置かず、見ている端末のブラウザ（localStorage）にだけ保存する。
 # 株価は毎朝の実行で docs/prices.json（全銘柄の直近 1 日の終値・高値・安値）に書き出し、ブラウザで読んで判定する。
-HOLD_SL, HOLD_TP, HOLD_BE = 0.075, 0.20, 0.10   # 空欄のときの損切り -7.5% / 利確 +20% / 損切りを買値へ上げる目安 +10%
+HOLD_SL, HOLD_TP, HOLD_BE = 0.075, 0.20, 0.10
+EARNINGS_WARN_DAYS = 14   # 決算までこの日数以内なら警告   # 空欄のときの損切り -7.5% / 利確 +20% / 損切りを買値へ上げる目安 +10%
 PRICES_FILE = "prices.json"
 
 
@@ -904,8 +964,9 @@ def _px(v: float) -> float:
     return round(float(v), 2 if v >= 1 else 4)
 
 
-def prices_payload(close: dict, high: dict, low: dict) -> dict:
-    """保有銘柄の判定用: {"date": 取引日, "p": {ティッカー: [終値, 高値, 安値, 前日比%]}}（直近 1 日）"""
+def prices_payload(close: dict, high: dict, low: dict, earn: dict | None = None) -> dict:
+    """保有銘柄の判定用: {"date": 取引日, "p": {ティッカー: [終値, 高値, 安値, 前日比%]}（直近 1 日）,
+    "e": {ティッカー: 次の決算日}}"""
     p = {}
     for t, c in close.items():
         if c is None or len(c) < 2:
@@ -918,13 +979,15 @@ def prices_payload(close: dict, high: dict, low: dict) -> dict:
         hi = float(h.iloc[-1]) if h is not None and len(h) else last
         lw = float(lo.iloc[-1]) if lo is not None and len(lo) else last
         p[t] = [_px(last), _px(max(hi, last)), _px(min(lw, last)), round((last / prev - 1) * 100, 2)]
-    return {"date": market_date(close), "p": p}
+    # code: コードの版（GitHub Actions が渡す）。同じ日・同じ版の二重実行を省くのに使う（check_published.py）
+    return {"date": market_date(close), "code": os.environ.get("CODE_SHA", ""), "p": p, "e": earn or {}}
 
 
-def write_prices(close: dict, high: dict, low: dict, path: str = os.path.join("docs", PRICES_FILE)) -> None:
+def write_prices(close: dict, high: dict, low: dict, earn: dict | None = None,
+                 path: str = os.path.join("docs", PRICES_FILE)) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(prices_payload(close, high, low), fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump(prices_payload(close, high, low, earn), fh, ensure_ascii=False, separators=(",", ":"))
 
 
 HOLD_CSS = """
@@ -956,13 +1019,19 @@ HOLD_CSS = """
 .hold-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem 0;font-size:.7rem;color:var(--m)}
 .hold-tools #hold-add{color:#0d1117;background:var(--p);border-color:var(--p);font-weight:700;font-size:.78rem;padding:.3rem .8rem}
 .hold-empty{padding:0 1rem;font-size:.75rem;color:var(--m)}
-#hold-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--p);border-radius:.6rem;
+#hold-form,#sz-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--p);border-radius:.6rem;
   display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
 #hold-form[hidden]{display:none}
-#hold-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
-#hold-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;
+#hold-form label,#sz-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
+#hold-form input,#sz-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;
   padding:.4rem .5rem;font-size:16px;min-width:0}
 .hf-btn{grid-column:1/-1;display:flex;gap:.5rem}
+.sz{margin:.7rem 1rem 0}
+.sz summary{cursor:pointer;font-size:.78rem;color:var(--t)}
+.sz summary span{font-size:.7rem;margin-left:.3rem}
+.sz #sz-form{margin:.5rem 0 0}
+.hc-er{margin-top:.15rem;font-size:.72rem;color:var(--m)}
+.hc-er.warn{color:var(--dn);font-weight:700}
 .hf-btn button[type=submit]{color:#0d1117;background:var(--p);border-color:var(--p);font-weight:700;font-size:.8rem;padding:.35rem 1rem}
 """
 
@@ -981,12 +1050,25 @@ HOLD_HTML = """
     <div class="hf-btn"><button type="submit">保存</button><button type="button" id="hold-cancel">キャンセル</button></div>
   </form>
   <div class="hold-tools"><button type="button" id="hold-add">＋ 買った銘柄を追加</button><span id="hold-date"></span></div>
+  <details class="sz" id="sz">
+    <summary>株数の計算（資金・リスク）<span id="sz-sum" class="mu"></span></summary>
+    <form id="sz-form" autocomplete="off">
+      <label>資金（円）<input name="cap" type="number" step="any" min="0" inputmode="decimal" placeholder="例: 1000000"></label>
+      <label>1回の損失の上限（資金の%）<input name="risk" type="number" step="any" min="0" inputmode="decimal" placeholder="1"></label>
+      <label>1銘柄の上限（資金の%）<input name="max" type="number" step="any" min="0" inputmode="decimal" placeholder="25"></label>
+      <label>損切り（買値から −%）<input name="sl" type="number" step="any" min="0" inputmode="decimal" placeholder="7.5"></label>
+      <label>ドル円（空欄なら自動）<input name="fx" type="number" step="any" min="0" inputmode="decimal"></label>
+      <div class="hf-btn"><button type="submit">保存</button></div>
+    </form>
+  </details>
 </section>
 """
 
 HOLD_JS = r"""
 (function(){
-var KEY='holdings',SL=__SL__,TP=__TP__,BE=__BE__,NEAR=0.03;
+var KEY='holdings',SL=__SL__,TP=__TP__,BE=__BE__,NEAR=0.03,EW=__EW__;
+function daysTo(s){var p=s.split('-'),t=new Date();
+  return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);}
 var TV='https://jp.tradingview.com/chart/?symbol=';
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
@@ -1026,17 +1108,22 @@ function card(h,i){
   }else{
     x+='<div class="hc-ln num"><span class="lb">損切り</span> '+usd(L.sl)+' ・ <span class="lb">利確</span> '+usd(L.tp)+'</div>';
   }
+  var ed=P&&P.e?P.e[h.t]:null,ek=ed?daysTo(ed):null;
+  if(ek!=null&&ek>=0)x+='<div class="hc-er num'+(ek<=EW?' warn':'')+'">'+(ek<=EW?'⚠ ':'')+'決算 '+(+ed.slice(5,7))+'/'+(+ed.slice(8,10))
+    +'（'+(ek===0?'今日':ek+'日後')+'）</div>';
   x+='<div class="hc-sub num">買値 '+usd(h.bp)+(h.sh>0?' ・ '+h.sh+'株':'')+(h.bd?' ・ '+esc(h.bd)+' 買い':'')+'</div></div>';
-  return [x,s[0]];
+  return [x,s[0],ek!=null&&ek>=0&&ek<=EW?ek:null];
 }
 function render(){
-  var alerts={stop:[],take:[],be:[]},out=H.map(function(h,i){var r=card(h,i);if(alerts[r[1]])alerts[r[1]].push(h.t);return r[0];});
+  var alerts={stop:[],take:[],be:[],er:[]},out=H.map(function(h,i){var r=card(h,i);if(alerts[r[1]])alerts[r[1]].push(h.t);
+    if(r[2]!=null)alerts.er.push(h.t+'（'+(r[2]===0?'今日':r[2]+'日後')+'）');return r[0];});
   $('hold-list').innerHTML=H.length?'<div class="hgrid">'+out.join('')+'</div>'
     :'<p class="hold-empty">買った銘柄を登録すると、損切り・利確ラインに届いたときにここで知らせます（毎朝の更新時の判定）。</p>';
   var a=[];
   if(alerts.stop.length)a.push('<div class="dn">⚠ 損切りライン到達：'+esc(alerts.stop.join('、'))+'</div>');
   if(alerts.take.length)a.push('<div class="up">✔ 利確ライン到達：'+esc(alerts.take.join('、'))+'</div>');
   if(alerts.be.length)a.push('<div style="color:var(--y)">↑ +10%到達（損切りを買値へ）：'+esc(alerts.be.join('、'))+'</div>');
+  if(alerts.er.length)a.push('<div style="color:var(--y)">📅 決算が近い：'+esc(alerts.er.join('、'))+'</div>');
   $('hold-alert').innerHTML=a.join('');
   $('hold-date').textContent=H.length&&P&&P.date?'株価は '+P.date+' の終値（高値・安値でライン到達を判定）':'';
 }
@@ -1072,7 +1159,7 @@ function prices(){  // 全銘柄の株価（数百 KB）は保有銘柄がある
 var _render=render;render=function(){_render();prices();};
 render();
 })();
-""".replace("__SL__", str(HOLD_SL)).replace("__TP__", str(HOLD_TP)).replace("__BE__", str(HOLD_BE)) \
+""".replace("__SL__", str(HOLD_SL)).replace("__EW__", str(EARNINGS_WARN_DAYS)).replace("__TP__", str(HOLD_TP)).replace("__BE__", str(HOLD_BE)) \
    .replace("__PRICES__", PRICES_FILE)
 
 
