@@ -2,7 +2,8 @@ name: Daily Stock Screening
 
 on:
   # 毎朝の実行は外部のタイマー（cron-job.org）が API でこのワークフローを起動する
-  # （JST 火〜土 08:00 = 米国市場引け後）。GitHub の schedule は数時間〜半日遅れることがあるため使わない。
+  # （JST 火〜土 19:00。Yahoo の前日の終値・出来高が確定した後で、米国の取引開始 23:30 より前）。
+  # 朝 8 時ごろは前日の日足が未確定（価格が空欄・出来高が少なめ）。GitHub の schedule は数時間〜半日遅れることがあるため使わない。
   # GitHub UI の「Run workflow」からの手動実行も可能
   workflow_dispatch:
     inputs:

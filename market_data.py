@@ -107,11 +107,14 @@ def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict, d
     全銘柄の株価をバッチ取得。
     返り値: ({symbol: close}, {symbol: volume}, {symbol: high}, {symbol: low})
     高値・安値は終値と同じ日付にそろえ、欠けている日は終値で埋める。
+    最後の日の日足が「出来高だけあって価格が空欄」（Yahoo の確定待ち。日本時間の朝に起きる）の銘柄は、
+    1 時間足から終値（最後の値）・高値・安値を補う（fill_last_close）。
     """
     closes: dict[str, pd.Series] = {}
     volumes: dict[str, pd.Series] = {}
     highs: dict[str, pd.Series] = {}
     lows: dict[str, pd.Series] = {}
+    pending: dict[str, tuple] = {}   # 最後の日の価格が空欄の銘柄: {symbol: (日付, 出来高)}
     total = len(symbols)
 
     for i in range(0, total, BATCH_SIZE):
@@ -133,6 +136,8 @@ def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict, d
                     c, v, h, lo = raw["Close"], raw["Volume"], raw["High"], raw["Low"]
                 else:
                     continue
+                if len(c) and pd.isna(c.iloc[-1]) and pd.notna(v.iloc[-1]) and v.iloc[-1] > 0:
+                    pending[sym] = (c.index[-1], float(v.iloc[-1]))
                 c = c.dropna()
                 if len(c) >= min_bars:
                     closes[sym] = c
@@ -144,7 +149,64 @@ def fetch_prices(symbols: list, min_bars: int = MIN_BARS) -> tuple[dict, dict, d
         time.sleep(0.5)  # レート制限対策
 
     log.info(f"株価取得完了: {len(closes)}/{total} 銘柄")
+    fill_last_close({s: x for s, x in pending.items() if s in closes}, closes, volumes, highs, lows)
     return closes, volumes, highs, lows
+
+
+def _append(s: pd.Series, d, v) -> pd.Series:
+    return pd.concat([s, pd.Series([v], index=pd.DatetimeIndex([d]), dtype=s.dtype)])
+
+
+def fill_last_close(pending: dict, closes: dict, volumes: dict, highs: dict, lows: dict,
+                    hourly: dict | None = None) -> int:
+    """最後の日の価格が空欄の銘柄に、1 時間足から終値（その日の最後の値 = 引け直前）・高値・安値を足す。
+    pending: {symbol: (日付, 出来高)}。hourly（{symbol: DataFrame[Close, High, Low]}）を渡すとダウンロードしない（テスト用）"""
+    if not pending:
+        return 0
+    log.info(f"最後の日の終値が未確定の銘柄: {len(pending)} 件。1 時間足の最後の値で補います")
+    syms, filled = list(pending), 0
+    for i in range(0, len(syms), BATCH_SIZE):
+        batch = syms[i : i + BATCH_SIZE]
+        if hourly is None:
+            try:
+                raw = yf.download(batch, period="5d", interval="1h", auto_adjust=True,
+                                  progress=False, threads=True)
+            except Exception as exc:
+                log.warning(f"1 時間足の取得エラー: {exc}")
+                continue
+            if raw.empty:
+                continue
+            multi = isinstance(raw.columns, pd.MultiIndex)
+            series = {}
+            for s in batch:
+                if multi and s not in raw["Close"].columns:
+                    continue
+                series[s] = pd.DataFrame({k: (raw[k][s] if multi else raw[k]) for k in ("Close", "High", "Low")})
+        else:
+            series = {s: hourly[s] for s in batch if s in hourly}
+        for sym in batch:
+            hs = series.get(sym)
+            if hs is None:
+                continue
+            hs = hs.dropna(subset=["Close"])
+            d, vol = pending[sym]
+            idx = hs.index.tz_convert("America/New_York") if hs.index.tz is not None else hs.index
+            hs = hs[idx.date == pd.Timestamp(d).date()]
+            if hs.empty:
+                continue
+            px = float(hs["Close"].iloc[-1])
+            hi, low = float(hs["High"].max()), float(hs["Low"].min())
+            if closes[sym].index[-1] >= pd.Timestamp(d):
+                continue
+            closes[sym] = _append(closes[sym], d, px)
+            volumes[sym] = _append(volumes[sym], d, vol)
+            highs[sym] = _append(highs[sym], d, max(hi, px))
+            lows[sym] = _append(lows[sym], d, min(low, px))
+            filled += 1
+        if hourly is None:
+            time.sleep(0.5)
+    log.info(f"終値を補った銘柄: {filled}/{len(pending)}")
+    return filled
 
 
 def fetch_indexes() -> dict:

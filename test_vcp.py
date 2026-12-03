@@ -236,6 +236,20 @@ def main():
     ok &= check("ミニチャートの日付", dts == [d.strftime("%Y-%m-%d") for d in idx[-25:]]
                 and ch["e"] == dts[-1] and "m200" not in ch, str(dts))
 
+    # 17. 最後の日の価格が空欄（Yahoo の確定待ち）→ 1 時間足の最後の値で終値・高値・安値を補う
+    di = pd.DatetimeIndex(["2026-11-30", "2026-12-01"])
+    cl = {"A": pd.Series([10.0, 11.0], index=di)}
+    vo = {"A": pd.Series([100.0, 120.0], index=di)}
+    hi = {"A": pd.Series([10.5, 11.5], index=di, dtype="float32")}
+    lw = {"A": pd.Series([9.5, 10.5], index=di, dtype="float32")}
+    hr = pd.DatetimeIndex(["2026-12-01 20:30", "2026-12-02 14:30", "2026-12-02 20:30"], tz="UTC")
+    hourly = {"A": pd.DataFrame({"Close": [11.0, 11.8, 12.1], "High": [11.2, 12.4, 12.3],
+                                 "Low": [10.9, 11.6, 11.9]}, index=hr)}
+    n = market_data.fill_last_close({"A": (pd.Timestamp("2026-12-02"), 90.0)}, cl, vo, hi, lw, hourly=hourly)
+    ok &= check("未確定の終値を 1 時間足で補う", n == 1 and cl["A"].index[-1] == pd.Timestamp("2026-12-02")
+                and cl["A"].iloc[-1] == 12.1 and abs(hi["A"].iloc[-1] - 12.4) < 1e-4
+                and abs(lw["A"].iloc[-1] - 11.6) < 1e-4 and vo["A"].iloc[-1] == 90.0, str(cl["A"].tolist()))
+
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1
 

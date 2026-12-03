@@ -532,7 +532,8 @@ function buyX(ch,n,bd,dates){
   if(!bd||!dates||!dates.length||n<2)return null;
   // 銘柄の最後の日がほかより古い（データの遅れ）ときも、その日を右端として位置を合わせる
   var end=ch.e?dates.indexOf(ch.e):dates.length-1;if(end<0)end=dates.length-1;
-  var start=end-(n-1),s0=Math.max(start,0);if(bd<dates[s0]||bd>dates[end])return null;
+  var start=end-(n-1),s0=Math.max(start,0);if(bd<dates[s0])return null;
+  if(bd>dates[end])return 100;  // チャートの最後の日より後に買った（データがまだ無い）→ 右端
   for(var k=s0;k<=end;k++)if(dates[k]>=bd)return +((k-start)/(n-1)*100).toFixed(2);
   return null;
 }
