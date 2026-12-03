@@ -459,7 +459,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
 
     cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
            "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
-           "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS}
+           "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS,
+           "dates": rh.chart_dates(close_map)}
 
     return rh.render_page(
         page="index.html",

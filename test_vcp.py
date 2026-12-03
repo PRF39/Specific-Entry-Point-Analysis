@@ -17,6 +17,7 @@ import earnings
 import market_data
 import market_env
 import new_highs_sector
+import notify_line
 import report_html
 import sector_data
 import themes
@@ -197,7 +198,7 @@ def main():
         {"AAA": pd.Series([100.0, 98.0, 102.9], index=idx), "BBB": pd.Series([0.5], index=idx[:1])},
         {"AAA": pd.Series([101.0, 99.0, 104.0], index=idx)}, {})
     ok &= check("保有銘柄用の株価", pp["date"] == "2026-11-27" and list(pp["p"]) == ["AAA"]
-                and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0], str(pp))
+                and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0, None], str(pp))
 
     # 14. 決算日: 取り直す条件・次の決算日の選び方・今後の決算日の一覧
     from datetime import date as _date
@@ -214,6 +215,26 @@ def main():
     ok &= check("今後の決算日の一覧", earnings.upcoming(
         {"A": {"date": "2026-12-10", "fetched": "x"}, "B": {"date": "2026-11-01", "fetched": "x"},
          "C": {"date": None, "fetched": "x"}}, td) == {"A": "2026-12-10"})
+
+    # 15. 地合いが良くなった日の判定（LINE 通知）
+    import os
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        bp = os.path.join(tmp, "market_breadth.csv")
+        pd.DataFrame({"date": ["2026-11-28", "2026-11-30", "2026-12-01", "2026-12-02"],
+                      "regime": ["caution", "bad", "caution", "caution"]}).to_csv(bp, index=False)
+        got = [notify_line.regime_change(d, bp) for d in ("20261130", "20261201", "20261202", "20261128")]
+    ok &= check("地合いの改善", got == [None, ("bad", "caution"), None, None], str(got))
+
+    # 16. 50日線（保有銘柄の売りの目安）とミニチャートの日付
+    idx = pd.bdate_range("2026-06-01", periods=60)
+    cs = pd.Series(np.arange(1.0, 61.0), index=idx)
+    pp = report_html.prices_payload({"A": cs}, {}, {})
+    ok &= check("保有銘柄用の 50日線", pp["p"]["A"][4] == 35.5, str(pp["p"]["A"]))
+    dts = report_html.chart_dates({"A": cs, "B": cs.iloc[:-1]}, days=5)
+    ch = report_html.chart_payload(cs, days=5, ma200=False)
+    ok &= check("ミニチャートの日付", dts == [d.strftime("%Y-%m-%d") for d in idx[-5:]]
+                and ch["e"] == dts[-1] and "m200" not in ch, str(dts))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

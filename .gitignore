@@ -17,6 +17,7 @@ docs/test_report.html
 docs/index.html
 docs/new_highs_sector.html
 docs/prices.json
+docs/charts/
 
 # code33 関連
 code33_filter.py
