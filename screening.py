@@ -462,6 +462,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         market=market,
         badge=badge,
         before_list=VCP_NOTE,
+        holdings=True,
         list_title="トレンドテンプレート通過銘柄",
         list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
                    f"{VOLUME_DAYS}日平均出来高 {MIN_AVG_VOLUME // 10000} 万株以上"),

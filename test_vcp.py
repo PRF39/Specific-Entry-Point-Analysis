@@ -16,6 +16,7 @@ import pandas as pd
 import market_data
 import market_env
 import new_highs_sector
+import report_html
 import sector_data
 import themes
 import vcp
@@ -188,6 +189,14 @@ def main():
     tdf = pd.DataFrame({"Theme": ["サイバーセキュリティ", "", "眼科"]})
     ok &= check("テーマの順位", new_highs_sector.theme_ranks(tdf) == {"サイバーセキュリティ": 1, "眼科": 2},
                 str(new_highs_sector.theme_ranks(tdf)))
+
+    # 13. 保有銘柄の判定用の株価（直近 1 日の終値・高値・安値・前日比）
+    idx = pd.bdate_range("2026-11-25", periods=3)
+    pp = report_html.prices_payload(
+        {"AAA": pd.Series([100.0, 98.0, 102.9], index=idx), "BBB": pd.Series([0.5], index=idx[:1])},
+        {"AAA": pd.Series([101.0, 99.0, 104.0], index=idx)}, {})
+    ok &= check("保有銘柄用の株価", pp["date"] == "2026-11-27" and list(pp["p"]) == ["AAA"]
+                and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0], str(pp))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

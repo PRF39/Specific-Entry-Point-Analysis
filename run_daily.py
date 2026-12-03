@@ -33,6 +33,9 @@ def main():
     screening.main(md, env, date_str, industry_rank=new_highs_sector.industry_ranks(industry_df),
                    theme_rank=new_highs_sector.theme_ranks(theme_df))
 
+    # 保有銘柄（ブラウザに保存）の損切り・利確判定に使う、全銘柄の直近の株価
+    rh.write_prices(md.close, md.high, md.low)
+
     # 前回比の表示は記録前の CSV を参照するので、HTML を作った後に今日の分を記録する
     market_env.record(env)
 

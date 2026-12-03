@@ -11,6 +11,7 @@ HTML レポート共通部品（screening.py / new_highs_sector.py 共通）
 import html
 import json
 import math
+import os
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -420,7 +421,7 @@ function tone(type,v){
   if(type==='pivot')return v>=0&&v<=5?'at':v<0&&v>=-5?'near':'mu';
   return '';
 }
-var TV='https://www.tradingview.com/chart/?symbol=';
+var TV='https://jp.tradingview.com/chart/?symbol=';
 
 /* ── 絞り込み・並べ替え ── */
 function rows(){
@@ -892,6 +893,189 @@ def delta_html(cur, prev) -> str:
     return f'<small class="{cls}">{d:+d}</small>'
 
 
+# ── 保有銘柄（買った銘柄と損切り・利確ライン）────────────────────────
+# サイトは公開されているので、保有銘柄はサーバーに置かず、見ている端末のブラウザ（localStorage）にだけ保存する。
+# 株価は毎朝の実行で docs/prices.json（全銘柄の直近 1 日の終値・高値・安値）に書き出し、ブラウザで読んで判定する。
+HOLD_SL, HOLD_TP, HOLD_BE = 0.075, 0.20, 0.10   # 空欄のときの損切り -7.5% / 利確 +20% / 損切りを買値へ上げる目安 +10%
+PRICES_FILE = "prices.json"
+
+
+def _px(v: float) -> float:
+    return round(float(v), 2 if v >= 1 else 4)
+
+
+def prices_payload(close: dict, high: dict, low: dict) -> dict:
+    """保有銘柄の判定用: {"date": 取引日, "p": {ティッカー: [終値, 高値, 安値, 前日比%]}}（直近 1 日）"""
+    p = {}
+    for t, c in close.items():
+        if c is None or len(c) < 2:
+            continue
+        last, prev = float(c.iloc[-1]), float(c.iloc[-2])
+        if not (last > 0 and prev > 0):
+            continue
+        h = high.get(t)
+        lo = low.get(t)
+        hi = float(h.iloc[-1]) if h is not None and len(h) else last
+        lw = float(lo.iloc[-1]) if lo is not None and len(lo) else last
+        p[t] = [_px(last), _px(max(hi, last)), _px(min(lw, last)), round((last / prev - 1) * 100, 2)]
+    return {"date": market_date(close), "p": p}
+
+
+def write_prices(close: dict, high: dict, low: dict, path: str = os.path.join("docs", PRICES_FILE)) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(prices_payload(close, high, low), fh, ensure_ascii=False, separators=(",", ":"))
+
+
+HOLD_CSS = """
+.hold{border-bottom:1px solid var(--b);padding-bottom:.7rem}
+.hold h2{border-top:0}
+#hold-alert:empty{display:none}
+#hold-alert{margin:0 1rem .6rem;padding:.55rem .8rem;border-radius:.6rem;font-size:.82rem;font-weight:700;
+  background:var(--dn-bg);border:1px solid var(--dn)}
+#hold-alert div+div{margin-top:.2rem}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem;padding:0 1rem}
+.hc{background:var(--s);border:1px solid var(--b);border-radius:.6rem;padding:.55rem .7rem;font-size:.78rem}
+.hc.st-stop{border-color:var(--dn);background:var(--dn-bg)}
+.hc.st-take{border-color:var(--up);background:var(--up-bg)}
+.hc.st-be,.hc.st-near{border-color:var(--y)}
+.hc-top{display:flex;align-items:center;gap:.45rem}
+.hc-top a{text-decoration:none}
+.hs{font-size:.68rem;font-weight:700;border-radius:999px;padding:.05rem .5rem;border:1px solid var(--b);color:var(--m)}
+.hs.st-stop{color:#fff;background:var(--dn);border-color:var(--dn)}
+.hs.st-take{color:#0d1117;background:var(--up);border-color:var(--up)}
+.hs.st-be,.hs.st-near{color:#0d1117;background:var(--y);border-color:var(--y)}
+.hc-act{margin-left:auto;display:flex;gap:.3rem}
+.hc-act button,.hold-tools button,.hf-btn button{font:inherit;font-size:.72rem;color:var(--t);background:var(--s2);
+  border:1px solid var(--b);border-radius:.4rem;padding:.2rem .55rem;cursor:pointer}
+.hc-px{margin-top:.3rem;font-size:.85rem}
+.hc-px b{font-size:1rem}
+.hc-ln{margin-top:.15rem;color:var(--t)}
+.hc-ln .lb{color:var(--m)}
+.hc-sub{margin-top:.15rem;color:var(--m);font-size:.7rem}
+.hold-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem 0;font-size:.7rem;color:var(--m)}
+.hold-tools #hold-add{color:#0d1117;background:var(--p);border-color:var(--p);font-weight:700;font-size:.78rem;padding:.3rem .8rem}
+.hold-empty{padding:0 1rem;font-size:.75rem;color:var(--m)}
+#hold-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--p);border-radius:.6rem;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+#hold-form[hidden]{display:none}
+#hold-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
+#hold-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;
+  padding:.4rem .5rem;font-size:16px;min-width:0}
+.hf-btn{grid-column:1/-1;display:flex;gap:.5rem}
+.hf-btn button[type=submit]{color:#0d1117;background:var(--p);border-color:var(--p);font-weight:700;font-size:.8rem;padding:.35rem 1rem}
+"""
+
+HOLD_HTML = """
+<section class="hold" id="hold">
+  <h2>保有銘柄<span class="note">この端末のブラウザだけに保存（サーバーには送らず、他の人・他の端末からは見えません）</span></h2>
+  <div id="hold-alert" role="alert"></div>
+  <div id="hold-list"></div>
+  <form id="hold-form" hidden autocomplete="off">
+    <label>ティッカー<input name="t" required placeholder="例: SYRE" autocapitalize="characters" spellcheck="false"></label>
+    <label>買値（$）<input name="bp" type="number" step="any" min="0" required inputmode="decimal"></label>
+    <label>株数（任意）<input name="sh" type="number" step="any" min="0" inputmode="decimal"></label>
+    <label>損切り（$）空欄なら買値 −7.5%<input name="sl" type="number" step="any" min="0" inputmode="decimal"></label>
+    <label>利確（$）空欄なら買値 +20%<input name="tp" type="number" step="any" min="0" inputmode="decimal"></label>
+    <label>買った日（任意）<input name="bd" type="date"></label>
+    <div class="hf-btn"><button type="submit">保存</button><button type="button" id="hold-cancel">キャンセル</button></div>
+  </form>
+  <div class="hold-tools"><button type="button" id="hold-add">＋ 買った銘柄を追加</button><span id="hold-date"></span></div>
+</section>
+"""
+
+HOLD_JS = r"""
+(function(){
+var KEY='holdings',SL=__SL__,TP=__TP__,BE=__BE__,NEAR=0.03;
+var TV='https://jp.tradingview.com/chart/?symbol=';
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}
+  catch(e){alert('この端末のブラウザでは保存できませんでした（プライベートモードなど）');return false;}}
+var H=load(),P=null,edit=-1;
+function usd(v){return v==null?'—':'$'+(v>=1?v.toFixed(2):v.toFixed(4));}
+function pct(v){return (v>0?'+':'')+v.toFixed(1)+'%';}
+function cls(v){return v>0?'up':v<0?'dn':'mu';}
+function lines(h){return {sl:h.sl>0?h.sl:h.bp*(1-SL),tp:h.tp>0?h.tp:h.bp*(1+TP),sa:!(h.sl>0),ta:!(h.tp>0)};}
+// 判定は直近 1 日の高値・安値・終値（場中のリアルタイムではない）
+function status(h,q,L){
+  if(!q)return P?['na','株価データなし']:['na','読み込み中'];
+  var c=q[0],hi=q[1],lo=q[2];
+  if(lo<=L.sl)return ['stop','損切りライン到達'];
+  if(hi>=L.tp)return ['take','利確ライン到達'];
+  if(c>=h.bp*(1+BE)&&L.sl<h.bp)return ['be','+10%到達：損切りを買値へ'];
+  if(c<=L.sl*(1+NEAR))return ['near','損切りに接近'];
+  return ['ok','保有中'];
+}
+function card(h,i){
+  var q=P&&P.p?P.p[h.t]:null,L=lines(h),s=status(h,q,L);
+  var x='<div class="hc st-'+s[0]+'"><div class="hc-top"><a class="c-tk" href="'+TV+encodeURIComponent(h.t)
+    +'" target="_blank" rel="noopener">'+esc(h.t)+'</a><span class="hs st-'+s[0]+'">'+esc(s[1])+'</span>'
+    +'<span class="hc-act"><button type="button" data-e="'+i+'">編集</button><button type="button" data-d="'+i+'">削除</button></span></div>';
+  if(q){
+    var c=q[0],pl=(c/h.bp-1)*100,amt=h.sh>0?' （'+(c>=h.bp?'+':'−')+'$'+Math.abs((c-h.bp)*h.sh).toFixed(0)+'）':'';
+    x+='<div class="hc-px num">現在 <b>'+usd(c)+'</b> <span class="'+cls(q[3])+'">'+pct(q[3])+'</span>'
+      +' ・ 損益 <b class="'+cls(pl)+'">'+pct(pl)+'</b>'+amt+'</div>'
+      +'<div class="hc-ln num"><span class="lb">損切り</span> '+usd(L.sl)+(L.sa?' <span class="lb">自動</span>':'')
+      +' <span class="dn">'+(c<=L.sl?'（終値がライン以下）':'（あと '+pct((L.sl/c-1)*100)+'）')+'</span></div>'
+      +'<div class="hc-ln num"><span class="lb">利確</span> '+usd(L.tp)+(L.ta?' <span class="lb">自動</span>':'')
+      +' <span class="up">'+(c>=L.tp?'（終値がライン以上）':'（あと '+pct((L.tp/c-1)*100)+'）')+'</span></div>'
+      +'<div class="hc-sub num">前日の値幅 '+usd(q[2])+' 〜 '+usd(q[1])+'</div>';
+  }else{
+    x+='<div class="hc-ln num"><span class="lb">損切り</span> '+usd(L.sl)+' ・ <span class="lb">利確</span> '+usd(L.tp)+'</div>';
+  }
+  x+='<div class="hc-sub num">買値 '+usd(h.bp)+(h.sh>0?' ・ '+h.sh+'株':'')+(h.bd?' ・ '+esc(h.bd)+' 買い':'')+'</div></div>';
+  return [x,s[0]];
+}
+function render(){
+  var alerts={stop:[],take:[],be:[]},out=H.map(function(h,i){var r=card(h,i);if(alerts[r[1]])alerts[r[1]].push(h.t);return r[0];});
+  $('hold-list').innerHTML=H.length?'<div class="hgrid">'+out.join('')+'</div>'
+    :'<p class="hold-empty">買った銘柄を登録すると、損切り・利確ラインに届いたときにここで知らせます（毎朝の更新時の判定）。</p>';
+  var a=[];
+  if(alerts.stop.length)a.push('<div class="dn">⚠ 損切りライン到達：'+esc(alerts.stop.join('、'))+'</div>');
+  if(alerts.take.length)a.push('<div class="up">✔ 利確ライン到達：'+esc(alerts.take.join('、'))+'</div>');
+  if(alerts.be.length)a.push('<div style="color:var(--y)">↑ +10%到達（損切りを買値へ）：'+esc(alerts.be.join('、'))+'</div>');
+  $('hold-alert').innerHTML=a.join('');
+  $('hold-date').textContent=H.length&&P&&P.date?'株価は '+P.date+' の終値（高値・安値でライン到達を判定）':'';
+}
+function openForm(i){
+  var f=$('hold-form'),h=i>=0?H[i]:{};edit=i;f.hidden=false;
+  ['t','bp','sh','sl','tp','bd'].forEach(function(k){f.elements[k].value=h[k]!=null?h[k]:'';});
+  f.elements.t.focus();
+}
+$('hold-add').addEventListener('click',function(){openForm(-1);});
+$('hold-cancel').addEventListener('click',function(){$('hold-form').hidden=true;});
+$('hold-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,num=function(k){var v=parseFloat(f.elements[k].value);return v>0?v:null;};
+  var t=f.elements.t.value.trim().toUpperCase().replace(/^\$/,'');
+  if(!/^[A-Z][A-Z.\-]{0,6}$/.test(t)){alert('ティッカーを確認してください');return;}
+  var h={t:t,bp:num('bp'),sh:num('sh'),sl:num('sl'),tp:num('tp'),bd:f.elements.bd.value||null};
+  if(!h.bp){alert('買値を入れてください');return;}
+  if(h.sl&&h.sl>=h.bp&&!confirm('損切りが買値以上です。このまま保存しますか？'))return;
+  var n=H.slice();if(edit>=0)n[edit]=h;else n.push(h);
+  if(!store(n))return;H=n;f.hidden=true;render();
+});
+$('hold-list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-e'))openForm(+b.getAttribute('data-e'));
+  if(b.hasAttribute('data-d')){var i=+b.getAttribute('data-d');
+    if(confirm(H[i].t+' を保有銘柄から削除しますか？')){var n=H.slice();n.splice(i,1);if(store(n)){H=n;render();}}}
+});
+var asked=false;
+function prices(){  // 全銘柄の株価（数百 KB）は保有銘柄があるときだけ読む
+  if(asked||!H.length)return;asked=true;
+  fetch('__PRICES__',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{p:{}};})
+    .then(function(d){P=d;render();}).catch(function(){P={p:{}};render();});
+}
+var _render=render;render=function(){_render();prices();};
+render();
+})();
+""".replace("__SL__", str(HOLD_SL)).replace("__TP__", str(HOLD_TP)).replace("__BE__", str(HOLD_BE)) \
+   .replace("__PRICES__", PRICES_FILE)
+
+
 # ホーム画面から開いたとき（アドレスバーなし）は再読み込みボタンがないので、
 # 更新ボタンを出し、しばらくぶりに画面へ戻ったときは自動で最新を読み込む
 APP_JS = """
@@ -911,7 +1095,8 @@ APP_JS = """
 
 def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list,
                 rows: list, cfg: dict, list_title: str, list_note: str = "",
-                before_list: str = "", footer: str = "", market: str = "", badge: str = "") -> str:
+                before_list: str = "", footer: str = "", market: str = "", badge: str = "",
+                holdings: bool = False) -> str:
     on = ' class="on"'
     nav = "".join(
         f'<a href="{href}"{on if href == page else ""}>{html.escape(label)}</a>'
@@ -938,7 +1123,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 <meta name="apple-mobile-web-app-title" content="ミネルヴィニ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>{html.escape(title)}</title>
-<style>{CSS}</style>
+<style>{CSS}{HOLD_CSS if holdings else ""}</style>
 </head>
 <body>
 <header>
@@ -946,6 +1131,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
   <nav>{nav}</nav>
 </header>
 <main>
+{HOLD_HTML if holdings else ""}
 {market}
 {_kpi_html(kpis)}
 {before_list}
@@ -975,5 +1161,6 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 <script type="application/json" id="stock-data">{data}</script>
 <script>{JS}</script>
 <script>{APP_JS}</script>
+{"<script>" + HOLD_JS + "</script>" if holdings else ""}
 </body>
 </html>"""
