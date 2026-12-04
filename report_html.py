@@ -297,6 +297,26 @@ td.ind .thb{margin-right:.3rem}
 .c-er{font-size:.66rem;margin:0 0 .15rem}
 .c-er.warn{color:var(--dn);font-weight:700}
 .c-sz{font-size:.66rem;color:var(--t);margin:0 0 .2rem;line-height:1.35}
+.c-fd{font-size:.66rem;color:var(--t);margin:0 0 .15rem;line-height:1.35}
+.g3{color:var(--up);font-weight:700}.g2{color:var(--y);font-weight:700}.c-fd b.dn{color:var(--dn)}
+.picks{margin:0 1rem .9rem;background:var(--s);border:1px solid var(--b);border-radius:.6rem;padding:.6rem .8rem}
+.picks h2{font-size:.9rem;margin-bottom:.3rem}
+.picks h2 small{font-size:.66rem;color:var(--m);font-weight:400;margin-left:.3rem}
+.pk-rg{font-size:.72rem;font-weight:700;margin-bottom:.4rem}
+.pk-rg.up{color:var(--up)}.pk-rg.y{color:var(--y)}.pk-rg.dn{color:var(--dn)}.pk-rg.mu{color:var(--m)}
+.picks ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.45rem}
+.picks li{background:var(--s2);border:1px solid var(--b2);border-radius:.5rem;padding:.4rem .55rem;min-width:0}
+.pk-h{display:flex;align-items:baseline;gap:.4rem;min-width:0}
+.pk-n{font-size:.7rem;color:var(--m)}
+.pk-t{font-weight:800;font-size:.9rem;color:var(--t);text-decoration:none}
+.pk-nm{font-size:.68rem;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pk-sc{font-weight:800;color:var(--p)}.pk-sc small{font-size:.62rem;font-weight:400;margin-left:.1rem}
+.pk-w{display:flex;flex-wrap:wrap;gap:.2rem;margin:.25rem 0}
+.pk-w span{font-size:.64rem;background:var(--b2);border-radius:.25rem;padding:.05rem .3rem}
+.pk-px{font-size:.68rem;color:var(--t)}
+.picks details{margin-top:.4rem;font-size:.68rem;color:var(--m)}
+.picks summary{cursor:pointer}
+.picks details p{margin-top:.3rem;line-height:1.6}
 .c-sz b{color:var(--p)}
 .ckx i{font-style:normal;font-size:.62rem;display:inline-block;width:1.25em;text-align:center;border-radius:.2rem;margin-right:2px}
 .ckx i.ok{background:var(--up-bg);color:var(--up)}
@@ -418,6 +438,8 @@ footer{text-align:center;color:var(--m);font-size:.66rem;padding:1.5rem 1rem 2re
   .bar span.t{width:44px}
   .count{margin-left:0;width:100%}
   .vcp-note{margin:0 .6rem .7rem}
+  .picks{margin:0 .6rem .7rem;padding:.5rem .6rem}
+  .picks ol{grid-template-columns:1fr}
   .c-vcp{font-size:.62rem}
   .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .4rem}
   .mk-c{padding:.4rem .5rem}
@@ -468,6 +490,8 @@ function fmt(type,v){
     case 'pct0':return Math.round(v)+'%';
     case 'earn':return v===0?'今日':v+'日';
     case 'size':return v+'株';
+    case 'fund':return GS[v]||'—';
+    case 'score':return v+'点';
     default:return v;
   }
 }
@@ -478,7 +502,28 @@ function tone(type,v){
   if(type==='high')return v>=-1?'at':v>=-5?'near':'mu';
   if(type==='pivot')return v>=0&&v<=5?'at':v<0&&v>=-5?'near':'mu';
   if(type==='earn')return v<=EW?'dn':'mu';
+  if(type==='fund')return GC[v]||'';
+  if(type==='score')return v>=70?'at':v>=50?'near':'mu';
   return '';
+}
+
+/* ── 業績（EPS・売上の前年同期比）。fg: 3=◎ 2=○ 1=△ 0=✕、fe: EPS の伸び（直近から）、fr: 売上の伸び ── */
+var GS=['✕','△','○','◎'],GC=['dn','mu','g2','g3'];
+function gtxt(v){
+  if(v==null)return '—';if(v==='turn')return '黒字化';if(v==='loss')return '赤字';if(v==='lossw')return '赤字拡大';
+  return (v>0?'+':'')+Math.round(v);
+}
+function fdLine(r){
+  if(!('fg' in r))return '';
+  if(r.fg==null)return '<div class="c-fd mu">業績 未取得</div>';
+  var e=(r.fe||[]).filter(function(x){return x!=null;}).reverse(),pc=function(v){return typeof v==='number'?'%':'';};
+  var chain=e.map(gtxt).join('→')+(e.length?pc(e[e.length-1]):'');
+  var tip='EPS（調整後）の前年同期比 古い期→直近：'+(e.length?e.map(function(v){return gtxt(v)+pc(v);}).join(' → '):'—')
+    +'\n売上の前年同期比（直近）：'+(r.fr!=null?gtxt(r.fr)+pc(r.fr):'—')
+    +'\n次の決算の予想：EPS '+(r.fee!=null?gtxt(r.fee)+'%':'—')+' ・売上 '+(r.fre!=null?gtxt(r.fre)+'%':'—')
+    +'\n◎ EPS +25%以上で加速、かつ売上 +15%以上 ／ ○ どちらか ／ △ どちらも満たさない ／ ✕ 前年割れ';
+  return '<div class="c-fd" title="'+esc(tip)+'">業績 <b class="'+GC[r.fg]+'">'+GS[r.fg]+'</b> EPS '+(chain||'—')
+    +(r.fr!=null?' ・売上 '+gtxt(r.fr)+pc(r.fr):'')+(r.fee!=null?' <span class="mu">予 '+gtxt(r.fee)+'%</span>':'')+'</div>';
 }
 
 /* ── 決算までの日数（見ている日の日付から数える。過ぎた予定日は「未定」扱い）── */
@@ -805,7 +850,7 @@ function card(r){
     +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+vcpLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+vcpLine(r)+fdLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -817,6 +862,8 @@ function cell(c,r){
   if(c.type==='rsline')return '<td class="'+cl+'">'+(rlbadge(r)||'<span class="mu">'+esc(r.rlp==null?'—':r.rlp.toFixed(1)+'%')+'</span>')+'</td>';
   if(c.type==='vcp')return '<td class="'+cl+'">'+(vbadge(r)||'<span class="mu">—</span>')+'</td>';
   if(c.type==='checks')return '<td class="ckx '+(c.hm?'hm':'')+'">'+checks(r.ck)+'</td>';
+  if(c.type==='fund')return '<td class="'+cl+'" title="EPS の前年同期比（直近）／売上">'+(v==null?'<span class="mu">—</span>':'<b class="'+GC[v]+'">'+GS[v]+'</b> <span class="mu">'
+    +esc(gtxt((r.fe||[])[0]))+' / '+esc(gtxt(r.fr))+'</span>')+'</td>';
   if(c.type==='pivot')return '<td class="'+cl+(r.vs>0?(r.bd!=null&&v<0?'dn':tone('pivot',v)):'mu')+'">'+esc(pvtxt(r))+'</td>';
   return '<td class="'+cl+tone(c.type,v)+'">'+esc(fmt(c.type,v))+'</td>';
 }

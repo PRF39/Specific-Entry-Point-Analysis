@@ -9,16 +9,20 @@ vcp.py・RS 線（screening.rs_line）・地合いの判定（market_env.verdict
 """
 
 import sys
+from datetime import date
 
 import numpy as np
 import pandas as pd
 
 import earnings
+import fundamentals
 import market_data
 import market_env
 import new_highs_sector
 import notify_line
+import picks
 import report_html
+import screening
 import sector_data
 import themes
 import vcp
@@ -271,6 +275,70 @@ def main():
     ok &= check("未確定の終値を 1 時間足で補う", n == 1 and cl["A"].index[-1] == pd.Timestamp("2026-12-02")
                 and cl["A"].iloc[-1] == 12.1 and abs(hi["A"].iloc[-1] - 12.4) < 1e-4
                 and abs(lw["A"].iloc[-1] - 11.6) < 1e-4 and vo["A"].iloc[-1] == 90.0, str(cl["A"].tolist()))
+
+    # 18. 業績: 前年同期比（330〜400 日前の決算と比べる）・黒字化・赤字拡大
+    D = date.fromisoformat
+    pts = [(D("2026-11-05"), 0.38), (D("2026-08-06"), 0.29), (D("2026-05-07"), 0.25), (D("2026-02-10"), 0.28),
+           (D("2025-10-30"), 0.27), (D("2025-07-31"), 0.21), (D("2025-05-08"), 0.16), (D("2025-02-06"), 0.19)]
+    g = fundamentals.quarterly_yoy(pts)
+    ok &= check("EPS の前年同期比", g == [40.7, 38.1, 56.2], str(g))
+    g2 = fundamentals.quarterly_yoy([(D("2026-11-05"), 0.1), (D("2025-11-04"), -0.2),
+                                     (D("2026-08-05"), -0.3), (D("2025-08-06"), -0.1)])
+    ok &= check("黒字化・赤字拡大", g2 == ["turn", "lossw"], str(g2))
+    ok &= check("前年同期が無ければ止める", fundamentals.quarterly_yoy([(D("2026-11-05"), 1.0)]) == [])
+
+    # 19. 業績の判定（◎○△✕）
+    G = fundamentals.grade
+    gs = [G({"eps": [41, 38], "rev": [39]}), G({"eps": [41, 50], "rev": [39]}),
+          G({"eps": [41, 38], "rev": [9]}), G({"eps": [11, 8], "rev": [10]}),
+          G({"eps": [5], "rev": [-2]}), G({"eps": ["turn", "turn"], "rev": [20]}), G({"eps": ["turn", "loss"], "rev": [20]}),
+          G({"eps": ["lossw"], "rev": [30]}), G({"eps": [], "rev": []}), G(None)]
+    ok &= check("業績の判定", gs == ["A", "B", "B", "C", "D", "A", "B", "D", None, None], str(gs))
+
+    # 20. 業績の取り直し: 14 日たった・決算日を過ぎた（発表後に 1 回、その後は 2 日おき）
+    T = D("2026-12-04")
+    nf = fundamentals.needs_fetch
+    ok &= check("業績の取り直し", [nf(None, T), nf({"fetched": "2026-12-01", "next": "2027-02-09"}, T),
+                                  nf({"fetched": "2026-11-18", "next": "2027-02-09"}, T),
+                                  nf({"fetched": "2026-11-30", "next": "2026-12-02"}, T),
+                                  nf({"fetched": "2026-12-03", "next": "2026-12-02"}, T),
+                                  nf({"fetched": "2026-12-02", "next": "2026-12-01"}, T)]
+                == [True, False, True, True, False, True])
+
+    # 21. 今日の注目: 3 か月高値・値幅・出来高 → 採点、対象外（決算が近い・業績✕・伸びすぎ）
+    idx = pd.bdate_range("2026-06-01", periods=80)
+    c = pd.Series(np.r_[np.linspace(50, 100, 60), np.full(17, 96.0), [97.0, 98.0, 101.0]], index=idx)
+    v = pd.Series(np.r_[np.full(79, 1000.0), [2500.0]], index=idx)
+    sc = picks.setup_columns(c, c * 1.01, c * 0.99, v)
+    ok &= check("3か月高値・出来高", sc["High_3M"] == 101.0 and sc["High_3M_Pct"] == 0.0 and sc["Volume_Pct"] == 250,
+                str(sc))
+    base = {"Ticker": "A", "Price": 101.0, "RS_Rank": 96, "RS_Line_Lead": True, "Industry_Rank": 3,
+            "Fund_Grade": "A", "Earnings_Date": "2027-02-01", **sc}
+    s1 = picks.score(base, T)
+    ok &= check("採点（満点）", bool(s1) and s1["score"] == 90 and s1["entry"] == 101.0 and s1["limit"] == 106.05
+                and s1["stop"] == 93.43, str(s1))
+    ok &= check("対象外", [picks.score(dict(base, Earnings_Date="2026-12-10"), T),
+                           picks.score(dict(base, Fund_Grade="D"), T),
+                           picks.score(dict(base, High_3M_Pct=8.0), T)] == [None, None, None])
+    vb = dict(base, VCP_Status="near_pivot", Pivot=105.0, Pivot_Pct=-3.8, High_3M_Pct=-20.0, Fund_Grade="B",
+              RS_Line_Lead=False, RS_Line_New_High="True", Industry_Rank=15, RS_Rank=91)
+    s2 = picks.score(vb, T)
+    ok &= check("採点（ブレイク待ち）", bool(s2) and s2["score"] == 25 + 10 + 5 + 8 + 15 and s2["pivot"] == 105.0
+                and s2["entry"] == 105.0, str(s2))
+    tp = picks.top([vb, base, dict(base, Ticker="B", Fund_Grade="D")], T)
+    ok &= check("上位の並び", [x["t"] for x in tp] == ["A", "A"] and tp[0]["score"] == 90, str(tp))
+
+    # 22. 業績・注目度の列 → HTML（古い CSV の列なしでも動く）
+    row = pd.Series({"Fund_Grade": "A", "EPS_Growth": "turn", "EPS_Growth_Prev": 38.1, "EPS_Growth_Prev2": None,
+                     "Revenue_Growth": 39.2, "EPS_Est_Growth": float("nan"), "Revenue_Est_Growth": 37.8,
+                     "Pick_Score": 78.0})
+    ff = screening._fund_fields(row)
+    ok &= check("業績の列 → HTML", ff == {"fg": 3, "fe": ["turn", 38.1, None], "fr": 39.2, "fee": None,
+                                          "fre": 37.8, "ps": 78} and screening._fund_fields(pd.Series({"A": 1})) == {},
+                str(ff))
+    ph = screening.picks_html([dict(s1, t="A"), dict(s2, t="B")], {"A": "Alpha"}, "caution")
+    ok &= check("今日の注目の HTML", "Alpha" in ph and "$101.00" in ph and "$105.00 を上抜けたら" in ph
+                and "1銘柄まで" in ph and screening.picks_html([], {}) == "")
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

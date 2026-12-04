@@ -5,9 +5,10 @@ Minervini Trend Template Screener
 """
 
 import glob
+import html
 import os
 import logging
-from datetime import datetime
+from datetime import date, datetime
 
 import numpy as np
 import pandas as pd
@@ -16,6 +17,8 @@ import market_data
 import market_env
 import new_highs_sector
 import earnings
+import fundamentals
+import picks
 import report_html as rh
 import sector_data
 import vcp
@@ -341,10 +344,86 @@ def _rs_line_fields(r) -> dict:
     }
 
 
+EPS_FLAGS = ("turn", "loss", "lossw")
+
+
+def _gv(x):
+    """業績の伸び率（%）。前年が赤字のときの "turn"（黒字化）/ "loss" / "lossw"（赤字拡大）はそのまま"""
+    if isinstance(x, str):
+        if x in EPS_FLAGS:
+            return x
+    return rh._num(x, 1)
+
+
+def _fund_fields(r) -> dict:
+    """CSV の業績・注目度の列 → HTML 用の値（列が無い古い CSV では何も出さない）"""
+    if "Fund_Grade" not in r:
+        return {}
+    fg = r.get("Fund_Grade")
+    ps = rh._num(r.get("Pick_Score"), 0)
+    return {
+        "fg":  fundamentals.GRADE_SCORE.get(fg) if isinstance(fg, str) else None,
+        "fe":  [_gv(r.get(c)) for c in ("EPS_Growth", "EPS_Growth_Prev", "EPS_Growth_Prev2")],
+        "fr":  _gv(r.get("Revenue_Growth")),
+        "fee": rh._num(r.get("EPS_Est_Growth"), 1),
+        "fre": rh._num(r.get("Revenue_Est_Growth"), 1),
+        "ps":  int(ps) if ps is not None else None,
+    }
+
+
+PICK_REGIME = {
+    market_env.GOOD:    ("up", "地合い ◎良好：出来高を伴ってピボットを上抜けた日に買う"),
+    market_env.CAUTION: ("y",  "地合い △注意：新規は少なめに（目安は1銘柄まで・株数も控えめに）"),
+    market_env.BAD:     ("dn", "地合い ✕悪い：今日は新規の買いは見送り。地合いが良くなったときの監視リストとして"),
+}
+
+
+def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
+    """今日の注目（picks.top の結果）のセクション"""
+    if not top:
+        return ""
+    cls, note = PICK_REGIME.get(regime, ("mu", ""))
+    items = []
+    for i, x in enumerate(top, 1):
+        t = html.escape(x["t"])
+        pv, px, lim, stop = x.get("pivot"), x.get("price"), x.get("limit"), x.get("stop")
+        if pv and px is not None and px < pv:
+            buy = f"${pv:,.2f} を上抜けたら（${lim:,.2f} まで）"
+        elif lim:
+            buy = f"今 ${px:,.2f}（買うのは ${lim:,.2f} まで）"
+        else:
+            buy = ""
+        if stop:
+            buy += f" ・損切り ${stop:,.2f}（−{picks.STOP_PCT:g}%）"
+        why = "".join(f"<span>{html.escape(w)}</span>" for w in x["why"])
+        items.append(
+            f'<li><div class="pk-h"><span class="pk-n num">{i}</span>'
+            f'<a class="pk-t" href="https://jp.tradingview.com/chart/?symbol={t}" target="_blank" rel="noopener">{t}</a>'
+            f'<span class="pk-nm">{html.escape(names.get(x["t"], ""))}</span>'
+            f'<span class="pk-sc num">{x["score"]}<small>点</small></span></div>'
+            f'<div class="pk-w">{why}</div><div class="pk-px num">{html.escape(buy)}</div></li>')
+    return (
+        '<section class="picks"><h2>今日の注目 <small>買い場・RS・業種・業績の自動採点（100点満点）上位'
+        f'{len(top)}</small></h2>'
+        + (f'<p class="pk-rg {cls}">{html.escape(note)}</p>' if note else "")
+        + '<ol>' + "".join(items) + '</ol>'
+        '<details><summary>採点のしかた</summary><p>'
+        '買い場 30点（VCPのブレイク・ブレイク待ち、または3か月高値の近くで値動きが締まっている）・'
+        'RS 15点（95以上 15／90以上 10／85以上 5）・RS線 10点（先行 10／新高値 5）・'
+        '業種 15点（新高値の業種ランキング10位以内 15／20位以内 8）・業績 30点（◎ 30／○ 15）。<br>'
+        f'対象外：決算まで{picks.EARN_DAYS}日以内・業績✕・ピボット（3か月高値）から+{picks.CHASE_MAX:g}%超・ブレイク失敗。<br>'
+        '業績 ◎＝EPS（調整後）の前年同期比 +25%以上で前の期より加速、かつ売上 +15%以上 ／ ○＝どちらか一方 ／ '
+        '△＝どちらも満たさない ／ ✕＝EPSか売上が前年割れ。<br>'
+        '自動の目安です。買う前に週足・日足のチャートと出来高（50日平均以上）を確認してください。</p></details>'
+        '</section>'
+    )
+
+
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
                   prev: set | None = None, mkt_date: str = "",
                   past: list[set] | None = None, market: str = "", badge: str = "",
-                  fx: float | None = None) -> str:
+                  fx: float | None = None, regime: str | None = None,
+                  today: date | None = None) -> str:
     """
     GitHub Pages 用のダークテーマ HTML。
     カード表示（ミニチャート付き）と表表示を切り替えられる。
@@ -380,7 +459,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "sk":  pass_streak(t, past) if has_past else None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
-        }, **_vcp_fields(r), **_rs_line_fields(r)))
+        }, **_vcp_fields(r), **_rs_line_fields(r), **_fund_fields(r)))
     n_bo   = sum(1 for x in rows if x["vs"] == vcp.BREAKOUT)
     n_rlh  = sum(1 for x in rows if x["rlh"])
     n_rll  = sum(1 for x in rows if x["rll"])
@@ -393,7 +472,10 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         hit = [x for x in rows if pred(x)]
         return [x["t"] for x in sorted(hit, key=lambda x: -(x["rs"] if x["rs"] is not None else -1))]
 
+    top = picks.top(df.to_dict("records"), today or date.today()) if count else []
     kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
+    if top:
+        kpis.append((len(top), "今日の注目（自動採点）", "", [x["t"] for x in top]))
     if has_past:
         tk_new = tickers(lambda x: x["new"])
         kpis.append((len(tk_new), "新規通過（前回比）", "", tk_new))
@@ -428,11 +510,16 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "dy", "label": "出来高 5日/50日", "type": "pct0", "num": True, "hm": True},
         {"k": "cn", "label": "VCP条件",  "type": "checks", "num": True, "hm": True},
         {"k": "ek", "label": "決算まで", "type": "earn", "num": True, "asc": True},
+        # 業績（EPS・売上の前年同期比）と今日の注目の点数
+        {"k": "fg", "label": "業績", "type": "fund", "num": True},
+        {"k": "ps", "label": "注目度", "type": "score", "num": True, "hm": True},
         # 株数の目安（ブラウザに保存した資金・リスクの設定から計算。設定が無ければ空欄）
         {"k": "sz", "label": "株数（目安）", "type": "size", "num": True, "hm": True},
     ]
     sorts = [
         ["vk", "買い場に近い順（VCP）", "desc"],
+        ["ps", "注目度（自動採点）が高い順", "desc"],
+        ["fg", "業績が良い順", "desc"],
         ["rk", "RS線 新高値（先行を優先）", "desc"],
         ["ir", "業種が強い順（新高値の業種順位）", "asc"],
         ["tr", "テーマが強い順（新高値のテーマ順位）", "asc"],
@@ -449,6 +536,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"id": "lead", "k": "ir",  "max": LEADER_TOP, "label": f"リーダー業種（上位{LEADER_TOP}位）"},
         {"id": "noer", "k": "ek", "min": EARNINGS_WARN_DAYS + 1, "nullok": True,
          "label": f"決算まで{EARNINGS_WARN_DAYS // 7}週間超"},
+        {"id": "fund", "k": "fg", "min": 2, "label": "業績 ◎○"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
     ]
@@ -472,7 +560,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         cfg=cfg,
         market=market,
         badge=badge,
-        before_list=VCP_NOTE,
+        before_list=picks_html(top, {str(t): rh.clean_company(n) for t, n in zip(df["Ticker"], df["Company"])}
+                               if count else {}, regime) + VCP_NOTE,
         holdings=True,
         list_title="トレンドテンプレート通過銘柄",
         list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
@@ -538,6 +627,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         row["Avg_Volume_50"] = int(avg_vol)
         row.update(vcp_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
         row.update(rs_line(close, bench))
+        row.update(picks.setup_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
         results.append(row)
     log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
     n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "recent_breakout", "near_pivot"))
@@ -560,6 +650,14 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         for r in results:
             r["Earnings_Date"] = edates.get(r["Ticker"])
 
+    # ── 業績（EPS・売上の前年同期比。キャッシュ: results/fundamentals_cache.json）──
+    if results:
+        fcache = fundamentals.load_cache()
+        funds = fundamentals.fetch([r["Ticker"] for r in results], fcache)
+        fundamentals.save_cache(fcache)
+        for r in results:
+            r.update(fundamentals.columns(funds.get(r["Ticker"])))
+
     # ── 業種の順位（新高値の業種別ランキング。新高値の銘柄が無い業種は空欄）──
     if industry_rank is None:
         industry_rank = load_industry_rank(date_str)
@@ -571,6 +669,12 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         r["Industry_Rank"] = industry_rank.get(r.get("Industry"))
         r["Theme_Rank"] = theme_rank.get(r.get("Theme"))
 
+    # ── 今日の注目（買い場・RS・業種・業績の自動採点）──
+    today = date.today()
+    for r in results:
+        sc = picks.score(r, today)
+        r["Pick_Score"] = sc["score"] if sc else None
+
     # ── 結果 DataFrame 整形 ──────────────────────────────────
     # 既存列の並びは変えず、追加列は末尾に足す（CSV 利用側の互換性維持）
     cols = [
@@ -578,6 +682,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
         *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank", "Theme", "Theme_Rank", "Earnings_Date",
+        *picks.SETUP_COLUMNS, *fundamentals.FUND_COLUMNS, "Pick_Score",
     ]
     df = (
         pd.DataFrame(results, columns=cols)
@@ -602,7 +707,8 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
 
     html = generate_html(df, run_dt, close_map=close_map, mkt_date=mkt_date, past=past,
                          market=rh.market_html(env, market_env.previous(env)),
-                         badge=rh.market_badge(env), fx=getattr(md, "usdjpy", None))
+                         badge=rh.market_badge(env), fx=getattr(md, "usdjpy", None),
+                         regime=(market_env.verdict(env) or {}).get("level"))
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")
