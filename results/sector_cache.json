@@ -413,7 +413,8 @@
  },
  "ALKS": {
   "industry": "Drug Manufacturers - Specialty & Generic",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": "Alkermes plc, a biopharmaceutical company, engages in the research, development, and commercialization of pharmaceutical products to address unmet medical needs of patients in therapeutic areas in the United States, Ireland, and internationally. The company has a portfolio of proprietary commercial products for the treatment of opioid dependence, alcohol dependence, schizophrenia, bipolar I, and a pipeline of clinical and preclinical product candidates in development for neurological disorders. Its marketed products include ARISTADA, an intramuscular injectable suspension for the treatment of schizophrenia; ARISTADA INITIO for the treatment of schizophrenia in adults; VIVITROL for the treatment of alcohol and prevention of opioid dependence; LYBALVI, an oral atypical antipsychotic drug candidate for the treatment of adults with schizophrenia and bipolar I disorder; and LUMRYZ, an extended-release oral suspension product for the treatment of cataplexy or EDS in pediatric patients. The c"
  },
  "ALL": {
   "industry": "Insurance - Property & Casualty",
@@ -843,6 +844,11 @@
   "sector": "Communication Services",
   "summary": ""
  },
+ "ATHM": {
+  "industry": "Internet Content & Information",
+  "sector": "Communication Services",
+  "summary": "Autohome Inc. operates as an online destination for automobile consumers in the People's Republic of China. The company delivers interactive content and tools to automobile consumers through its websites, autohome.com.cn, che168.com, and ttpai.cn on PCs, mobile devices, mobile applications, and mini apps. It also provides media services, including automaker advertising services and regional marketing campaigns; and leads generation services comprising dealer subscription services, advertising services for individual dealers, and used automobile listing and other platform-based services. In addition, the company offers Autohome Mall, an online transaction platform; and online bidding platform for used automobiles, as well as collects commissions for facilitating transactions of auto-financing and insurance products on its platform. The company was formerly known as Sequel Limited and changed its name to Autohome Inc. in October 2011. Autohome Inc. was incorporated in 2004 and is headqua"
+ },
  "ATI": {
   "industry": "Metal Fabrication",
   "sector": "Industrials"
@@ -1030,6 +1036,11 @@
  "BACC": {
   "industry": "Shell Companies",
   "sector": "Financial Services"
+ },
+ "BAH": {
+  "industry": "Consulting Services",
+  "sector": "Industrials",
+  "summary": "Booz Allen Hamilton Holding Corporation, a technology company, provides technology solutions using artificial intelligence, cyber, and other technologies for government's cabinet-level departments and commercial customers in the United States and internationally. The company offers artificial intelligence (AI) which creates purpose-built AI solutions that adapt commercial and technology to the needs of the federal government; cyber solutions; and legacy systems with cloud-enabled infrastructure, data platforms, and software applications.It also provides multi-modal data fusion coupled with cyber and AI for intelligence, surveillance, and reconnaissance, earth observation, and domain awareness and battle management; and quantum information sciences that provides quantum computing, quantum sensing, quantum communications, post-quantum compute readiness, and post-quantum cryptography. Booz Allen Hamilton Holding Corporation was founded in 1914 and is headquartered in McLean, Virginia."
  },
  "BALL": {
   "industry": "Packaging & Containers",
@@ -3993,6 +4004,11 @@
   "industry": "Engineering & Construction",
   "sector": "Industrials",
   "summary": "Fluor Corporation provides engineering, procurement, and construction (EPC); fabrication and modularization; and project management services worldwide. The company operates through three segments: Urban Solutions, Energy Solutions, and Mission Solutions. The Urban Solutions segment offers EPC and project management services to the advanced technologies and manufacturing, life sciences, mining and metals, and infrastructure industries. This segment also provides professional staffing services to the company and third-party clients with technical, professional, and craft resources on a contract or permanent placement basis, as well as maintenance services. The Energy Solutions segment offers EPC services for traditional oil and gas markets, including the production and fuels, chemicals, LNG, and power markets. This segment also provides solutions to the energy transition markets, including nuclear power and other low-carbon energy sources, asset decarbonization, carbon capture, renewable"
+ },
+ "FLS": {
+  "industry": "Specialty Industrial Machinery",
+  "sector": "Industrials",
+  "summary": "Flowserve Corporation designs, manufactures, distributes, and services industrial flow management equipment in the United States, Canada, Mexico, Europe, the Middle East, Africa, and the Asia Pacific. The company operates in two segments, Flowserve Pumps Division (FPD) and Flow Control Division (FCD). It offers custom engineered pumps, pre-configured industrial pumps, pump systems, mechanical seals, auxiliary systems, replacement parts, and related services; and manufactures gas-lubricated mechanical seals for gas pipelines and in the energy production and process markets. The company also provides equipment services, including installation, commissioning services, seal systems spare parts, repairs, advanced diagnostics, re-rate and upgrade solutions, retrofit programs, and machining and asset management solutions. In addition, it offers engineered-to-order and configured-to-order isolation valves, control valves, valve automation products and related services and equipment; and actuat"
  },
  "FLXS": {
   "industry": "Furnishings, Fixtures & Appliances",
@@ -8284,7 +8300,8 @@
  },
  "PRVA": {
   "industry": "Health Information Services",
-  "sector": "Healthcare"
+  "sector": "Healthcare",
+  "summary": "Privia Health Group, Inc. operates as a national physician-enablement company in the United States. The company collaborates with physician practices, health plans, and health systems. It also offers technology and population health tools to enhance providers' workflows; management services organization that enable providers to focus on their patients by reducing administrative work; and single-TIN medical group that facilitates negotiating power, clinical integration, and alignment of financial incentives. In addition, the company operates accountable care organization, which engages patients, reduce inappropriate utilization, and enhance coordination and patient quality metrics to drive value-based care; and network for purchasers and payers that enable providers to connect across platform to better understand the holistic needs of each patient and connect with other providers to address individual medical needs. Further, it offers clinical services, data analytics and day-to-day ope"
  },
  "PSA": {
   "industry": "REIT - Industrial",
@@ -9148,7 +9165,9 @@
   "summary": ""
  },
  "SEZL": {
-  "sector": "Financial Services"
+  "industry": "Credit Services",
+  "sector": "Financial Services",
+  "summary": "Sezzle Inc. operates as a technology-enabled payments company in the United States and Canada. The company offers Sezzle Platform that provides a payments solution for consumers that extends credit at the point-of-sale allowing consumers to purchase and receive the ordered merchandise at the time of sale while paying in installments over time; Pay-in-Four, which allows consumers to pay a fourth of the purchase price up front and then another fourth of the purchase price every two weeks thereafter over a total of six weeks; Pay-in-Full that allows consumers to pay for the full value of their order up-front through the Sezzle Platform without the extension of credit; Pay-in-five which allows eligible consumers to pay a fifth of the purchase price up front, and then another four installments every two weeks; Pay-in-Two, which allow consumer to pay half of the value of their order up-front and the second half in two weeks; and other alternative installment options. It also provides Sezzle "
  },
  "SF": {
   "sector": "Financial Services"
@@ -9783,7 +9802,9 @@
   "sector": "Financial Services"
  },
  "SYNA": {
-  "sector": "Technology"
+  "industry": "Semiconductors",
+  "sector": "Technology",
+  "summary": "Synaptics Incorporated develops, markets, and sells semiconductor products worldwide. The company provides edge AI processors, wireless connectivity, touch controllers, biometrics, voice, audio, and multimedia products for physical AI and robotics, edge AI, smart home, industrial and automotive, personal computers, and mobile applications, as well as modular development kits, open software frameworks, and optimized AI/ML toolchains. It also offers Wi-Fi, Bluetooth, Bluetooth Low Energy, Zigbee, Thread, Matter, global positioning system, global navigation satellite system, ultra-low energy solutions, human interface products, organic light-emitting diodes, multimedia SoCs, fax/modem/printer processors, video interface ICs, DisplayLink graphics, and display driver ICs (DDIC); Astra, an AI solution; and DisplayLink and DisplayPort to simplify connectivity to external displays. In addition, it provides Natural ID, a fingerprint ID product for notebook, personal computer peripherals, automo"
  },
  "SYRE": {
   "industry": "Biotechnology",
@@ -10148,6 +10169,11 @@
   "industry": "Oil & Gas Midstream",
   "sector": "Energy",
   "summary": ""
+ },
+ "TOST": {
+  "industry": "Software - Infrastructure",
+  "sector": "Technology",
+  "summary": "Toast, Inc. operates a cloud-based digital technology platform for the restaurant industry in the United States, Ireland, India, and internationally. It offers a platform of software-as-a-service for restaurant operations and point of sale, such as Toast POS; Toast IQ, a conversational artificial intelligence; vendor management; multi-location management; kitchen display system; online ordering and delivery. It offers payroll and team management; inventory and supply chain tools; xtraCHEF by toast, a set of back-office tools for restaurants, including accounts payable automation, inventory management, ingredient price tracking, and recipe costing; financial technology solutions, including integrated payment processing, and restaurant-grade hardware. The company was formerly known as Opti Systems, Inc. and changed its name to Toast, Inc. in May 2012. Toast, Inc. was incorporated in 2011 and is headquartered in Boston, Massachusetts."
  },
  "TOWN": {
   "industry": "Banks - Regional",
@@ -11197,7 +11223,8 @@
  },
  "WTS": {
   "industry": "Specialty Industrial Machinery",
-  "sector": "Industrials"
+  "sector": "Industrials",
+  "summary": "Watts Water Technologies, Inc., together with its subsidiaries, supplies products and solutions that manage and conserve the flow of fluids and energy into, through, and out of buildings in the commercial, industrial, and residential markets. The company offers residential and commercial flow control and protection products, including backflow preventers, water pressure regulators, temperature and pressure relief valves, thermostatic mixing valves, leak detection and protection products, commercial washroom solutions, hydration solutions, and emergency safety products and equipment for plumbing and hot water applications. It also provides heating, ventilation, and air conditioning and gas products comprising commercial, institutional, and industrial boilers; water heaters and heating solutions; hydronic and electric heating systems for under-floor radiant applications; custom heat and hot water solutions; hydronic pump groups for boiler manufacturers and alternative energy control pack"
  },
  "WTTR": {
   "industry": "Oil & Gas Equipment & Services",
