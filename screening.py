@@ -403,8 +403,8 @@ def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
             f'<span class="pk-sc num">{x["score"]}<small>点</small></span></div>'
             f'<div class="pk-w">{why}</div><div class="pk-px num">{html.escape(buy)}</div></li>')
     return (
-        '<section class="picks"><h2>今日の注目 <small>買い場・RS・業種・業績の自動採点（100点満点）上位'
-        f'{len(top)}</small></h2>'
+        '<section class="picks"><h2>今日の注目<span class="note">買い場・RS・業種・業績の自動採点（100点満点）上位'
+        f'{len(top)}</span></h2>'
         + (f'<p class="pk-rg {cls}">{html.escape(note)}</p>' if note else "")
         + '<ol>' + "".join(items) + '</ol>'
         '<details><summary>採点のしかた</summary><p>'
