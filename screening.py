@@ -435,9 +435,6 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     has_past = bool(past)
     prev = past[0] if has_past else None
     count = len(df)
-    tk_rs90  = set(df.loc[df["RS_Rank"] >= 90, "Ticker"].astype(str)) if count else set()
-    tk_near5 = set(df.loc[df["Pct_From_52W_High"] >= -5, "Ticker"].astype(str)) if count else set()
-    rs90, near5 = len(tk_rs90), len(tk_near5)
 
     rows = []
     for _, r in df.iterrows():
@@ -460,36 +457,10 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
         }, **_vcp_fields(r), **_rs_line_fields(r), **_fund_fields(r)))
-    n_bo   = sum(1 for x in rows if x["vs"] == vcp.BREAKOUT)
-    n_rlh  = sum(1 for x in rows if x["rlh"])
-    n_rll  = sum(1 for x in rows if x["rll"])
-    n_near = sum(1 for x in rows if x["vs"] == vcp.NEAR)
-    n_rec  = sum(1 for x in rows if x["vs"] == vcp.RECENT)
-    n_lead = sum(1 for x in rows if x["ir"] is not None and x["ir"] <= LEADER_TOP)
-
-    def tickers(pred):
-        """パネルに並べる・タップで絞り込む銘柄（RS の高い順）"""
-        hit = [x for x in rows if pred(x)]
-        return [x["t"] for x in sorted(hit, key=lambda x: -(x["rs"] if x["rs"] is not None else -1))]
-
-    top = picks.top(df.to_dict("records"), today or date.today()) if count else []
-    kpis = [(count, "通過銘柄", rh.delta_html(count, len(prev)) if has_past else "")]
-    if top:
-        kpis.append((len(top), "今日の注目（自動採点）", "", [x["t"] for x in top]))
-    if has_past:
-        tk_new = tickers(lambda x: x["new"])
-        kpis.append((len(tk_new), "新規通過（前回比）", "", tk_new))
-    kpis += [
-        (n_bo,   "本日ブレイク（VCP）", "", tickers(lambda x: x["vs"] == vcp.BREAKOUT)),
-        (n_rec,  "直近ブレイク（VCP）", "", tickers(lambda x: x["vs"] == vcp.RECENT)),
-        (n_near, "ブレイク待ち（VCP）", "", tickers(lambda x: x["vs"] == vcp.NEAR)),
-        (n_rlh,  "RS線 新高値", f'<small class="mu">うち先行 {n_rll}</small>' if n_rlh else "",
-         tickers(lambda x: x["rlh"])),
-        (n_lead, f"リーダー業種（上位{LEADER_TOP}位）", "",
-         tickers(lambda x: x["ir"] is not None and x["ir"] <= LEADER_TOP)),
-        (rs90,   "RS 90以上", "", tickers(lambda x: x["t"] in tk_rs90)),
-        (near5,  "高値から5%以内", "", tickers(lambda x: x["t"] in tk_near5)),
-    ]
+    top =picks.top(df.to_dict("records"), today or date.today()) if count else []
+    # 以前は上に数字のパネル（本日ブレイク・RS線 新高値など）を並べていたが、絞り込みボタンと同じ内容だったので
+    # ボタンに件数を付けてまとめた。通過銘柄数の前回比だけ一覧の件数の横に出す
+    cnote = f"前回比 {count - len(prev):+d}" if has_past else ""
 
     cols = [
         {"k": "t",  "label": "ティッカー", "type": "ticker"},
@@ -546,7 +517,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
     cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
-           "filters": filters, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
+           "filters": filters, "cnote": cnote, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
            "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS,
            "dates": rh.chart_dates(close_map)}
 
@@ -555,7 +526,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         title="ミネルヴィニ・トレンドテンプレート",
         run_dt=run_dt,
         mkt_date=mkt_date,
-        kpis=kpis,
+        kpis=[],
         rows=rows,
         cfg=cfg,
         market=market,

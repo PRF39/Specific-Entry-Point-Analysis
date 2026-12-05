@@ -329,9 +329,11 @@ NO_PRIORITY = {id(RESOURCE_THEMES)}
 #   医療保険の会社は医療サービス（Optum など）の説明が長い。小売は売り物（食品など）の説明が長い
 HEALTH_PLAN_THEMES = list(HEALTH_SERVICE_THEMES)
 RETAIL_THEMES = list(CONSUMER_THEMES)
+RAIL_THEMES = list(SERVICE_THEMES)
 LEAD = {
     id(HEALTH_PLAN_THEMES): {"医療保険・メディケア"},
     id(RETAIL_THEMES): {"ディスカウント・量販", "スーパー", "コンビニ・ガソリンスタンド", "家電・ゲーム販売"},
+    id(RAIL_THEMES): {"鉄道"},
 }
 
 SOFTWARE_THEMES = [("暗号資産", FINANCE_THEMES[0][1]), HARDWARE_THEMES[-1]] + SOFTWARE_THEMES
@@ -341,7 +343,7 @@ SOFTWARE_THEMES = [("暗号資産", FINANCE_THEMES[0][1]), HARDWARE_THEMES[-1]] 
 COUNT_MODE = {id(r) for r in (HARDWARE_THEMES, ENERGY_INFRA_THEMES, AERO_THEMES, FINANCE_THEMES,
                                HEALTH_SERVICE_THEMES, LEISURE_THEMES, CONSUMER_THEMES, RESOURCE_THEMES,
                                SERVICE_THEMES, INSURANCE_THEMES, REALESTATE_THEMES, HEALTH_PLAN_THEMES,
-                               RETAIL_THEMES)}
+                               RETAIL_THEMES, RAIL_THEMES)}
 
 INDUSTRY_THEMES = {
     **dict.fromkeys(["Software - Infrastructure", "Software - Application", "Information Technology Services",
@@ -364,6 +366,7 @@ INDUSTRY_THEMES = {
     **dict.fromkeys(["Medical Care Facilities", "Health Information Services",
                      "Medical Distribution", "Pharmaceutical Retailers"], HEALTH_SERVICE_THEMES),
     "Healthcare Plans": HEALTH_PLAN_THEMES,
+    "Railroads": RAIL_THEMES,
     **dict.fromkeys(["Entertainment", "Leisure", "Resorts & Casinos", "Gambling", "Lodging", "Travel Services",
                      "Broadcasting", "Publishing", "Advertising Agencies", "Telecom Services", "Personal Services",
                      "Education & Training Services", "Recreational Vehicles"], LEISURE_THEMES),
@@ -381,7 +384,7 @@ INDUSTRY_THEMES = {
                      "Building Materials", "Steel", "Gold", "Silver", "Copper", "Aluminum",
                      "Other Industrial Metals & Mining", "Other Precious Metals & Mining", "Agricultural Inputs",
                      "Lumber & Wood Production", "Paper & Paper Products"], RESOURCE_THEMES),
-    **dict.fromkeys(["Marine Shipping", "Integrated Freight & Logistics", "Trucking", "Airlines", "Railroads",
+    **dict.fromkeys(["Marine Shipping", "Integrated Freight & Logistics", "Trucking", "Airlines",
                      "Airports & Air Services", "Rental & Leasing Services", "Farm & Heavy Construction Machinery",
                      "Specialty Business Services", "Staffing & Employment Services", "Consulting Services",
                      "Security & Protection Services", "Waste Management", "Tools & Accessories",
@@ -398,7 +401,7 @@ INDUSTRY_THEMES = {
 _ALL_RULES = (SOFTWARE_THEMES, PHARMA_THEMES, DEVICE_THEMES, HARDWARE_THEMES, ENERGY_INFRA_THEMES,
               AERO_THEMES, FINANCE_THEMES, HEALTH_SERVICE_THEMES, LEISURE_THEMES, CONSUMER_THEMES,
               RESOURCE_THEMES, SERVICE_THEMES, INSURANCE_THEMES, REALESTATE_THEMES, HEALTH_PLAN_THEMES,
-              RETAIL_THEMES)
+              RETAIL_THEMES, RAIL_THEMES)
 _COMPILED = {id(rules): [(name, re.compile(rx)) for name, rx in rules] for rules in _ALL_RULES}
 
 # 冒頭の社名（"Palo Alto Networks, Inc." "Okta, Inc." など）。社名の単語でテーマが当たらないように除く

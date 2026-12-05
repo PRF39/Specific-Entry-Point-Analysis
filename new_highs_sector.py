@@ -354,7 +354,7 @@ def _industry_table(industry_df: pd.DataFrame, ind_hist: dict | None = None) -> 
 def _theme_table(theme_df: pd.DataFrame) -> str:
     return (
         '<h2>テーマ別ランキング<span class="note">業種をさらに細かく分けたもの（例: インフラ・ソフトウェア → '
-        'サイバーセキュリティ）・ 会社の事業説明のキーワードから自動で分類（ソフトウェア・製薬・バイオ・医療機器が対象）'
+        'サイバーセキュリティ）・ 会社の事業説明のキーワードから自動で分類（地方銀行・SPAC を除くほぼ全業種）'
         ' ・ 行をタップで下の銘柄を絞り込み</span></h2>'
         + _rank_table(theme_df, "Theme", str, {}, "thm", with_sector=True, top=INDUSTRY_TOP)
     )
@@ -371,11 +371,13 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
     total_at    = int((stocks_df["Pct_From_52W_High"] >= AT_HIGH_PCT).sum()) if not stocks_df.empty else 0
     num_sectors = int((sector_df["Sector"] != sector_data.UNKNOWN).sum()) if not sector_df.empty else 0
 
-    sections, _ = _sector_table(sector_df, hist)
-    if industry_df is not None:
-        sections += _industry_table(industry_df, ind_hist)
-    if theme_df is not None and not theme_df.empty:
-        sections += _theme_table(theme_df)
+    # セクター・業種・テーマのランキングはタブで切り替え（縦に 3 つ並ぶと長すぎるため）
+    sec_html, _ = _sector_table(sector_df, hist)
+    sections = rh.tabs_html("rank", [
+        ("業種", _industry_table(industry_df, ind_hist) if industry_df is not None else ""),
+        ("テーマ", _theme_table(theme_df) if theme_df is not None and not theme_df.empty else ""),
+        ("セクター", sec_html),
+    ])
     sections += rh.trend_section(hist, TREND_LOOKBACK)
 
     ranks = industry_ranks(industry_df)

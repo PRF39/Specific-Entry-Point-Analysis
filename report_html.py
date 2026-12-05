@@ -198,6 +198,20 @@ h2 .note{font-weight:400;letter-spacing:0;font-size:.7rem}
 .chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;color:var(--m);
   border:1px solid var(--b);border-radius:999px;padding:.3rem .7rem;cursor:pointer;user-select:none;background:var(--s)}
 .chip input{display:none}
+.chip .cn{color:var(--t);font-weight:700}
+.chip.zero{opacity:.45}
+.tabs{border-top:1px solid var(--b)}
+.tabbar{padding:.8rem 1rem 0}
+.tabp h2{border-top:0;padding-top:.6rem}
+.flt{flex-basis:100%}
+.flt>summary{display:inline-flex;align-items:center;gap:.2rem;font-size:.78rem;color:var(--t);cursor:pointer;
+  border:1px solid var(--b);border-radius:.45rem;padding:.35rem .7rem;background:var(--s);list-style:none}
+.flt>summary::-webkit-details-marker{display:none}
+.flt>summary::before{content:"▸";color:var(--m)}
+.flt[open]>summary::before{content:"▾"}
+.flt.on>summary{border-color:var(--p);background:rgba(167,139,250,.15)}
+.flt-b{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.flt-b select{flex:1 1 30%}
 .chip.on{color:var(--t);border-color:var(--p);background:rgba(167,139,250,.15)}
 .seg{display:inline-flex;border:1px solid var(--b);border-radius:.45rem;overflow:hidden}
 .seg button{background:var(--s);color:var(--m);border:0;padding:.4rem .7rem;font-size:.78rem;cursor:pointer}
@@ -371,7 +385,23 @@ tr.click:hover td{background:rgba(167,139,250,.08)}
 .mk-big{font-size:1.15rem;font-weight:800}
 .mk-sum{font-size:.75rem;padding:0 1rem .8rem;color:var(--t)}
 /* 地合いの判定（良好 / 注意 / 悪い） */
-#market{scroll-margin-top:90px}
+#market{scroll-margin-top:90px;border-top:1px solid var(--b);padding-top:.7rem}
+.mkd>summary{list-style:none;cursor:pointer}
+.mkd>summary::-webkit-details-marker{display:none}
+.mks{--c:var(--m);--bgc:var(--s);margin:0 1rem .7rem;border:1px solid var(--c);border-left-width:6px;border-radius:.6rem;
+  background:var(--bgc);padding:.5rem .8rem;display:flex;align-items:center;gap:.4rem .7rem;flex-wrap:wrap}
+.mks.rg-good{--c:var(--up);--bgc:rgba(34,197,94,.10)}
+.mks.rg-caution{--c:var(--y);--bgc:rgba(234,179,8,.10)}
+.mks.rg-bad{--c:var(--dn);--bgc:rgba(248,113,113,.10)}
+.mks .rg-i{font-size:1.5rem;width:auto}
+.mks-t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column}
+.mks-t b{font-size:1rem;color:var(--c)}
+.mks-d{font-size:.74rem;color:var(--t)}
+.mks-n{font-size:.72rem;color:var(--m)}
+.mks-n::after{content:" ▾ 詳しく";color:var(--m)}
+.mkd[open] .mks-n::after{content:" ▴ 閉じる"}
+.mk-note{font-size:.68rem;color:var(--m);padding:0 1rem .4rem}
+.rg>.rg-c{grid-column:1/-1}
 .rg{--c:var(--m);--bgc:var(--s);margin:0 1rem .7rem;border:1px solid var(--c);border-left-width:6px;border-radius:.6rem;
     background:var(--bgc);padding:.7rem .9rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.4rem 1.2rem;align-items:center}
 .rg-good{--c:var(--up);--bgc:rgba(34,197,94,.10)}
@@ -565,6 +595,13 @@ function szLine(r){
 var TV='https://jp.tradingview.com/chart/?symbol=';
 
 /* ── 絞り込み・並べ替え ── */
+function fpass(f,r){
+  var v=r[f.k];
+  if(f.min!=null&&(v==null?!f.nullok:v<f.min))return false;
+  if(f.max!=null&&(v==null||v>f.max))return false;
+  if(f.flag&&!v)return false;
+  return true;
+}
 function rows(){
   var q=st.q.toUpperCase();
   var out=ROWS.filter(function(r){
@@ -574,11 +611,7 @@ function rows(){
     if(st.tk&&!st.tk[r.t])return false;
     if(q&&r.t.indexOf(q)<0&&String(r.n||'').toUpperCase().indexOf(q)<0)return false;
     for(var i=0;i<CFG.filters.length;i++){
-      var f=CFG.filters[i];if(!st.f[f.id])continue;
-      var v=r[f.k];
-      if(f.min!=null&&(v==null?!f.nullok:v<f.min))return false;
-      if(f.max!=null&&(v==null||v>f.max))return false;
-      if(f.flag&&!v)return false;
+      var f=CFG.filters[i];if(st.f[f.id]&&!fpass(f,r))return false;
     }
     return true;
   });
@@ -881,7 +914,10 @@ function table(list){
 function render(){
   var list=rows(),out=$('list-body');
   $('list-count').innerHTML=(st.tk?'<button type="button" class="kclr" id="kclr" title="絞り込みを解除">✕ '+esc(st.tkl)+'</button>':'')
-    +list.length+' / '+ROWS.length+' 銘柄';
+    +list.length+' / '+ROWS.length+' 銘柄'+(CFG.cnote?'<span class="mu">・'+CFG.cnote+'</span>':'');
+  // 絞り込みの数（閉じていても分かるように）
+  var nf=(st.sec?1:0)+(st.ind?1:0)+(st.thm?1:0)+Object.keys(st.f).filter(function(k){return st.f[k];}).length;
+  $('flt-n').textContent=nf?'（'+nf+'）':'';$('flt').classList.toggle('on',nf>0);
   var kc=document.querySelectorAll('.kc.tap');
   for(var j=0;j<kc.length;j++)kc[j].classList.toggle('on',!!st.tk&&kc[j].getAttribute('data-kl')===st.tkl);
   $('sec').value=st.sec;$('ind').value=st.ind;$('thm').value=st.thm;
@@ -930,8 +966,11 @@ $('thm').innerHTML='<option value="">全テーマ</option>'+thms.map(function(s)
 if(!thms.length)$('thm').style.display='none';
 $('sort').innerHTML=CFG.sorts.map(function(s){
   return '<option value="'+s[0]+':'+s[2]+'">'+esc(s[1])+'</option>';}).join('');
+// 絞り込みボタンには該当する銘柄数を付ける（0 件は薄く）
 $('chips').innerHTML=CFG.filters.map(function(f){
-  return '<label class="chip" data-id="'+f.id+'"><input type="checkbox">'+esc(f.label)+'</label>';}).join('');
+  var n=ROWS.filter(function(r){return fpass(f,r);}).length;
+  return '<label class="chip'+(n?'':' zero')+'" data-id="'+f.id+'"><input type="checkbox">'+esc(f.label)
+    +' <b class="cn num">'+n+'</b></label>';}).join('');
 
 $('q').addEventListener('input',function(e){st.q=e.target.value.trim();st.limit=PAGE;render();});
 $('sec').addEventListener('change',function(e){st.sec=e.target.value;st.limit=PAGE;render();});
@@ -1130,10 +1169,9 @@ def regime_banner(env: dict | None) -> str:
         f'<li class="{"ok" if ok else "ng"}{" core" if core else ""}">{"✓" if ok else "✗"} {html.escape(text)}</li>'
         for text, ok, core in v["checks"]
     )
+    # 判定の見出し（アイコン・良い/悪い）は折りたたみの要約行に出すので、ここは内訳だけ
     return (
         f'<div class="rg rg-{v["level"]}">'
-        f'<div class="rg-main"><span class="rg-i" aria-hidden="true">{icon}</span>'
-        f'<div><div class="rg-t">地合い：{label}</div><div class="rg-d">{html.escape(desc)}</div></div></div>'
         f'<ul class="rg-c">{items}</ul>'
         '<p class="rg-n">判定：S&amp;P500 が200日線の下なら「悪い」。200日線の上で200日線が上向き、'
         'かつ下の3項目のうち2つ以上なら「良好」。それ以外は「注意」。'
@@ -1191,13 +1229,23 @@ def market_html(env: dict | None, prev: dict | None = None) -> str:
         f'{a200_txt}</div>'
     )
 
+    # ふだんは 1 行の要約だけ。タップで判定の内訳・指数・市場の広がりを開く
+    v = market_env.verdict(env)
+    if v:
+        icon, label, desc = REGIME_TEXT[v["level"]]
+        head = (f'<span class="rg-i" aria-hidden="true">{icon}</span>'
+                f'<span class="mks-t"><b>地合い：{label}</b><span class="mks-d">{html.escape(desc)}</span></span>')
+        lvl = v["level"]
+    else:
+        head, lvl = '<span class="mks-t"><b>地合い（市場環境）</b></span>', "none"
     return (
         '<section id="market">'
-        f'<h2>地合い（市場環境）<span class="note">米国市場 {html.escape(env.get("date", ""))} 終値 ・ '
-        '新高値・新安値は52週高値（安値）の1%以内</span></h2>'
+        f'<details class="mkd"><summary class="mks rg-{lvl}">{head}'
+        f'<span class="mks-n num">新高値 <b class="up">{nh}</b> / 新安値 <b class="dn">{nl}</b></span></summary>'
+        f'<p class="mk-note">米国市場 {html.escape(env.get("date", ""))} 終値 ・ 新高値・新安値は52週高値（安値）の1%以内</p>'
         f'{regime_banner(env)}'
         f'<div class="mk-grid">{"".join(cards)}</div>'
-        '</section>'
+        '</details></section>'
     )
 
 
@@ -1382,11 +1430,19 @@ def write_big_charts(close: dict, high: dict, low: dict, volume: dict,
 
 
 HOLD_CSS = """
-.hold{border-bottom:1px solid var(--b);padding-bottom:.7rem}
+.hold{border-top:1px solid var(--b);padding-bottom:.7rem}
 .hold h2{border-top:0}
 #hold-alert:empty{display:none}
-#hold-alert{margin:0 1rem .6rem;padding:.55rem .8rem;border-radius:.6rem;font-size:.82rem;font-weight:700;
+#hold-alert{margin:.7rem 1rem 0;padding:.55rem .8rem;border-radius:.6rem;font-size:.82rem;font-weight:700;
   background:var(--dn-bg);border:1px solid var(--dn)}
+/* 保有銘柄が 0 件のときは 1〜2 行に縮める（追加ボタンと、履歴・書き出し・株数の計算の見出しだけ） */
+.hold.h-empty{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:0 0 .7rem}
+.hold.h-empty h2{border-top:0;padding:.7rem 0 0 1rem;flex:0 0 auto}
+.hold.h-empty h2 .note,.hold.h-empty #hold-list,.hold.h-empty .sz summary span{display:none}
+.hold.h-empty .hold-tools{padding:.7rem 0 0}
+.hold.h-empty .sz{margin:0 0 0 1rem}
+.hold.h-empty .sz[open],.hold.h-empty form:not([hidden]){flex-basis:calc(100% - 2rem)}
+.hold.h-empty .sz[open] summary span{display:inline}
 #hold-alert div+div{margin-top:.2rem}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem;padding:0 1rem}
 .hc{background:var(--s);border:1px solid var(--b);border-radius:.6rem;padding:.55rem .7rem;font-size:.78rem}
@@ -1451,7 +1507,6 @@ HOLD_CSS = """
 HOLD_HTML = """
 <section class="hold" id="hold">
   <h2>保有銘柄<span class="note">この端末のブラウザだけに保存（サーバーには送らず、他の人・他の端末からは見えません）</span></h2>
-  <div id="hold-alert" role="alert"></div>
   <div id="hold-list"></div>
   <form id="hold-form" hidden autocomplete="off">
     <label>ティッカー<input name="t" required placeholder="例: SYRE" autocapitalize="characters" spellcheck="false"></label>
@@ -1561,6 +1616,7 @@ function card(h,i){
 function render(){
   var alerts={stop:[],take:[],ma:[],be:[],er:[]},out=H.map(function(h,i){var r=card(h,i);if(alerts[r[1]])alerts[r[1]].push(h.t);
     if(r[2]!=null)alerts.er.push(h.t+'（'+(r[2]===0?'今日':r[2]+'日後')+'）');return r[0];});
+  $('hold').classList.toggle('h-empty',!H.length);
   $('hold-list').innerHTML=H.length?'<div class="hgrid">'+out.join('')+'</div>'
     :'<p class="hold-empty">買った銘柄を登録すると、損切り・利確ラインに届いたときにここで知らせます（毎日 19 時ごろの更新時の判定）。</p>';
   var a=[];
@@ -1714,6 +1770,35 @@ APP_JS = """
 """
 
 
+# 見出しの地合いバッジ → 折りたたんだ地合いの欄を開く。ランキングのタブ切り替え（選んだタブは端末に保存）
+UI_JS = """
+(function(){
+  var m=document.querySelector('#market details');
+  [].forEach.call(document.querySelectorAll('a[href="#market"]'),function(a){
+    a.addEventListener('click',function(){if(m)m.open=true;});});
+  [].forEach.call(document.querySelectorAll('.tabs'),function(t){
+    var bs=t.querySelectorAll('.tabbar button'),ps=t.querySelectorAll('.tabp'),key='tab:'+t.id;
+    function show(i){for(var j=0;j<bs.length;j++){bs[j].classList.toggle('on',j===i);ps[j].hidden=j!==i;}}
+    var i0=0;try{i0=+(localStorage.getItem(key)||0);}catch(x){}
+    show(i0<bs.length?i0:0);
+    [].forEach.call(bs,function(b,i){b.addEventListener('click',function(){
+      show(i);try{localStorage.setItem(key,i);}catch(x){}});});
+  });
+})();
+"""
+
+
+def tabs_html(tab_id: str, panes: list) -> str:
+    """タブで切り替える欄。panes = [(タブ名, 中身の HTML)]。中身が空のタブは出さない"""
+    panes = [(label, body) for label, body in panes if body]
+    if not panes:
+        return ""
+    bar = "".join(f'<button type="button">{html.escape(label)}</button>' for label, _ in panes)
+    body = "".join(f'<div class="tabp">{b}</div>' for _, b in panes)
+    return (f'<section class="tabs" id="{tab_id}"><div class="tabbar"><span class="seg">{bar}</span></div>'
+            f'{body}</section>')
+
+
 def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list,
                 rows: list, cfg: dict, list_title: str, list_note: str = "",
                 before_list: str = "", footer: str = "", market: str = "", badge: str = "",
@@ -1752,20 +1837,25 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
   <nav>{nav}</nav>
 </header>
 <main>
-{HOLD_HTML if holdings else ""}
+{'<div id="hold-alert" role="alert"></div>' if holdings else ""}
 {market}
-{_kpi_html(kpis)}
+{_kpi_html(kpis) if kpis else ""}
 {before_list}
+{HOLD_HTML if holdings else ""}
 <section id="list">
   <h2>{html.escape(list_title)}<span class="note">{html.escape(list_note)}</span></h2>
   <div class="tools">
     <input type="search" id="q" placeholder="ティッカー・会社名で検索" aria-label="検索">
-    <select id="sec" aria-label="セクター"></select>
-    <select id="ind" aria-label="業種"></select>
-    <select id="thm" aria-label="テーマ"></select>
     <select id="sort" aria-label="並べ替え"></select>
-    <span id="chips" style="display:contents"></span>
     <span class="seg" id="view"><button data-v="card">カード</button><button data-v="table">表</button></span>
+    <details class="flt" id="flt"><summary>絞り込み<span id="flt-n"></span></summary>
+      <div class="flt-b">
+        <select id="sec" aria-label="セクター"></select>
+        <select id="ind" aria-label="業種"></select>
+        <select id="thm" aria-label="テーマ"></select>
+        <span id="chips" style="display:contents"></span>
+      </div>
+    </details>
     <span class="count num" id="list-count"></span>
   </div>
   <div class="legend" id="legend">
@@ -1782,6 +1872,7 @@ def render_page(*, page: str, title: str, run_dt: str, mkt_date: str, kpis: list
 <script type="application/json" id="stock-data">{data}</script>
 <script>{JS}</script>
 <script>{APP_JS}</script>
+<script>{UI_JS}</script>
 {"<script>" + HOLD_JS + "</script>" if holdings else ""}
 </body>
 </html>"""
