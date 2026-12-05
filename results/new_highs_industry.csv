@@ -1,99 +1,103 @@
 Industry,Sector,AT_High_Count,Near_High_Count,Avg_Pct_From_High,Top_Tickers
-Software - Infrastructure,Technology,19,29,-1.1,"ZS, GCT, TENB, CPAY, TLS"
-Biotechnology,Healthcare,18,31,-1.4,"TGTX, SMMT, SRZN, KYMR, KOD"
-Software - Application,Technology,14,25,-1.1,"UPBD, PCOR, FROG, PLUS, RSSS"
-Utilities - Regulated Electric,Utilities,9,17,-1.8,"XEL, OGE, EVRG, GNE, TXNM"
-Drug Manufacturers - Specialty & Generic,Healthcare,7,13,-1.3,"AMRX, KMDA, KNSA, ELAN, RDY"
-Information Technology Services,Technology,7,8,-0.2,"CACI, GDYN, TTEC, TASK, SAIC"
-Entertainment,Communication Services,6,11,-1.3,"SIRI, LLYVK, LLYVA, FWONA, LYV"
-Specialty Industrial Machinery,Industrials,5,8,-1.6,"CR, NDSN, ITT, EMR, IEX"
-Asset Management,Financial Services,4,16,-2.9,"VCTR, VPV, AMG, CET, RGT"
-Medical Devices,Healthcare,4,15,-2.1,"SGHT, LIVN, GKOS, SIBN, AXGN"
-Household & Personal Products,Consumer Defensive,4,10,-1.4,"PG, COTY, ELF, IPAR, CHD"
-Building Products & Equipment,Industrials,4,5,-0.6,"CSL, APOG, MAS, SWIM, GFF"
-Consulting Services,Industrials,4,5,-0.5,"EFTY, EGG, CRAI, FCN, BAH"
-Banks - Regional,Financial Services,3,25,-3.1,"WSBK, FMBM, HWBK, PROV, IBN"
-Insurance - Property & Casualty,Financial Services,3,18,-2.8,"PLMR, SAFT, AII, TRV, CB"
-Specialty Chemicals,Basic Materials,3,8,-1.8,"DD, APD, ECL, SHW, SCL"
-Drug Manufacturers - General,Healthcare,3,6,-2.2,"OGN, BIIB, AMGN, GILD, LLY"
-Integrated Freight & Logistics,Industrials,3,6,-1.4,"EXPD, UPS, RLGT, CYRX, ELOG"
-Aerospace & Defense,Industrials,3,5,-0.7,"SWBI, NPK, RGR, POWW, HEI"
-Railroads,Industrials,3,5,-1.7,"CSX, CNI, WAB, UNP, NSC"
-Restaurants,Consumer Cyclical,3,5,-2.0,"WEN, DRI, SBUX, CNNE, DIN"
-Scientific & Technical Instruments,Technology,3,5,-1.0,"VNT, FTV, ITRI, TDY, MLAB"
-Specialty Business Services,Industrials,3,5,-1.6,"PC, TRNS, ABM, ARMK, CTAS"
-Utilities - Regulated Water,Utilities,3,5,-1.0,"AWK, WTRG, AWR, MSEX, CWT"
-Beverages - Non-Alcoholic,Consumer Defensive,3,4,-1.0,"FIZZ, CCEP, COKE, KO"
-REIT - Healthcare Facilities,Real Estate,3,4,-1.1,"AHR, WELL, SBRA, HR"
-REIT - Hotel & Motel,Real Estate,3,4,-0.7,"XHR, DRH, PK, HST"
-Diagnostics & Research,Healthcare,2,12,-2.3,"WAT, ADPT, LH, A, ICLR"
-Rental & Leasing Services,Industrials,2,6,-1.8,"AER, R, GATX, URI, VSTS"
-Engineering & Construction,Industrials,2,5,-2.0,"MAGH, EXPO, APG, TPC, J"
-Industrial Distribution,Industrials,2,5,-1.9,"TLIH, GIC, FERG, FAST, GWW"
-Insurance Brokers,Financial Services,2,5,-1.2,"CRVL, BWIN, AJG, WTW, MRSH"
-Apparel Manufacturing,Consumer Cyclical,2,4,-1.8,"PVH, JXG, RL, LEVI"
-Health Information Services,Healthcare,2,4,-2.4,"CARL, NRC, PRVA, HNGE"
-Marine Shipping,Industrials,2,4,-1.9,"ZIM, HMR, USEA, PANL"
-Discount Stores,Consumer Defensive,2,3,-1.5,"COST, TGT, DLTR"
-Internet Content & Information,Communication Services,2,3,-1.9,"BMBL, SPOT, ATHM"
-Leisure,Consumer Cyclical,2,3,-1.2,"LTH, AOUT, ESCA"
-Lodging,Consumer Cyclical,2,3,-1.3,"CHH, MAR, HLT"
-REIT - Industrial,Real Estate,2,3,-1.0,"SMA, EXR, PSA"
-Semiconductors,Technology,2,3,-1.7,"GUER, SLAB, PXLW"
-Electronic Components,Technology,2,2,0.0,"RAL, OST"
-Electronic Gaming & Multimedia,Communication Services,2,2,0.0,"GCL, FIRY"
-Security & Protection Services,Industrials,2,2,-0.1,"ALLE, ADT"
-Oil & Gas Midstream,Energy,1,8,-3.3,"PBA, LNG, KNTK, KMI, TRGP"
-Medical Care Facilities,Healthcare,1,6,-2.7,"GRDN, CON, SGRY, HCSG, ACHC"
-Advertising Agencies,Communication Services,1,4,-2.4,"OMC, PERI, STGW, MGNI"
-"Furnishings, Fixtures & Appliances",Consumer Cyclical,1,4,-2.8,"SN, ATER, HNI, MHK"
-Medical Instruments & Supplies,Healthcare,1,4,-2.2,"AZTA, TFX, BDX, ATR"
-Packaged Foods,Consumer Defensive,1,4,-1.9,"UCFI, JVA, SJM, MICC"
-Electrical Equipment & Parts,Industrials,1,3,-2.3,"ULBI, HAYW, ENR"
-Travel Services,Consumer Cyclical,1,3,-2.5,"LIND, RCL, ABNB"
-Airlines,Industrials,1,2,-1.6,"ULCC, CPA"
-Capital Markets,Financial Services,1,2,-0.8,"TW, TOP"
+Software - Infrastructure,Technology,21,30,-1.2,"S, FLYW, NET, DBX, OSPN"
+Software - Application,Technology,20,25,-0.6,"FROG, NATL, DOCU, CVLT, ROP"
+Biotechnology,Healthcare,17,30,-1.4,"PLX, KRSA, ICCC, OBIO, VCEL"
+Drug Manufacturers - Specialty & Generic,Healthcare,9,15,-1.2,"TAK, PRGO, KNSA, KMDA, ETON"
+Entertainment,Communication Services,9,13,-1.2,"FWONA, LLYVK, LYV, LLYVA, RSVR"
+Utilities - Regulated Electric,Utilities,8,16,-1.8,"OGE, DUK, ED, WEC, TXNM"
+Information Technology Services,Technology,8,10,-0.8,"CDW, EXLS, III, GDYN, TTEC"
+Medical Devices,Healthcare,7,16,-1.2,"LIVN, GKOS, HAE, EW, SGHT"
+Diagnostics & Research,Healthcare,6,12,-1.5,"LH, ICLR, DGX, WAT, A"
+Banks - Regional,Financial Services,5,27,-3.0,"HWBK, IBN, WSBK, TCBS, FMBM"
+Insurance - Property & Casualty,Financial Services,5,19,-2.2,"PLMR, SAFT, AII, TRV, CB"
+Consulting Services,Industrials,5,5,0.0,"CRAI, EFTY, BAH, FCN, EGG"
+Rental & Leasing Services,Industrials,4,7,-1.6,"VAI, VSTS, R, AER, GATX"
+Integrated Freight & Logistics,Industrials,4,6,-1.3,"RLGT, UPS, ELOG, EXPD, CYRX"
+Building Products & Equipment,Industrials,4,5,-0.4,"MAS, SWIM, CSL, GFF, APOG"
+Medical Care Facilities,Healthcare,3,11,-1.9,"GRDN, CON, PACS, LFST, ACHC"
+Restaurants,Consumer Cyclical,3,7,-1.8,"WEN, SBUX, DRI, DIN, CBRL"
+Specialty Industrial Machinery,Industrials,3,7,-1.7,"CR, NDSN, ITT, IEX, EMR"
+Medical Instruments & Supplies,Healthcare,3,6,-1.5,"TFX, ATRC, AZTA, BDX, ATR"
+Beverages - Non-Alcoholic,Consumer Defensive,3,5,-1.6,"COKE, CCEP, FIZZ, KO, PRMB"
+Insurance Brokers,Financial Services,3,5,-0.9,"AJG, CRVL, BWIN, WTW, MRSH"
+REIT - Healthcare Facilities,Real Estate,3,5,-1.2,"AHR, WELL, SBRA, HR, OHI"
+Utilities - Regulated Water,Utilities,3,5,-0.7,"AWK, WTRG, AWR, MSEX, CWT"
+Internet Content & Information,Communication Services,3,4,-1.4,"BMBL, SPOT, ZIP, CARS"
+REIT - Hotel & Motel,Real Estate,3,4,-0.3,"PK, DRH, XHR, HST"
+Security & Protection Services,Industrials,3,3,-0.4,"ADT, ALLE, CIX"
+Asset Management,Financial Services,2,15,-3.1,"AMG, VPV, RGT, CET, VCTR"
+Household & Personal Products,Consumer Defensive,2,9,-1.7,"PG, CHD, IPAR, ELF, COTY"
+Drug Manufacturers - General,Healthcare,2,8,-2.2,"OGN, AMGN, LLY, GILD, BIIB"
+Oil & Gas Midstream,Energy,2,8,-2.3,"PBA, TRGP, KNTK, LNG, KMI"
+Specialty Chemicals,Basic Materials,2,8,-1.8,"DD, ECL, APD, AVNT, SHW"
+Aerospace & Defense,Industrials,2,6,-2.0,"RGR, SWBI, HEI, NPK, POWW"
+Specialty Business Services,Industrials,2,6,-2.0,"PC, ABM, TRNS, CTAS, ARMK"
+Engineering & Construction,Industrials,2,5,-1.9,"MAGH, EXPO, J, TPC, APG"
+Health Information Services,Healthcare,2,5,-2.6,"CARL, NRC, HNGE, BTSG, PRVA"
+Packaged Foods,Consumer Defensive,2,4,-1.4,"SJM, UCFI, MICC, NOMD"
+Telecom Services,Communication Services,2,4,-2.6,"ATEX, GSAT, VZ, LILA"
+Conglomerates,Industrials,2,3,-2.1,"MMM, GHC, HHS"
+Discount Stores,Consumer Defensive,2,3,-0.4,"TGT, COST, DLTR"
+REIT - Industrial,Real Estate,2,3,-0.5,"SMA, EXR, PSA"
+Electronic Components,Technology,2,2,-0.2,"OST, RAL"
+Semiconductors,Technology,2,2,-0.2,"GUER, SLAB"
+Tools & Accessories,Industrials,2,2,-0.2,"EML, TTC"
+Railroads,Industrials,1,5,-1.9,"CNI, CSX, WAB, UNP, NSC"
+Scientific & Technical Instruments,Technology,1,5,-1.7,"FTV, VNT, TDY, ITRI, MLAB"
+Advertising Agencies,Communication Services,1,4,-1.9,"OMC, MGNI, PERI, STGW"
+Apparel Manufacturing,Consumer Cyclical,1,4,-2.6,"JXG, PVH, RL, FIGS"
+"Furnishings, Fixtures & Appliances",Consumer Cyclical,1,4,-1.7,"SN, HNI, ATER, MHK"
+Industrial Distribution,Industrials,1,4,-1.5,"GIC, GWW, FAST, FERG"
+Lodging,Consumer Cyclical,1,4,-2.4,"CHH, MAR, HLT, H"
+Medical Distribution,Healthcare,1,4,-2.7,"COSM, MCK, COR, CAH"
+Airlines,Industrials,1,2,-1.4,"ULCC, CPA"
+Capital Markets,Financial Services,1,2,-2.6,"TW, TOP"
+Electrical Equipment & Parts,Industrials,1,2,-1.0,"ULBI, HAYW"
+Electronic Gaming & Multimedia,Communication Services,1,2,-0.6,"FIRY, GCL"
+Electronics & Computer Distribution,Technology,1,2,-2.3,"CLMB, NSIT"
 Food Distribution,Consumer Defensive,1,2,-2.2,"USFD, PFGC"
-Footwear & Accessories,Consumer Cyclical,1,2,-1.6,"CROX, WWW"
-Telecom Services,Communication Services,1,2,-1.0,"GSAT, ATEX"
-Tools & Accessories,Industrials,1,2,-1.0,"EML, TTC"
+Leisure,Consumer Cyclical,1,2,-2.1,"LTH, ESCA"
+Marine Shipping,Industrials,1,2,-1.4,"ZIM, PANL"
+Residential Construction,Consumer Cyclical,1,2,-1.0,"SKY, CVCO"
+Specialty Retail,Consumer Cyclical,1,2,-2.6,"BBY, ULTA"
+Travel Services,Consumer Cyclical,1,2,-2.0,"LIND, RCL"
 Beverages - Wineries & Distilleries,Consumer Defensive,1,1,0.0,DEO
 Communication Equipment,Technology,1,1,0.0,MSI
-Credit Services,Financial Services,1,1,-0.9,MA
-Education & Training Services,Consumer Defensive,1,1,0.0,GNS
-Electronics & Computer Distribution,Technology,1,1,0.0,CLMB
-Farm & Heavy Construction Machinery,Industrials,1,1,0.0,MTW
-Farm Products,Consumer Defensive,1,1,-0.6,AFRI
-Healthcare Plans,Healthcare,1,1,-1.0,PGNY
-Pollution & Treatment Controls,Industrials,1,1,-0.5,VLTO
-Trucking,Industrials,1,1,0.0,RXO
-Utilities - Independent Power Producers,Utilities,1,1,0.0,TAC
-Financial Data & Stock Exchanges,Financial Services,0,5,-1.9,"NDAQ, CBOE, CME, ICE, MSCI"
-Insurance - Life,Financial Services,0,4,-4.1,"MET, AFL, PRU, CNO"
-Utilities - Regulated Gas,Utilities,0,4,-4.0,"OGS, CPK, SWX, NWN"
-Waste Management,Industrials,0,4,-2.8,"WM, NVRI, RSG, AWX"
-Conglomerates,Industrials,0,3,-2.7,"MMM, GHC, HHS"
-Medical Distribution,Healthcare,0,3,-4.0,"COSM, MCK, COR"
-Packaging & Containers,Consumer Cyclical,0,3,-3.0,"BALL, REYN, AVY"
-Auto & Truck Dealerships,Consumer Cyclical,0,2,-3.4,"PAG, VVV"
-Auto Parts,Consumer Cyclical,0,2,-2.9,"ALSN, SMP"
-Broadcasting,Communication Services,0,2,-3.8,"GTN, SBGI"
-Consumer Electronics,Technology,0,2,-3.0,"SONO, AAPL"
-Insurance - Reinsurance,Financial Services,0,2,-4.2,"RGA, EG"
-REIT - Retail,Real Estate,0,2,-2.3,"SPG, KIM"
-REIT - Specialty,Real Estate,0,2,-3.2,"EPR, OUT"
-Residential Construction,Consumer Cyclical,0,2,-2.7,"CVCO, SKY"
-Utilities - Diversified,Utilities,0,2,-3.0,"UTL, AVA"
-Beverages - Brewers,Consumer Defensive,0,1,-3.4,FMX
-Business Equipment & Supplies,Industrials,0,1,-2.7,ACCO
-Computer Hardware,Technology,0,1,-1.1,CRCT
-Confectioners,Consumer Defensive,0,1,-2.0,MDLZ
-Department Stores,Consumer Cyclical,0,1,-2.3,KSS
-Financial Conglomerates,Financial Services,0,1,-4.7,VOYA
-Oil & Gas E&P,Energy,0,1,-3.5,CRT
-Oil & Gas Refining & Marketing,Energy,0,1,-2.9,SGU
-Real Estate - Development,Real Estate,0,1,-1.6,SKYH
-Real Estate Services,Real Estate,0,1,-2.7,IHS
-Recreational Vehicles,Consumer Cyclical,0,1,-4.8,HOG
-Resorts & Casinos,Consumer Cyclical,0,1,-3.8,CZR
-Specialty Retail,Consumer Cyclical,0,1,-1.7,BBY
+Computer Hardware,Technology,1,1,0.0,CRCT
+Credit Services,Financial Services,1,1,-0.7,MA
+Farm & Heavy Construction Machinery,Industrials,1,1,-0.2,MTW
+Healthcare Plans,Healthcare,1,1,0.0,PGNY
+Pollution & Treatment Controls,Industrials,1,1,0.0,VLTO
+Trucking,Industrials,1,1,-0.2,RXO
+Financial Data & Stock Exchanges,Financial Services,0,6,-1.8,"CME, CBOE, NDAQ, MSCI, ICE"
+Insurance - Life,Financial Services,0,4,-4.0,"MET, AFL, PRU, CNO"
+Packaging & Containers,Consumer Cyclical,0,4,-3.0,"BALL, REYN, AVY, PKG"
+REIT - Specialty,Real Estate,0,4,-3.4,"EPR, OUT, AMT, LAMR"
+Utilities - Regulated Gas,Utilities,0,4,-3.6,"CPK, OGS, NWN, SWX"
+Waste Management,Industrials,0,4,-1.8,"NVRI, WM, RSG, AWX"
+REIT - Retail,Real Estate,0,3,-2.9,"SPG, KIM, BRX"
+Auto & Truck Dealerships,Consumer Cyclical,0,2,-3.0,"VVV, PAG"
+Auto Parts,Consumer Cyclical,0,2,-2.0,"SMP, ALSN"
+Consumer Electronics,Technology,0,2,-3.5,"SONO, AAPL"
+Footwear & Accessories,Consumer Cyclical,0,2,-3.2,"CROX, WWW"
+Insurance - Reinsurance,Financial Services,0,2,-3.8,"RGA, EG"
+Resorts & Casinos,Consumer Cyclical,0,2,-3.8,"CZR, CPHC"
+Steel,Basic Materials,0,2,-2.6,"NUE, RS"
+Utilities - Diversified,Utilities,0,2,-2.8,"UTL, AVA"
+Apparel Retail,Consumer Cyclical,0,1,-3.8,ANF
+Auto Manufacturers,Consumer Cyclical,0,1,-4.7,HMC
+Beverages - Brewers,Consumer Defensive,0,1,-2.6,FMX
+Broadcasting,Communication Services,0,1,-3.4,GTN
+Business Equipment & Supplies,Industrials,0,1,-3.2,ACCO
+Confectioners,Consumer Defensive,0,1,-1.9,MDLZ
+Department Stores,Consumer Cyclical,0,1,-3.6,KSS
+Farm Products,Consumer Defensive,0,1,-1.5,AFRI
+Insurance - Diversified,Financial Services,0,1,-5.0,ACGL
+Oil & Gas E&P,Energy,0,1,-3.7,CRT
+Oil & Gas Refining & Marketing,Energy,0,1,-3.2,SGU
+REIT - Office,Real Estate,0,1,-4.4,PDM
+Real Estate - Development,Real Estate,0,1,-2.1,SKYH
+Real Estate Services,Real Estate,0,1,-3.3,IHS
+Recreational Vehicles,Consumer Cyclical,0,1,-2.8,HOG
+Staffing & Employment Services,Industrials,0,1,-4.1,NSP
+Utilities - Independent Power Producers,Utilities,0,1,-1.9,TAC
