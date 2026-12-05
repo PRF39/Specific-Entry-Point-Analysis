@@ -181,6 +181,28 @@ def main():
         ("Biotechnology", "Spyre Therapeutics, Inc. develops therapeutics for inflammatory bowel disease.",
          "免疫・炎症"),
         ("Medical Devices", "Glaukos Corporation develops therapies for glaucoma and retinal disease.", "眼科"),
+        # 半導体・電機・航空防衛・金融（キーワードの回数で選ぶ。原子力は 1 回、暗号資産・量子は 2 回で優先）
+        ("Aerospace & Defense", "Lockheed Martin Corporation, a security and aerospace company, provides defense "
+         "systems, missiles and fire control for the military.", "防衛"),
+        ("Utilities - Independent Power Producers", "Talen Energy Corporation operates power plants and data "
+         "center infrastructure, including the Susquehanna nuclear plant.", "原子力・ウラン"),
+        ("Capital Markets", "Interactive Brokers Group, Inc. operates an automated brokerage and online trading "
+         "platform for stocks, options and crypto.", "オンライン証券・取引"),
+        ("Computer Hardware", "Western Digital Corporation makes data storage devices, hard disk drives and storage "
+         "platforms. It collaborates on quantum computing research.", "メモリ・ストレージ"),
+        ("Electrical Equipment & Parts", "Vertiv Holdings Co provides critical digital infrastructure, thermal "
+         "management and liquid cooling for data centers.", "データセンター電力・冷却"),
+        # 消費・医療サービス・不動産など（小売は店の形、医療保険は保険を先に選ぶ）
+        ("Discount Stores", "Costco Wholesale Corporation operates membership warehouses. It offers dry groceries, "
+         "candies, frozen foods, fresh foods and consumer electronics.", "ディスカウント・量販"),
+        ("Healthcare Plans", "UnitedHealth Group Incorporated operates health care services through Optum: care "
+         "delivery, physicians, pharmacy; and UnitedHealthcare health benefit plans.", "医療保険・メディケア"),
+        ("REIT - Healthcare Facilities", "Welltower Inc. focuses on rental housing for aging seniors and older "
+         "adults, at the intersection of housing and hospitality.", "医療・高齢者施設"),
+        ("Specialty Chemicals", "Linde plc is an industrial gases company. It offers oxygen, nitrogen, argon and "
+         "hydrogen.", "産業ガス"),
+        ("Residential Construction", "Cavco Industries, Inc. produces manufactured homes, modular homes and park "
+         "model RVs.", "住宅・リフォーム"),
         ("Banks - Regional", "First Bank provides cybersecurity training.", ""),     # 対象外の業種
         ("Biotechnology", "", ""),                                                     # 説明が未取得
     ]
@@ -339,6 +361,18 @@ def main():
     ph = screening.picks_html([dict(s1, t="A"), dict(s2, t="B")], {"A": "Alpha"}, "caution")
     ok &= check("今日の注目の HTML", "Alpha" in ph and "$101.00" in ph and "$105.00 を上抜けたら" in ph
                 and "1銘柄まで" in ph and screening.picks_html([], {}) == "")
+
+    # 23. 事業説明が空の銘柄は取り直す（取れなかった銘柄は 14 日おき）
+    t0 = date(2026, 12, 5)
+    nf = [sector_data._needs_fetch(e, t0) for e in (
+        {"sector": "Technology", "industry": "Software - Infrastructure", "summary": "Palo Alto Networks ..."},
+        {"sector": "Technology", "industry": "Software - Infrastructure", "summary": ""},
+        {"sector": "Technology", "industry": "Software - Infrastructure", "summary": "", "checked": "2026-12-01"},
+        {"sector": "Technology", "industry": "Software - Infrastructure", "summary": "", "checked": "2026-11-01"},
+        {"sector": "Technology"},
+        {"sector": None, "checked": "2026-12-01"},
+        None)]
+    ok &= check("事業説明が空なら取り直す", nf == [0, 1, 0, 1, 1, 0, 2], str(nf))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

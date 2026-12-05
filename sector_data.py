@@ -72,13 +72,18 @@ def _needs_fetch(entry: dict | None, today: date) -> int:
     """取得の優先度。0 = 不要, 1 = 業種か事業説明が欠けている, 2 = 未取得/期限切れ"""
     if entry is None:
         return 2
-    if entry.get("sector"):
-        return 0 if "industry" in entry and "summary" in entry else 1
     try:
         checked = date.fromisoformat(entry.get("checked", ""))
     except ValueError:
-        return 2
-    return 2 if today - checked >= timedelta(days=NEGATIVE_TTL) else 0
+        checked = None
+    expired = checked is None or today - checked >= timedelta(days=NEGATIVE_TTL)
+    if entry.get("sector"):
+        if entry.get("industry") and entry.get("summary"):
+            return 0
+        # 業種か事業説明が欠けている（テーマが付かない）。取れなかった銘柄は NEGATIVE_TTL 日おきに取り直す
+        # （以前は空の事業説明でも「取得済み」とみなし、PANW などのテーマが付かないままになっていた）
+        return 1 if expired else 0
+    return 2 if expired else 0
 
 
 def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH,
@@ -122,12 +127,16 @@ def fetch_sectors(tickers: list, cache: dict, max_fetch: int = MAX_FETCH,
         streak = 0
         sector = info.get("sector")
         if sector:
-            cache[ticker] = {"sector": sector, "industry": info.get("industry") or "",
-                             "summary": (info.get("longBusinessSummary") or "")[:SUMMARY_CHARS]}
+            e = {"sector": sector, "industry": info.get("industry") or "",
+                 "summary": (info.get("longBusinessSummary") or "")[:SUMMARY_CHARS]}
+            if not (e["industry"] and e["summary"]):
+                e["checked"] = today.isoformat()     # 欠けている分は NEGATIVE_TTL 日後に取り直す
+            cache[ticker] = e
             ok += 1
         elif cache.get(ticker, {}).get("sector"):
-            # 旧キャッシュのセクターは残す（業種・事業説明が取れなかった）。毎回取り直さないよう印を付ける
+            # 旧キャッシュのセクターは残す（業種・事業説明が取れなかった）。毎日取り直さないよう確認日を付ける
             cache[ticker].setdefault("summary", "")
+            cache[ticker]["checked"] = today.isoformat()
         elif info.get("quoteType") or info.get("symbol"):
             # 応答はあるがセクター情報が無い（SPAC・新規上場など）→ しばらく再確認しない
             cache[ticker] = {"sector": None, "checked": today.isoformat()}
