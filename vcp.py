@@ -262,3 +262,44 @@ def sort_key(status: int, pivot_pct: float | None, n_ok: int) -> float | None:
     if pivot_pct is None:
         return None
     return status * 1000 + n_ok * 100 - min(abs(pivot_pct), 99)
+
+
+# ── 何回目のベースか（ステージ 2 の上昇が始まってから）─────────────────────
+# ミネルヴィニ・オニールは 1〜2 回目のベースを重く見る（3 回目は注意、4 回目以降は失敗しやすい）。
+# 終値だけで機械的に数える:
+#   始点 … 最後に「200 日線を下回り、200 日線も下向き」だった日（ステージ 1・4 の終わり）。無ければデータの最安値の日
+#   ベース … 高値から BASE_MIN_DEPTH% 以上下げ、BASE_MIN_DAYS 日以上たってから、その高値を終値で上抜けたもの
+#   前のベースの安値を割り込んだベースは 1 回目に数え直す（オニールの数え方）
+BASE_MIN_DEPTH    = 8.0    # ベースとみなす下げ幅（高値から %、終値）
+BASE_MIN_DAYS     = 25     # ベースとみなす期間（高値から上抜けまで 5 週間以上）
+BASE_FORM_DAYS    = 10     # 今が高値から 2 週間以上たっていれば「次のベースを形成中」として数える
+MA_LONG           = 200
+
+
+def base_count(close: pd.Series) -> int | None:
+    """今のベース（形成中なら形成中のベース、高値更新中なら直前に上抜けたベース）が何回目か。
+    ステージ 2 の最初の上昇の途中（まだベースが無い）なら 0。データが足りなければ None"""
+    c = close.dropna().to_numpy(dtype="float64")
+    n = len(c)
+    if n < MA_LONG + 30:
+        return None
+    ma = pd.Series(c).rolling(MA_LONG).mean().to_numpy()
+    start = int(np.argmin(c))
+    for i in range(n - 1, MA_LONG + 20 - 1, -1):
+        if c[i] < ma[i] and ma[i] <= ma[i - 20]:
+            start = max(start, i)
+            break
+    count, prev_low = 0, None
+    pk, pk_i, low = c[start], start, c[start]
+    for i in range(start + 1, n):
+        if c[i] > pk:
+            if (1 - low / pk) * 100 >= BASE_MIN_DEPTH and i - pk_i >= BASE_MIN_DAYS:
+                count = 1 if prev_low is not None and low < prev_low else count + 1
+                prev_low = low
+            pk, pk_i, low = c[i], i, c[i]
+        else:
+            low = min(low, c[i])
+    # 今、高値の下でもみ合っていれば、それは次のベース
+    if c[-1] < pk and ((1 - low / pk) * 100 >= BASE_MIN_DEPTH or n - 1 - pk_i >= BASE_FORM_DAYS):
+        return 1 if prev_low is not None and low < prev_low else count + 1
+    return count

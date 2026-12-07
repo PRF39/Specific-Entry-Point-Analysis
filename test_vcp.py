@@ -224,7 +224,7 @@ def main():
         {"AAA": pd.Series([100.0, 98.0, 102.9], index=idx), "BBB": pd.Series([0.5], index=idx[:1])},
         {"AAA": pd.Series([101.0, 99.0, 104.0], index=idx)}, {})
     ok &= check("保有銘柄用の株価", pp["date"] == "2026-11-27" and list(pp["p"]) == ["AAA"]
-                and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0, None], str(pp))
+                and pp["p"]["AAA"] == [102.9, 104.0, 102.9, 5.0, None, None, None, None], str(pp))
 
     # 14. 決算日: 取り直す条件・次の決算日の選び方・今後の決算日の一覧
     from datetime import date as _date
@@ -373,6 +373,59 @@ def main():
         {"sector": None, "checked": "2026-12-01"},
         None)]
     ok &= check("事業説明が空なら取り直す", nf == [0, 1, 0, 1, 1, 0, 2], str(nf))
+
+    # 24. 売りのサイン用の株価: 20日線・出来高の 50 日平均比・15 日の上昇率
+    idx = pd.bdate_range("2026-06-01", periods=60)
+    cs = pd.Series(np.r_[np.full(44, 100.0), np.linspace(100, 130, 16)], index=idx)
+    vs = pd.Series(np.r_[np.full(59, 1000.0), [2000.0]], index=idx)
+    q = report_html.prices_payload({"A": cs}, {}, {}, volume={"A": vs})["p"]["A"]
+    ok &= check("売りのサイン用の株価", q[5] == round(float(cs.iloc[-20:].mean()), 2) and q[6] == 200 and q[7] == 30.0,
+                str(q))
+
+    # 25. 何回目のベースか（下げ 8% 以上・5 週間以上のもみ合いを上抜けるたびに 1 回。前のベースの安値割れで数え直し）
+    def ser(pts):
+        v = _path(pts)
+        return pd.Series(v, index=pd.bdate_range("2024-01-01", periods=len(v)))
+    down = [(0, 30), (250, 50)]                          # ステージ 2 の上昇（押しなし）
+    run1 = [(30, 70), (10, 63), (30, 69), (10, 80)]      # 1 回目: 70 → 63（−10%）→ 40 日後に上抜け
+    run2 = [(20, 72), (30, 79), (10, 90)]                # 2 回目: 80 → 72（−10%）→ 上抜け
+    bc = [vcp.base_count(ser(down + run1)), vcp.base_count(ser(down + run1 + run2)),
+          vcp.base_count(ser(down + run1 + run2 + [(15, 80)])),          # 3 回目を形成中
+          vcp.base_count(ser(down + run1 + [(20, 60), (30, 79), (10, 90)])),   # 前のベースの安値（63）割れ → 1 回目
+          vcp.base_count(ser([(0, 100), (100, 99)]))]                    # データ不足
+    ok &= check("ベースの回数", bc == [1, 2, 3, 1, None], str(bc))
+
+    # 26. 今日の注目の答え合わせ: 上抜け待ち・買えず・損切り・利確・保有中
+    c = np.array([95.0, 96, 97, 101, 102, 103, 104, 105])
+    lt = picks.live_trade
+    got = [lt(c, c + 1, c - 1, 0, 120.0)["state"],                      # 待っている途中
+           lt(c, c + 1, c - 1, 0, 90.0)["state"],                       # 選んだ日に +5% 超
+           lt(c, c + 1, c - 1, 0, 100.0),                               # 上抜けて保有中
+           lt(np.array([100.0, 101, 90]), np.array([100.0, 101, 91]), np.array([100.0, 100, 89]), 0, 100.0)["state"],
+           lt(np.array([100.0, 110, 121]), np.array([100.0, 111, 125]), np.array([100.0, 109, 118]), 0, 100.0)["state"]]
+    ok &= check("答え合わせの売買", got == ["wait", "skip", {"state": "open", "result": 5.0, "entry": 100.0},
+                                            "stop", "target"], str(got))
+    import os
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        idx = pd.bdate_range("2026-11-02", periods=30)
+        row = {"Ticker": "A", "Price": 100.0, "RS_Rank": 96, "Fund_Grade": "A", "Industry_Rank": 3,
+               "High_3M": 100.0, "High_3M_Pct": 0.0, "Range_10D_Pct": 5.0, "Volume_Pct": 150, "Pick_Score": 70}
+        pd.DataFrame([row, dict(row, Ticker="B", Pick_Score=40, RS_Rank=85)]).to_csv(
+            os.path.join(td, f"screening_{idx[5]:%Y%m%d}.csv"), index=False)
+        pd.DataFrame([dict(row, Ticker="C")]).to_csv(os.path.join(td, f"screening_{idx[29]:%Y%m%d}.csv"), index=False)
+        ca = pd.Series(np.r_[np.full(6, 100.0), np.linspace(101, 110, 24)], index=idx)
+        cb = pd.Series(np.r_[np.full(6, 100.0), np.full(24, 90.0)], index=idx)
+        tr = picks.track({"A": ca, "B": cb}, {}, {}, before=f"{idx[29]:%Y%m%d}", results_dir=td)
+        stt = {g: picks.track_stats(v) for g, v in tr["groups"].items()}
+        ok &= check("答え合わせの集計", len(tr["days"]) == 1 and [x["t"] for x in tr["days"][0]["picks"]] == ["A", "B"]
+                    and stt["top"]["n"] == 2 and stt["hi"]["n"] == 1 and stt["hi"]["avg"] == 10.0
+                    and stt["top"]["avg"] == 1.25 and stt["top"]["win"] == 50, str(stt))
+        th = screening.track_html(tr)
+        ok &= check("答え合わせの HTML", "保有中 +10.0%" in th and "損切り -7.5%" in th
+                    and screening.track_html(None) == "", th[:300])
+    ph = screening.picks_html([dict(s2, t="B", score=40)], {})
+    ok &= check("目安未満", 'class="pk-lo"' in ph and 'class="pk-lo"' not in screening.picks_html([dict(s1, t="A")], {}))
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

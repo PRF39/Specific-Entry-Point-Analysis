@@ -35,7 +35,7 @@ def main():
                    theme_rank=new_highs_sector.theme_ranks(theme_df))
 
     # 保有銘柄（ブラウザに保存）の損切り・利確判定に使う、全銘柄の直近の株価
-    rh.write_prices(md.close, md.high, md.low, earnings.upcoming(earnings.load_cache()))
+    rh.write_prices(md.close, md.high, md.low, earnings.upcoming(earnings.load_cache()), volume=md.volume)
     rh.write_charts(md.close)
     rh.write_big_charts(md.close, md.high, md.low, md.volume)   # ミニチャートをタップしたときの拡大チャート
 

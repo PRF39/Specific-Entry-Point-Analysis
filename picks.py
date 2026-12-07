@@ -11,6 +11,8 @@
 対象外: 買い場から遠い・+5% を超えて伸びている・ブレイク失敗・決算まで 14 日以内・業績 ✕
 """
 
+import glob
+import os
 from datetime import date
 
 import pandas as pd
@@ -19,6 +21,7 @@ TOP_N        = 5
 EARN_DAYS    = 14     # 決算までこの日数以内は対象外（決算をまたいで新規に買わない）
 CHASE_MAX    = 5.0    # ピボット（3 か月高値）から +5% を超えたら追いかけない
 STOP_PCT     = 7.5    # 損切りの目安（買う価格から −%）
+PICK_MIN     = 55     # これ未満は「目安未満」（10 年の検証で 55 点未満は候補全体と同じ程度の成績: PF 1.11〜1.12、55 点以上は 1.27）
 
 # 3 か月高値（ピボットの代わり）: 直前 3 日を除いた直近 63 営業日の最高値
 HIGH_DAYS    = 63
@@ -155,3 +158,126 @@ def top(rows: list[dict], today: date, n: int = TOP_N) -> list[dict]:
             out.append(dict(s, t=str(r["Ticker"]), rs=_f(r.get("RS_Rank")) or 0))
     out.sort(key=lambda x: (-x["score"], -x["rs"]))
     return out[:n]
+
+
+# ── 今日の注目の答え合わせ（実際に出した上位の、その後）─────────────────────
+# 過去の screening_YYYYMMDD.csv の Pick_Score（その日の採点）から、その日の上位を選び直し、
+# 10 年の検証（backtest_picks.py）と同じ買い方・売り方で、その後の株価に当てはめる:
+#   ピボットを上抜けたら買う（10 営業日待つ。+5% を超えたら買わない）→ −7.5% で損切り、+20% で利確、どちらも無ければ 60 営業日後
+TRACK_FILES = 90      # 何日分の結果をさかのぼるか
+WAIT_DAYS   = 10
+HOLD_DAYS   = 60
+TARGET_PCT  = 20.0
+REPICK_DAYS = 20      # 同じ銘柄は 20 営業日のあいだ数え直さない（検証と同じ）
+
+
+def live_trade(c, h, l, i: int, pivot: float) -> dict:
+    """i 日目（選んだ日）からの売買。state: wait（上抜け待ち）/ skip（買えず）/ open（保有中）/ stop / target / time"""
+    n = len(c)
+    lim = pivot * (1 + CHASE_MAX / 100)
+    j, px = None, None
+    if c[i] >= pivot:
+        if c[i] > lim:
+            return {"state": "skip"}
+        j, px = i, float(c[i])
+    else:
+        for k in range(i + 1, min(i + WAIT_DAYS, n - 1) + 1):
+            if h[k] > pivot:
+                px = max(pivot, float(l[k]))
+                if px > lim:
+                    return {"state": "skip"}
+                j = k
+                break
+        if j is None:
+            return {"state": "wait" if n - 1 < i + WAIT_DAYS else "skip"}
+    stop, target = px * (1 - STOP_PCT / 100), px * (1 + TARGET_PCT / 100)
+    for k in range(j + 1, min(j + HOLD_DAYS, n - 1) + 1):
+        if l[k] <= stop:
+            return {"state": "stop", "result": -STOP_PCT, "entry": px}
+        if h[k] >= target:
+            return {"state": "target", "result": TARGET_PCT, "entry": px}
+    if n - 1 >= j + HOLD_DAYS:
+        return {"state": "time", "result": round(float(c[j + HOLD_DAYS] / px - 1) * 100, 2), "entry": px}
+    return {"state": "open", "result": round(float(c[-1] / px - 1) * 100, 2), "entry": px}
+
+
+def _arrays(t, close: dict, high: dict, low: dict):
+    c = close.get(t)
+    if c is None or len(c) < 2:
+        return None
+    c = c.dropna()
+    h = (high.get(t) if high.get(t) is not None else c).reindex(c.index).fillna(c)
+    lw = (low.get(t) if low.get(t) is not None else c).reindex(c.index).fillna(c)
+    return c.index, c.to_numpy("float64"), h.to_numpy("float64"), lw.to_numpy("float64")
+
+
+def track(close: dict, high: dict, low: dict, before: str, results_dir: str = "results",
+          files: int = TRACK_FILES, n: int = TOP_N) -> dict:
+    """before（YYYYMMDD、今日）より前の結果の答え合わせ。
+    返り値 {"days": [{"date", "picks": [{"t", "score", "pivot", "state", "result"}]}]（新しい順）,
+            "groups": {"top": [結果…], "hi": [55 点以上], "all": [採点された候補すべて]}}"""
+    paths = sorted(glob.glob(os.path.join(results_dir, "screening_[0-9]*.csv")))
+    paths = [p for p in paths if os.path.basename(p)[10:18].isdigit() and os.path.basename(p)[10:18] < before]
+    paths = paths[-files:]
+    cache: dict = {}
+    last: dict = {"top": {}, "hi": {}, "all": {}}    # 銘柄 → 最後に数えた結果ファイルの番号（選び直しを数えない）
+    days, groups = [], {"top": [], "hi": [], "all": []}
+    for fi, p in enumerate(paths):
+        try:
+            df = pd.read_csv(p)
+        except (OSError, ValueError):
+            continue
+        if "Pick_Score" not in df.columns:
+            continue
+        d = os.path.basename(p)[10:18]
+        day = date(int(d[:4]), int(d[4:6]), int(d[6:]))
+        ts = pd.Timestamp(day)
+        rows = [r for r in df.to_dict("records") if pd.notna(r.get("Pick_Score"))]
+        rows.sort(key=lambda r: (-float(r["Pick_Score"]), -(_f(r.get("RS_Rank")) or 0)))
+        top_t = {str(r["Ticker"]) for r in rows[:n]}
+        shown = []
+        for r in rows:
+            t = str(r["Ticker"])
+            s = score(r, day)
+            if not s or not s.get("pivot"):
+                continue
+            if t not in cache:
+                cache[t] = _arrays(t, close, high, low)
+            a = cache[t]
+            if a is None:
+                continue
+            idx, c, h, lw = a
+            i = idx.get_indexer([ts])[0]
+            if i < 0:
+                continue
+            res = live_trade(c, h, lw, int(i), float(s["pivot"]))
+            res = dict(res, t=t, score=int(r["Pick_Score"]), pivot=s["pivot"])
+            for g, on in (("top", t in top_t), ("hi", r["Pick_Score"] >= PICK_MIN), ("all", True)):
+                if not on:
+                    continue
+                if fi - last[g].get(t, -10**6) < REPICK_DAYS:
+                    continue
+                last[g][t] = fi
+                groups[g].append(res)
+            if t in top_t:
+                shown.append(res)
+        if shown:
+            days.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "picks": shown})
+    days.reverse()
+    return {"days": days, "groups": groups}
+
+
+def track_stats(res: list[dict]) -> dict:
+    """件数・買えた数・決着した数・勝率・平均損益（保有中は今日の終値で評価）・PF"""
+    bought = [x for x in res if "result" in x]
+    win = [x["result"] for x in bought if x["result"] > 0]
+    loss = [-x["result"] for x in bought if x["result"] <= 0]
+    return {
+        "n": len(res),
+        "bought": len(bought),
+        "open": sum(1 for x in bought if x["state"] == "open"),
+        "wait": sum(1 for x in res if x["state"] == "wait"),
+        "win": round(len(win) / len(bought) * 100) if bought else None,
+        "avg": round(sum(x["result"] for x in bought) / len(bought), 2) if bought else None,
+        "pf": round(sum(win) / sum(loss), 2) if loss and sum(loss) > 0 else None,
+    }

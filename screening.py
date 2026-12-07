@@ -400,7 +400,9 @@ def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
             f'<li><div class="pk-h"><span class="pk-n num">{i}</span>'
             f'<a class="pk-t" href="https://jp.tradingview.com/chart/?symbol={t}" target="_blank" rel="noopener">{t}</a>'
             f'<span class="pk-nm">{html.escape(names.get(x["t"], ""))}</span>'
-            f'<span class="pk-sc num">{x["score"]}<small>点</small></span></div>'
+            + (f'<span class="pk-lo" title="{picks.PICK_MIN}点未満。10年の検証では候補全体と同じ程度の成績">目安未満</span>'
+               if x["score"] < picks.PICK_MIN else "")
+            + f'<span class="pk-sc num{" lo" if x["score"] < picks.PICK_MIN else ""}">{x["score"]}<small>点</small></span></div>'
             f'<div class="pk-w">{why}</div><div class="pk-px num">{html.escape(buy)}</div></li>')
     return (
         '<section class="picks"><h2>今日の注目<span class="note">買い場・RS・業種・業績の自動採点（100点満点）上位'
@@ -412,6 +414,7 @@ def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
         'RS 15点（95以上 15／90以上 10／85以上 5）・RS線 10点（先行 10／新高値 5）・'
         '業種 15点（新高値の業種ランキング10位以内 15／20位以内 8）・業績 30点（◎ 30／○ 15）。<br>'
         f'対象外：決算まで{picks.EARN_DAYS}日以内・業績✕・ピボット（3か月高値）から+{picks.CHASE_MAX:g}%超・ブレイク失敗。<br>'
+        f'{picks.PICK_MIN}点未満は「目安未満」：10年の検証で、{picks.PICK_MIN}点以上は PF 1.27、未満は 1.11〜1.12（候補全体 1.13）。<br>'
         '業績 ◎＝EPS（調整後）の前年同期比 +25%以上で前の期より加速、かつ売上 +15%以上 ／ ○＝どちらか一方 ／ '
         '△＝どちらも満たさない ／ ✕＝EPSか売上が前年割れ。<br>'
         '自動の目安です。買う前に週足・日足のチャートと出来高（50日平均以上）を確認してください。</p></details>'
@@ -419,11 +422,65 @@ def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
     )
 
 
+TRACK_STATE = {"wait": "上抜け待ち", "skip": "買えず", "open": "保有中", "stop": "損切り", "target": "利確", "time": "60日"}
+TRACK_SHOW_DAYS = 10   # 銘柄ごとの結果を出す日数（新しい順）
+
+
+def _trk_chip(x: dict) -> str:
+    st, r = x["state"], x.get("result")
+    if r is None:
+        cls, txt = "mu", TRACK_STATE[st]
+    else:
+        cls = "up" if r > 0 else "dn" if r < 0 else "mu"
+        txt = f"{TRACK_STATE[st]} {r:+.1f}%"
+    tip = f'{x["score"]}点・ピボット ${x["pivot"]:,.2f}'
+    return (f'<span class="tk-c" title="{html.escape(tip)}"><b>{html.escape(x["t"])}</b>'
+            f'<span class="num {cls}">{html.escape(txt)}</span></span>')
+
+
+def track_html(trk: dict | None) -> str:
+    """今日の注目の答え合わせ（picks.track の結果）。まだ記録が無ければ出さない"""
+    if not trk or not trk.get("days"):
+        return ""
+    g = trk["groups"]
+    rows = []
+    for key, label in (("top", f"上位{picks.TOP_N}"), ("hi", f"{picks.PICK_MIN}点以上"), ("all", "候補全体")):
+        s = picks.track_stats(g.get(key, []))
+        if not s["n"]:
+            continue
+        avg = "—" if s["avg"] is None else f'<b class="{"up" if s["avg"] > 0 else "dn"}">{s["avg"]:+.2f}%</b>'
+        op = f'<small>（保有中 {s["open"]}）</small>' if s["open"] else ""
+        rows.append(
+            f'<tr><th>{label}</th><td class="r num">{s["n"]}</td><td class="r num">{s["bought"]}{op}</td>'
+            f'<td class="r num">{"—" if s["win"] is None else str(s["win"]) + "%"}</td>'
+            f'<td class="r num">{avg}</td><td class="r num">{"—" if s["pf"] is None else s["pf"]}</td></tr>')
+    st_top = picks.track_stats(g.get("top", []))
+    head = (f'：{len(trk["days"])}日分・上位{picks.TOP_N}の平均 '
+            + ("—" if st_top["avg"] is None else f'{st_top["avg"]:+.2f}%'))
+    days = "".join(
+        f'<tr><td class="num">{int(d["date"][5:7])}/{int(d["date"][8:])}</td>'
+        f'<td><div class="tk-cs">{"".join(_trk_chip(x) for x in d["picks"])}</div></td></tr>'
+        for d in trk["days"][:TRACK_SHOW_DAYS])
+    return (
+        '<section class="trk"><details><summary>今日の注目のその後（答え合わせ）'
+        f'<span class="mu">{html.escape(head)}</span></summary>'
+        '<p class="mu">これまでに出した上位を、10年の検証と同じルールで当てはめた結果：ピボットを上抜けたら買う'
+        f'（{picks.WAIT_DAYS}営業日待つ・+{picks.CHASE_MAX:g}%超は買わない）→ −{picks.STOP_PCT:g}% で損切り、'
+        f'+{picks.TARGET_PCT:g}% で利確、どちらも無ければ{picks.HOLD_DAYS}営業日後に売る。保有中は今日の終値で評価。'
+        f'同じ銘柄は{picks.REPICK_DAYS}営業日のあいだ数え直さない。件数が少ないうちは参考程度に。</p>'
+        '<div class="hs-wrap"><table class="tk-s"><thead><tr><th></th><th class="r">件数</th><th class="r">買えた</th>'
+        '<th class="r">勝率</th><th class="r">平均損益</th><th class="r">PF</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div>'
+        f'<table class="tk-d"><tbody>{days}</tbody></table>'
+        '</details></section>'
+    )
+
+
 def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
                   prev: set | None = None, mkt_date: str = "",
                   past: list[set] | None = None, market: str = "", badge: str = "",
                   fx: float | None = None, regime: str | None = None,
-                  today: date | None = None) -> str:
+                  today: date | None = None, track: dict | None = None) -> str:
     """
     GitHub Pages 用のダークテーマ HTML。
     カード表示（ミニチャート付き）と表表示を切り替えられる。
@@ -456,6 +513,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "sk":  pass_streak(t, past) if has_past else None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
+            "bc":  int(r["Base_Count"]) if pd.notna(r.get("Base_Count")) and r.get("Base_Count") else None,
         }, **_vcp_fields(r), **_rs_line_fields(r), **_fund_fields(r)))
     top =picks.top(df.to_dict("records"), today or date.today()) if count else []
     # 以前は上に数字のパネル（本日ブレイク・RS線 新高値など）を並べていたが、絞り込みボタンと同じ内容だったので
@@ -480,6 +538,8 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "bw", "label": "ベース",   "type": "weeks", "num": True, "hm": True},
         {"k": "dy", "label": "出来高 5日/50日", "type": "pct0", "num": True, "hm": True},
         {"k": "cn", "label": "VCP条件",  "type": "checks", "num": True, "hm": True},
+        # ステージ 2 の上昇が始まってから何回目のベースか（1〜2 回目が有利、4 回目以降は失敗しやすい）
+        {"k": "bc", "label": "ベース回数", "short": "ベース", "type": "basen", "num": True, "asc": True},
         {"k": "ek", "label": "決算まで", "type": "earn", "num": True, "asc": True},
         # 業績（EPS・売上の前年同期比）と今日の注目の点数
         {"k": "fg", "label": "業績", "type": "fund", "num": True},
@@ -495,6 +555,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         ["ir", "業種が強い順（新高値の業種順位）", "asc"],
         ["tr", "テーマが強い順（新高値のテーマ順位）", "asc"],
         ["ek", "決算が近い順", "asc"],
+        ["bc", "ベースの回数が少ない順", "asc"],
         ["rs", "RSランク順", "desc"], ["h", "高値に近い順", "desc"],
         ["d", "前日比 上昇順", "desc"], ["d", "前日比 下落順", "asc"],
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
@@ -510,15 +571,16 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"id": "fund", "k": "fg", "min": 2, "label": "業績 ◎○"},
         {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
+        {"id": "bc2",  "k": "bc", "max": 2, "label": "1〜2回目のベース"},
     ]
     if has_past:
         cols.insert(6, {"k": "sk", "label": "連続通過", "type": "streak", "num": True, "hm": True})
         sorts[2:2] = [["sk", "連続通過日数 長い順", "desc"], ["sk", "連続通過日数 短い順", "asc"]]
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
-    cfg = {"cols": cols, "card": ["rs", "h"], "sorts": sorts, "sort": "vk", "dir": "desc",
+    cfg = {"cols": cols, "card": ["rs", "h", "bc"], "sorts": sorts, "sort": "vk", "dir": "desc",
            "filters": filters, "cnote": cnote, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
-           "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS,
+           "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS, "regime": regime,
            "dates": rh.chart_dates(close_map)}
 
     return rh.render_page(
@@ -532,7 +594,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         market=market,
         badge=badge,
         before_list=picks_html(top, {str(t): rh.clean_company(n) for t, n in zip(df["Ticker"], df["Company"])}
-                               if count else {}, regime) + VCP_NOTE,
+                               if count else {}, regime) + track_html(track) + VCP_NOTE,
         holdings=True,
         list_title="トレンドテンプレート通過銘柄",
         list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
@@ -599,6 +661,10 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         row.update(vcp_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
         row.update(rs_line(close, bench))
         row.update(picks.setup_columns(close, md.high.get(sym), md.low.get(sym), volume_map.get(sym)))
+        try:
+            row["Base_Count"] = vcp.base_count(close)
+        except Exception as exc:   # 1 銘柄の失敗で全体を止めない
+            log.warning(f"ベースの回数の判定に失敗: {exc}")
         results.append(row)
     log.info(f"流動性フィルタで除外: {illiquid} 銘柄（株価 ${MIN_PRICE:.0f} 未満 または 出来高不足）")
     n_vcp = sum(1 for r in results if r.get("VCP_Status") in ("breakout", "recent_breakout", "near_pivot"))
@@ -653,7 +719,7 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
         "Pct_From_52W_High", "MA50", "MA150", "MA200",
         "52W_High", "52W_Low", "Sector", "Industry", "Avg_Volume_50",
         *VCP_COLUMNS, *RS_LINE_COLUMNS, "Industry_Rank", "Theme", "Theme_Rank", "Earnings_Date",
-        *picks.SETUP_COLUMNS, *fundamentals.FUND_COLUMNS, "Pick_Score",
+        *picks.SETUP_COLUMNS, *fundamentals.FUND_COLUMNS, "Pick_Score", "Base_Count",
     ]
     df = (
         pd.DataFrame(results, columns=cols)
@@ -676,10 +742,17 @@ def main(md=None, env: dict | None = None, date_str: str | None = None,
     df.to_csv("results/latest.csv", index=False)
     log.info(f"CSV 保存: {csv_path}")
 
+    # 今日の注目の答え合わせ（過去の結果ファイルの上位が、その後どうなったか）
+    try:
+        trk = picks.track(close_map, md.high, md.low, before=date_str)
+    except Exception as exc:
+        log.warning(f"今日の注目の答え合わせに失敗: {exc}")
+        trk = None
+
     html = generate_html(df, run_dt, close_map=close_map, mkt_date=mkt_date, past=past,
                          market=rh.market_html(env, market_env.previous(env)),
                          badge=rh.market_badge(env), fx=getattr(md, "usdjpy", None),
-                         regime=(market_env.verdict(env) or {}).get("level"))
+                         regime=(market_env.verdict(env) or {}).get("level"), track=trk)
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
     log.info("HTML レポート保存: docs/index.html")
