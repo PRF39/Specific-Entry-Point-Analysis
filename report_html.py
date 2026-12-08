@@ -620,13 +620,15 @@ function erLine(r){
 var SZ={cap:null,risk:1,max:25,sl:7.5,fx:null};
 try{var z0=JSON.parse(localStorage.getItem('sizing')||'null');if(z0)for(var k0 in SZ)if(z0[k0]!=null)SZ[k0]=z0[k0];}catch(e){}
 function fxr(){return SZ.fx>0?SZ.fx:(CFG.fx||null);}
+// 自分の調子が不調なら 1 回のリスクを下げる（判定は保有銘柄の欄のスクリプトが売買の履歴から行う）
+function fmul(){var f=window.SITE_FORM;return f&&f.mul>0?f.mul:1;}
 function sizing(){
-  var f=fxr();
+  var f=fxr(),rk=SZ.risk*fmul();
   ROWS.forEach(function(r){r.sz=null;r.szi=null;
     if(!(SZ.cap>0)||!f||!(r.p>0)||!(SZ.sl>0))return;
     // VCP のピボットの手前なら「ピボットで買う」、それ以外は現在値で買う想定
     var atPv=r.vs>0&&r.pv>0&&r.p<r.pv,e=atPv?r.pv:r.p,stop=e*(1-SZ.sl/100),usd=SZ.cap/f;
-    var n=Math.max(0,Math.floor(Math.min(usd*SZ.risk/100/(e-stop),usd*SZ.max/100/e)));
+    var n=Math.max(0,Math.floor(Math.min(usd*rk/100/(e-stop),usd*SZ.max/100/e)));
     r.sz=n;r.szi={e:e,pv:atPv,stop:stop,pct:n*e/usd*100,loss:n*(e-stop)*f};
   });
 }
@@ -639,7 +641,7 @@ function szLine(r){
   if(!r.sz)return '<div class="c-sz mu">株数の目安：資金が足りません</div>';
   return '<div class="c-sz num" title="'+(z.pv?'ピボット':'現在値')+'で買い、−'+SZ.sl+'%で損切りした場合の損失 約'
     +Math.round(z.loss).toLocaleString('ja-JP')+'円">目安 <b>'+r.sz+'株</b>（'+(z.pv?'ピボット':'現在値')+' '+fmt('price',z.e)
-    +'・資金の'+Math.round(z.pct)+'%）損切り '+fmt('price',z.stop)+'</div>';
+    +'・資金の'+Math.round(z.pct)+'%）損切り '+fmt('price',z.stop)+(fmul()<1?' <span class="dn">不調のため半分</span>':'')+'</div>';
 }
 var TV='https://jp.tradingview.com/chart/?symbol=';
 
@@ -1048,7 +1050,8 @@ $('list-body').addEventListener('click',function(e){
   render();});
 /* 株数の計算の設定（保有銘柄の欄の下）*/
 var szf=$('sz-form');
-function szSum(){var t=SZ.cap>0?'：'+(SZ.cap/10000).toLocaleString('ja-JP')+'万円・損失上限'+SZ.risk+'%・1銘柄'+SZ.max+'%まで・損切り−'+SZ.sl+'%'
+function szSum(){var t=SZ.cap>0?'：'+(SZ.cap/10000).toLocaleString('ja-JP')+'万円・損失上限'+SZ.risk+'%'
+  +(fmul()<1?'（不調のため今は'+(+(SZ.risk*fmul()).toFixed(2))+'%）':'')+'・1銘柄'+SZ.max+'%まで・損切り−'+SZ.sl+'%'
   +'・ドル円 '+(fxr()||'—')+(SZ.fx>0?'':'（自動）'):'：未設定（資金を入れるとカードに株数の目安が出ます）';$('sz-sum').textContent=t;}
 if(szf){
   ['cap','risk','max','sl','fx'].forEach(function(k){szf.elements[k].value=SZ[k]!=null?SZ[k]:'';});
@@ -1061,6 +1064,7 @@ if(szf){
     sizing();szSum();$('sz').open=false;render();
     try{window.dispatchEvent(new Event('sizing-changed'));}catch(x){}});
 }
+window.addEventListener('form-changed',function(){sizing();if(szf)szSum();render();});
 /* 上の数字のパネル（本日ブレイクなど）のタップ → その銘柄だけに絞り込み。もう一度タップで解除 */
 function kpiPick(el){
   var l=el.getAttribute('data-kl');
@@ -1343,6 +1347,8 @@ HOLD_SL, HOLD_TP = 0.075, 0.20   # 空欄のときの損切り -7.5% / 利確 +2
 HOLD_BE_R = 2       # 含み益が損切り幅（買値 − 損切り）の 2 倍になったら「損切りを買値へ上げる」
 HOLD_HV = 150       # 売りのサイン「大商いの下げ」: 下げた日の出来高が 50 日平均の 150% 以上
 HOLD_CLIMAX = 25    # 売りのサイン「急騰」: 15 営業日で +25% 以上（クライマックスの可能性。一部利確を検討）
+# 自分の調子（never get bold when running cold）: 続けて 3 回負け、または直近 5 回で 4 回負けたら「不調」→ 1 回のリスクを半分に
+FORM_STREAK, FORM_IN5, FORM_MUL = 3, 4, 0.5
 EARNINGS_WARN_DAYS = 14   # 決算までこの日数以内なら警告
 PRICES_FILE = "prices.json"
 
@@ -1736,12 +1742,43 @@ function render(){
   if(alerts.cl.length)a.push('<div style="color:var(--y)">↑ 急騰（一部利確を検討）：'+esc(alerts.cl.join('、'))+'</div>');
   if(alerts.be.length)a.push('<div style="color:var(--y)">↑ 含み益が損切り幅の'+BE_R+'倍（損切りを買値へ）：'+esc(alerts.be.join('、'))+'</div>');
   if(alerts.er.length)a.push('<div style="color:var(--y)">📅 決算が近い：'+esc(alerts.er.join('、'))+'</div>');
+  var F=form();formPub(F);
+  if(F.lv==='cold')a.unshift('<div class="dn">❄ 自分の調子が不調（'+esc(formWhy(F))+'）：新規は控えて現金を厚めに。再開は1回のリスクを半分に（株数の目安は半分で計算）</div>');
   var wa=watch_();
-  if(wa.length)a.unshift('<div class="up">🔔 ピボット超え（監視リスト）：'+esc(wa.join('、'))+'</div>');
+  if(wa.length)a.unshift('<div class="up">🔔 ピボット超え（監視リスト）'+(F.lv==='cold'?'※不調中・株数は半分':'')+'：'+esc(wa.join('、'))+'</div>');
   $('hold-alert').innerHTML=a.join('');
   pf();
   $('hold-date').textContent=H.length&&P&&P.date?'株価は '+P.date+' の終値（高値・安値でライン到達を判定）':'';
   history_();
+}
+/* ── 自分の調子（ミネルヴィニ「never get bold when running cold」）──
+   直近の売買から判定。不調なら 1 回のリスクを半分にし、新規を控えるよう知らせる。
+   不調: 続けて 3 回以上負け、または直近 5 回で 4 回以上負け。好調: 直近 10 回（5 回以上）で勝率 50% 以上・損益の合計がプラス・直近は勝ち */
+var FORM={streak:__FST__,in5:__FIN5__,mul:__FMUL__},FLV=null;
+function form(){
+  var r=T.filter(function(x){return x.sp>0&&x.bp>0;}).map(function(x,i){return {pl:(x.sp/x.bp-1)*100,d:x.sd||'',i:i};});
+  r.sort(function(a,b){return b.d.localeCompare(a.d)||b.i-a.i;});  // 新しい順
+  var f={lv:'na',n:r.length,mul:1,k:0};
+  if(r.length<3)return f;
+  while(f.k<r.length&&r[f.k].pl<=0)f.k++;  // 直近から続けて負けた回数
+  var r10=r.slice(0,10),l5=r.slice(0,5).filter(function(x){return x.pl<=0;}).length;
+  f.n10=r10.length;f.w10=r10.filter(function(x){return x.pl>0;}).length;f.l5=l5;
+  f.s10=r10.reduce(function(s,x){return s+x.pl;},0);
+  if(f.k>=FORM.streak||(r.length>=5&&l5>=FORM.in5)){f.lv='cold';f.mul=FORM.mul;}
+  else if(f.n10>=5&&f.w10*2>=f.n10&&f.s10>0&&f.k===0)f.lv='hot';
+  else f.lv='mid';
+  return f;
+}
+function formTxt(f){
+  return f.lv==='cold'?'不調':f.lv==='hot'?'好調':f.lv==='mid'?'普通':'判定なし';
+}
+function formWhy(f){
+  if(f.lv==='na')return '売買が3回たまると判定します';
+  return '直近'+f.n10+'回で'+f.w10+'勝'+(f.n10-f.w10)+'敗'+(f.k?'・'+f.k+'回続けて負け':'');
+}
+function formPub(f){  // 一覧のカードの株数の目安（別のスクリプト）にも反映する
+  window.SITE_FORM={lv:f.lv,mul:f.mul};
+  if(FLV!==f.lv){FLV=f.lv;try{window.dispatchEvent(new Event('form-changed'));}catch(x){}}
 }
 /* ── 資金全体のリスクと、地合いに合わせた投入の目安（ミネルヴィニの段階的な投入）── */
 var EXPO={good:[100,'◎良好','〜100%（勝てているときだけ段階的に増やす）'],caution:[50,'△注意','〜50%（新規は少なめに）'],
@@ -1765,6 +1802,9 @@ function pf(){
   }
   if(ex)x.push('<span>地合い '+ex[1]+' → 投入の目安 <b>'+ex[2]+'</b>'
     +(cu&&n&&inv/cu.usd*100>ex[0]+0.5?' <b class="dn">目安を超えています</b>':'')+'</span>');
+  var F=form();
+  if(F.lv!=='na')x.push('<span title="'+esc(formWhy(F))+'">自分の調子 <b class="'+(F.lv==='cold'?'dn':F.lv==='hot'?'up':'')+'">'+formTxt(F)+'</b>'
+    +(F.lv==='cold'?'<small>（新規は控える・リスク半分）</small>':F.lv==='hot'&&ex&&ex[0]>=100?'<small>（段階的に増やしてよい）</small>':'')+'</span>');
   if(miss)x.push('<span class="mu">株数未入力・株価なしの '+miss+' 件は含めず</span>');
   el.innerHTML=x.length?'<div class="pf num">'+x.join('')+'</div>':'';
 }
@@ -1789,7 +1829,7 @@ function wstate(w,q){
 function wcard(w,i){
   var q=P&&P.p?P.p[w.t]:null,s=wstate(w,q),z=szGet(),cu=capUsd(z);
   var e=q&&q[0]>w.pv?q[0]:w.pv,sl=w.sl>0?w.sl:e*(1-(z.sl>0?z.sl:SL*100)/100),n=null;
-  if(cu&&e>sl)n=Math.max(0,Math.floor(Math.min(cu.usd*(z.risk>0?z.risk:1)/100/(e-sl),cu.usd*(z.max>0?z.max:25)/100/e)));
+  if(cu&&e>sl)n=Math.max(0,Math.floor(Math.min(cu.usd*(z.risk>0?z.risk:1)*form().mul/100/(e-sl),cu.usd*(z.max>0?z.max:25)/100/e)));
   var ed=P&&P.e?P.e[w.t]:null,ek=ed?daysTo(ed):null;
   return '<div class="hc wc st-'+s[0]+'"><div class="hc-top"><a class="c-tk" href="'+TV+encodeURIComponent(w.t)
     +'" target="_blank" rel="noopener">'+esc(w.t)+'</a><span class="hs st-'+s[0]+'">'+esc(s[1])+'</span>'
@@ -1877,7 +1917,10 @@ function analysis(rows,w,l,aw,al){
   var hd=function(a){var d=a.map(function(x){return days(x.r.bd,x.r.sd);}).filter(function(v){return v!=null;});
     return d.length?Math.round(d.reduce(function(s,v){return s+v;},0)/d.length):null;};
   var dw=hd(w),dl=hd(l),mx=l.length?Math.min.apply(null,l.map(function(x){return x.pl;})):null;
-  var cur=szGet().sl>0?szGet().sl:SL*100,p=[];
+  var cur=szGet().sl>0?szGet().sl:SL*100,p=[],F=form();
+  if(F.lv!=='na')p.push('自分の調子：<b class="'+(F.lv==='cold'?'dn':F.lv==='hot'?'up':'')+'">'+formTxt(F)+'</b>（'+esc(formWhy(F))+'）'
+    +(F.lv==='cold'?'。<span class="dn">新規は控え、再開は1回のリスクを半分に。勝ちが戻ってから元の大きさへ。</span>'
+      :F.lv==='hot'?'。勝てているときだけ、段階的に大きくしてよい。':''));
   var x='<div class="hs-sum num"><span>期待値 <b class="'+cls(ex)+'">'+pct(ex)+'</b>／回</span>'
     +(dw!=null||dl!=null?'<span>平均の保有 勝ち <b>'+(dw!=null?dw+'日':'—')+'</b>・負け <b>'+(dl!=null?dl+'日':'—')+'</b></span>':'')
     +(mx!=null?'<span>最大の負け <b class="dn">'+pct(mx)+'</b></span>':'')+'</div>';
@@ -1898,7 +1941,7 @@ function analysis(rows,w,l,aw,al){
 $('hist-body').addEventListener('click',function(e){
   var b=e.target.closest('button[data-hd]');if(!b)return;var i=+b.getAttribute('data-hd'),r=T[i];
   if(!confirm(r.t+'（'+md(r.sd)+' 売り）の記録を削除しますか？'))return;
-  var n=T.slice();n.splice(i,1);if(storeT(n)){T=n;history_();}
+  var n=T.slice();n.splice(i,1);if(storeT(n)){T=n;render();}  // 自分の調子も判定し直す
 });
 var sellI=-1;
 function nyToday(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});}catch(e){return '';}}
@@ -1992,6 +2035,7 @@ render();
 })();
 """.replace("__SL__", str(HOLD_SL)).replace("__EW__", str(EARNINGS_WARN_DAYS)).replace("__TP__", str(HOLD_TP)).replace("__BER__", str(HOLD_BE_R)) \
    .replace("__HV__", str(HOLD_HV)).replace("__CLX__", str(HOLD_CLIMAX)) \
+   .replace("__FST__", str(FORM_STREAK)).replace("__FIN5__", str(FORM_IN5)).replace("__FMUL__", str(FORM_MUL)) \
    .replace("__PRICES__", PRICES_FILE).replace("__CHARTS__", CHARTS_DIR)
 
 JS = JS.replace("__HSL__", str(HOLD_SL)).replace("__HTP__", str(HOLD_TP)).replace("__OHLC__", OHLC_DIR)
