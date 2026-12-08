@@ -1250,6 +1250,11 @@
   "sector": "Financial Services",
   "summary": "BayCom Corp operates as the bank holding company for United Business Bank that provides various financial services to small and mid-sized businesses, service professionals, and individuals. The company provides demand, savings, money market, and time deposit accounts. It also offers commercial and multifamily real estate loans, including owner-occupied and investor real estate loans; commercial and industrial loans, such as equipment loans and working capital lines of credit; small business administration loans; construction and land loans; agriculture-related loans; and consumer loans comprising installment loans, unsecured and secured personal lines of credit, and overdraft protection. In addition, the company provides online and mobile banking, automated teller machine, remote deposit capture, night depository, courier, and direct deposit services; treasury management services that includes balance reporting, transfers between accounts, wire transfer initiation, automated clearing h"
  },
+ "BCO": {
+  "industry": "Security & Protection Services",
+  "sector": "Industrials",
+  "summary": "The Brink's Company provides cash and valuables management, digital retail solutions (DRS), and automated teller machines (ATM) managed services in North America, Latin America, Europe, and internationally. The company offers cash-in-transit services, such as armored vehicle transportation of cash and coin; cash replenishment and treasury management of automated teller machines; international transportation, pick-up, packaging, customs clearance, secure vault storage, and inventory management of high-value commodities and goods; and counting, sorting, wrapping, check imaging, cashier balancing, counterfeit detection, account consolidation, and electronic reporting cash management services. It also provides vaulting services, including CIT services, cash management, vaulting, and electronic reporting technologies for banks; guarding, commercial security, and payment services; devices, software, analytics, and services for cash management needs, as well as services under the Complete and"
+ },
  "BCPC": {
   "industry": "Specialty Chemicals",
   "sector": "Basic Materials",
@@ -2772,6 +2777,11 @@
   "industry": "Oil & Gas E&P",
   "sector": "Energy",
   "summary": "Cross Timbers Royalty Trust operates as an express trust in the United States. It holds 90% net profits interests in certain producing and nonproducing royalty and overriding royalty interest properties in Texas, Oklahoma, and New Mexico; and 75% net profits working interest in four properties in Texas and three properties in Oklahoma. Cross Timbers Royalty Trust was founded in 1991 and is headquartered in Dallas, Texas."
+ },
+ "CRTO": {
+  "industry": "Advertising Agencies",
+  "sector": "Communication Services",
+  "summary": "Criteo S.A., a technology company, provides platform to connects the commerce ecosystem for brands, agencies, retailers, and media owners to drive measurable business outcomes in North and South America, Europe, the Middle East, Africa, and the Asia-Pacific. It operates in two segments, Retail Media and Performance Media. The Retail Media segment connects brands to shoppers at the digital point of sale through personalized ads that appear on retailer websites and across the open internet. The Performance Media segment encompasses commerce activation, monetization, and services that enable advertisers to reach and convert consumers across channels. It also offers Commerce Max, a suite of retail media demand-side tools that allow brands, agencies, and retailers to plan and buy media across retailer and open internet inventory with closed-loop, product-level measurement, and return-on-ad-spend optimization; Commerce Growth, a solution for continuous customer acquisition and retention for "
  },
  "CRVL": {
   "industry": "Insurance Brokers",
