@@ -1,446 +1,449 @@
 Ticker,Price,52W_High,Pct_From_52W_High,Sector,Industry,Theme
-ZIM,31.79,31.79,0.0,Industrials,Marine Shipping,物流・宅配
-XHR,22.59,22.59,0.0,Real Estate,REIT - Hotel & Motel,ホテル
-WTRG,48.03,48.03,0.0,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
-WELL,254.49,254.49,0.0,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
-ADP,320.56,320.56,0.0,Technology,Software - Application,業務SaaS
-ADPT,31.65,31.65,0.0,Healthcare,Diagnostics & Research,診断・検査
-AGXI,130.0,130.0,0.0,Unknown,,
-ALEC,3.29,3.29,0.0,Healthcare,Biotechnology,神経・精神
-RDY,15.6,15.6,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
-PLX,3.35,3.35,0.0,Healthcare,Biotechnology,
-PG,176.77,176.77,0.0,Consumer Defensive,Household & Personal Products,日用品
-PRGO,16.87,16.87,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
-OGN,13.94,13.94,0.0,Healthcare,Drug Manufacturers - General,ジェネリック・市販薬
-OMC,94.44,94.44,0.0,Communication Services,Advertising Agencies,広告・マーケティング
-FIZZ,39.51,39.51,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
-FENC,14.93,14.93,0.0,Healthcare,Biotechnology,がん
-CRCT,9.88,9.88,0.0,Technology,Computer Hardware,PC・スマホ・家電
-COSM,3.06,3.06,0.0,Healthcare,Medical Distribution,
-COKE,222.2,222.2,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
-DBX,38.01,38.01,0.0,Technology,Software - Infrastructure,データ・クラウド基盤
-EML,33.82,33.82,0.0,Industrials,Tools & Accessories,航空機・部品
+SPOT,646.42,646.42,0.0,Communication Services,Internet Content & Information,
+CCEP,122.39,122.39,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
+BRZE,46.64,46.64,0.0,Technology,Software - Application,広告・マーケティング
+BMBL,6.01,6.01,0.0,Communication Services,Internet Content & Information,
+BATRK,55.38,55.38,0.0,Communication Services,Entertainment,ホテル・旅行・クルーズ
+AZTA,50.04,50.04,0.0,Healthcare,Medical Instruments & Supplies,分析・研究機器
+AXGN,64.25,64.25,0.0,Healthcare,Medical Devices,神経
+S,33.68,33.68,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+RSKD,10.96,10.96,0.0,Technology,Software - Application,EC・小売
+RDY,15.68,15.68,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
+PK,17.37,17.37,0.0,Real Estate,REIT - Hotel & Motel,ホテル
+PG,177.08,177.08,0.0,Consumer Defensive,Household & Personal Products,日用品
+PBA,52.02,52.02,0.0,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+OUT,33.94,33.94,0.0,Real Estate,REIT - Specialty,広告看板
+OMC,94.92,94.92,0.0,Communication Services,Advertising Agencies,広告・マーケティング
+MSGK,332.67,332.67,0.0,Communication Services,Entertainment,ライブ・スポーツ興行
+MANU,24.26,24.26,0.0,Communication Services,Entertainment,動画・音楽・配信
+MA,677.43,677.43,0.0,Financial Services,Credit Services,決済・カード
+LYV,192.35,192.35,0.0,Communication Services,Entertainment,ライブ・スポーツ興行
+CRTO,24.3,24.3,0.0,Communication Services,Advertising Agencies,広告・マーケティング
+CRAI,236.45,236.45,0.0,Industrials,Consulting Services,コンサル・政府向け
+COKE,222.89,222.89,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
+CHYM,36.16,36.16,0.0,Technology,Software - Application,フィンテック・決済
+CDW,184.17,184.17,0.0,Technology,Information Technology Services,データ・クラウド基盤
+ICE,181.1,181.1,0.0,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
+IBN,37.89,37.89,0.0,Financial Services,Banks - Regional,
+HNI,51.11,51.12,-0.0,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
+FIRY,18.89,18.89,0.0,Communication Services,Electronic Gaming & Multimedia,ゲーム・3D
+ELAN,28.29,28.29,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,動物用医薬品
+EGG,12.1,12.1,0.0,Industrials,Consulting Services,コンサル・政府向け
+DIS,133.07,133.07,0.0,Communication Services,Entertainment,動画・音楽・配信
+DGX,271.62,271.62,0.0,Healthcare,Diagnostics & Research,診断・検査
+CIX,49.72,49.72,0.0,Industrials,Security & Protection Services,警備・防犯・安全
+CBOE,388.74,388.74,0.0,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
+CACI,735.69,735.69,0.0,Technology,Information Technology Services,
+EML,34.0,34.0,0.0,Industrials,Tools & Accessories,航空機・部品
+ELOG,2.54,2.54,0.0,Industrials,Integrated Freight & Logistics,物流・宅配
 EFTY,15.02,15.02,0.0,Industrials,Consulting Services,
-FWONA,107.22,107.22,0.0,Communication Services,Entertainment,動画・音楽・配信
-HMR,1.96,1.96,0.0,Industrials,Marine Shipping,タンカー・LNG船
-DGX,270.64,270.64,0.0,Healthcare,Diagnostics & Research,診断・検査
-EGG,12.0,12.0,0.0,Industrials,Consulting Services,コンサル・政府向け
-KNSA,109.97,109.97,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,循環器・腎臓
-JXG,15.4,15.4,0.0,Consumer Cyclical,Apparel Manufacturing,日用品
-MSGK,326.56,326.56,0.0,Communication Services,Entertainment,ライブ・スポーツ興行
-NATL,50.02,50.02,0.0,Technology,Software - Application,フィンテック・決済
-MA,674.55,674.55,0.0,Financial Services,Credit Services,決済・カード
-LH,384.33,384.33,0.0,Healthcare,Diagnostics & Research,診断・検査
-HAE,127.94,127.94,0.0,Healthcare,Medical Devices,血液・輸血
-GKOS,270.14,270.14,0.0,Healthcare,Medical Devices,眼科
-FIRY,18.05,18.05,0.0,Communication Services,Electronic Gaming & Multimedia,ゲーム・3D
-ELAN,28.02,28.02,0.0,Healthcare,Drug Manufacturers - Specialty & Generic,動物用医薬品
-DIS,132.94,132.94,0.0,Communication Services,Entertainment,動画・音楽・配信
-EW,107.88,107.88,0.0,Healthcare,Medical Devices,循環器
-DEO,105.75,105.75,0.0,Consumer Defensive,Beverages - Wineries & Distilleries,飲料・お酒
-UPBD,30.3,30.31,-0.0,Technology,Software - Application,フィンテック・決済
-VRDN,38.99,38.99,0.0,Healthcare,Biotechnology,希少疾患・遺伝子
+DRH,15.15,15.15,0.0,Real Estate,REIT - Hotel & Motel,ホテル
+DOCU,88.76,88.76,0.0,Technology,Software - Application,業務SaaS
+DBX,39.25,39.25,0.0,Technology,Software - Infrastructure,データ・クラウド基盤
+BAH,109.2,109.2,0.0,Industrials,Consulting Services,AI・データセンター
+ATEN,40.22,40.22,0.0,Technology,Software - Infrastructure,通信・ネットワーク
+AMG,404.97,404.97,0.0,Financial Services,Asset Management,資産運用・PE
+AII,30.57,30.57,0.0,Financial Services,Insurance - Property & Casualty,住宅・災害保険
+WTW,360.07,360.07,0.0,Financial Services,Insurance Brokers,保険代理店・仲介
+VAI,3.71,3.71,0.0,Industrials,Rental & Leasing Services,機器レンタル・リース
 UCFI,5.51,5.51,0.0,Consumer Defensive,Packaged Foods,食品・お菓子
-SBRA,22.27,22.27,0.0,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
-LLYVK,114.29,114.29,0.0,Communication Services,Entertainment,ライブ・スポーツ興行
-A,184.95,184.95,0.0,Healthcare,Diagnostics & Research,診断・検査
-AII,30.03,30.03,0.0,Financial Services,Insurance - Property & Casualty,住宅・災害保険
-BAH,105.71,105.71,0.0,Industrials,Consulting Services,AI・データセンター
-AHR,62.28,62.28,0.0,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
-AWK,159.0,159.0,0.0,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
-CACI,719.04,719.04,0.0,Technology,Information Technology Services,
-CBOE,383.52,383.52,0.0,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
-CIX,49.5,49.5,0.0,Industrials,Security & Protection Services,警備・防犯・安全
-CON,44.54,44.54,0.0,Healthcare,Medical Care Facilities,検査・画像診断
-GDYN,14.88,14.88,0.0,Technology,Information Technology Services,AI・データ分析
-ATER,1.77,1.77,0.0,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
-AVZO,7.55,7.55,0.0,Healthcare,Biotechnology,がん
-CHYM,36.13,36.13,0.0,Technology,Software - Application,フィンテック・決済
-CDW,184.04,184.04,0.0,Technology,Information Technology Services,データ・クラウド基盤
-S,32.22,32.22,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
-SPOT,639.6,639.6,0.0,Communication Services,Internet Content & Information,
-SN,264.23,264.23,0.0,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
-TGT,178.7,178.7,0.0,Consumer Defensive,Discount Stores,ディスカウント・量販
-PBHC,19.12,19.12,0.0,Financial Services,Banks - Regional,
+TRUP,38.88,38.88,0.0,Financial Services,Insurance - Property & Casualty,医療・歯科保険
+TENB,57.54,57.54,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+TCBS,18.56,18.56,0.0,Financial Services,Banks - Regional,
+SPWR,5.28,5.28,0.0,Technology,Solar,再エネ・蓄電池
+SONO,19.84,19.84,0.0,Technology,Consumer Electronics,ネットワーク・無線
+SIGI,105.71,105.71,0.0,Financial Services,Insurance - Property & Casualty,労災・企業保険
+GCL,1.76,1.76,0.0,Communication Services,Electronic Gaming & Multimedia,ゲーム・3D
+FWONK,111.83,111.83,0.0,Communication Services,Entertainment,動画・音楽・配信
+FWONA,108.31,108.31,0.0,Communication Services,Entertainment,動画・音楽・配信
+FIZZ,39.52,39.52,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
+SENS,12.08,12.08,0.0,Healthcare,Medical Devices,糖尿病
+SAFT,104.04,104.04,0.0,Financial Services,Insurance - Property & Casualty,自動車保険
+RYTM,121.72,121.72,0.0,Healthcare,Biotechnology,内分泌
+RPD,19.35,19.35,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+REGN,1060.48,1060.48,0.0,Healthcare,Biotechnology,眼科
+RDWR,43.21,43.21,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+QNST,22.1,22.1,0.0,Communication Services,Advertising Agencies,広告・マーケティング
+QLYS,251.35,251.35,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+PUBM,23.15,23.15,0.0,Technology,Software - Application,データ・クラウド基盤
+PTC,196.9,196.9,0.0,Technology,Software - Application,業務SaaS
+PRTH,7.94,7.94,0.0,Technology,Software - Infrastructure,フィンテック・決済
+PRCH,22.81,22.81,0.0,Financial Services,Insurance - Property & Casualty,保証・権原保険
+GUER,8.72,8.72,0.0,Technology,Semiconductors,ネットワーク・無線
+GEN,32.81,32.81,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+PCTY,188.49,188.49,0.0,Technology,Software - Application,業務SaaS
 PC,9.4,9.4,0.0,Industrials,Specialty Business Services,物流・宅配
-PCTY,186.62,186.62,0.0,Technology,Software - Application,業務SaaS
-TXNM,59.34,59.34,0.0,Utilities,Utilities - Regulated Electric,電力網・電気設備
-REGN,1035.23,1035.23,0.0,Healthcare,Biotechnology,眼科
-REPL,26.9,26.9,0.0,Healthcare,Biotechnology,がん
-PLMR,170.62,170.62,0.0,Financial Services,Insurance - Property & Casualty,住宅・災害保険
-WSBK,14.44,14.44,0.0,Financial Services,Banks - Regional,
-LIVN,98.52,98.52,0.0,Healthcare,Medical Devices,循環器
-LFST,14.63,14.63,0.0,Healthcare,Medical Care Facilities,行動医療・依存症
-MAGH,6.76,6.76,0.0,Industrials,Engineering & Construction,発電・ガスタービン
+PANW,471.11,471.11,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+PANL,9.36,9.36,0.0,Industrials,Marine Shipping,コンテナ・ばら積み船
 OST,1.7,1.7,0.0,Technology,Electronic Components,PC・スマホ・家電
-MGNI,30.25,30.25,0.0,Communication Services,Advertising Agencies,広告・マーケティング
-CCEP,122.21,122.21,0.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
-CARL,26.0,26.0,0.0,Healthcare,Health Information Services,医療IT・データ
-TFX,169.22,169.22,0.0,Healthcare,Medical Instruments & Supplies,診断・検査
-PUBM,22.26,22.26,0.0,Technology,Software - Application,データ・クラウド基盤
-SAFT,103.85,103.91,-0.1,Financial Services,Insurance - Property & Casualty,自動車保険
-PK,17.2,17.21,-0.1,Real Estate,REIT - Hotel & Motel,ホテル
-LYV,191.37,191.65,-0.1,Communication Services,Entertainment,ライブ・スポーツ興行
-OGE,52.04,52.09,-0.1,Utilities,Utilities - Regulated Electric,発電・ガスタービン
-DUK,132.09,132.17,-0.1,Utilities,Utilities - Regulated Electric,原子力・ウラン
-FMBM,48.21,48.24,-0.1,Financial Services,Banks - Regional,
-WEC,119.22,119.33,-0.1,Utilities,Utilities - Regulated Electric,原子力・ウラン
-TRV,408.73,409.25,-0.1,Financial Services,Insurance - Property & Casualty,労災・企業保険
-PRTH,7.93,7.94,-0.1,Technology,Software - Infrastructure,フィンテック・決済
-BRZE,46.6,46.64,-0.1,Technology,Software - Application,広告・マーケティング
-SMA,40.98,41.06,-0.2,Real Estate,REIT - Industrial,トランクルーム
+OSPN,26.15,26.15,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+OMEX,12.38,12.38,0.0,Basic Materials,Other Industrial Metals & Mining,農業・肥料
+NTSK,37.21,37.21,0.0,Technology,Software - Infrastructure,サイバーセキュリティ
+NDAQ,116.02,116.02,0.0,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
+LFST,14.71,14.71,0.0,Healthcare,Medical Care Facilities,行動医療・依存症
+INTA,48.49,48.49,0.0,Technology,Software - Application,AI・データ分析
+III,6.57,6.57,0.0,Technology,Information Technology Services,AI・データ分析
+MGNI,30.91,30.91,0.0,Communication Services,Advertising Agencies,広告・マーケティング
+MAR,432.09,432.09,0.0,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
+MANH,262.81,262.81,0.0,Technology,Software - Application,業務SaaS
+MAGH,6.76,6.76,0.0,Industrials,Engineering & Construction,発電・ガスタービン
+LUNG,3.42,3.42,0.0,Healthcare,Medical Devices,手術・ロボット
+ZIM,32.53,32.53,0.0,Industrials,Marine Shipping,物流・宅配
+WELL,254.4,254.49,-0.0,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
+AVPT,18.91,18.91,0.0,Technology,Software - Infrastructure,データ・クラウド基盤
+ASUR,11.94,11.94,0.0,Technology,Software - Application,業務SaaS
+AMPL,20.32,20.32,0.0,Technology,Software - Application,AI・データ分析
+ADPT,31.76,31.76,0.0,Healthcare,Diagnostics & Research,診断・検査
+ADP,321.71,321.71,0.0,Technology,Software - Application,業務SaaS
+TRGP,314.63,314.99,-0.1,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+LLYVK,114.14,114.29,-0.1,Communication Services,Entertainment,ライブ・スポーツ興行
+LIVN,98.43,98.52,-0.1,Healthcare,Medical Devices,循環器
+OGN,13.93,13.94,-0.1,Healthcare,Drug Manufacturers - General,ジェネリック・市販薬
+LH,383.96,384.33,-0.1,Healthcare,Diagnostics & Research,診断・検査
+GTN,6.98,6.99,-0.1,Communication Services,Broadcasting,動画・音楽・配信
+FENC,14.91,14.93,-0.1,Healthcare,Biotechnology,がん
+TRV,408.5,409.25,-0.2,Financial Services,Insurance - Property & Casualty,労災・企業保険
+YEXT,8.8,8.82,-0.2,Unknown,,
+LLYVA,111.68,111.93,-0.2,Communication Services,Entertainment,ライブ・スポーツ興行
+SLAB,222.55,223.08,-0.2,Technology,Semiconductors,アナログ・電源
 ADT,9.93,9.95,-0.2,Industrials,Security & Protection Services,警備・防犯・安全
-FWONK,111.0,111.17,-0.2,Communication Services,Entertainment,動画・音楽・配信
-IBN,37.33,37.42,-0.2,Financial Services,Banks - Regional,
-EXPD,207.56,207.94,-0.2,Industrials,Integrated Freight & Logistics,物流・宅配
-PBA,51.77,51.87,-0.2,Energy,Oil & Gas Midstream,パイプライン・貯蔵
-BMBL,6.0,6.01,-0.2,Communication Services,Internet Content & Information,
-WEN,9.69,9.71,-0.2,Consumer Cyclical,Restaurants,外食・カフェ
-RXO,29.55,29.61,-0.2,Industrials,Trucking,物流・宅配
-AER,177.34,177.62,-0.2,Industrials,Rental & Leasing Services,航空機・部品
-CPAY,464.62,465.63,-0.2,Technology,Software - Infrastructure,フィンテック・決済
-NDAQ,112.36,112.54,-0.2,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
-AJG,291.02,291.8,-0.3,Financial Services,Insurance Brokers,保険代理店・仲介
-ASUR,11.84,11.88,-0.3,Technology,Software - Application,業務SaaS
+TASK,9.97,9.99,-0.2,Technology,Information Technology Services,広告・マーケティング
+WSBK,14.41,14.44,-0.2,Financial Services,Banks - Regional,
+EXLS,45.9,45.97,-0.2,Technology,Information Technology Services,AI・データ分析
+VCEL,62.91,63.04,-0.2,Healthcare,Biotechnology,皮膚
+UNFI,55.39,55.52,-0.2,Unknown,,
+HAE,127.54,127.94,-0.3,Healthcare,Medical Devices,血液・輸血
+LIND,40.42,40.56,-0.3,Consumer Cyclical,Travel Services,アウトドア・レジャー用品
+HST,26.04,26.11,-0.3,Real Estate,REIT - Hotel & Motel,ホテル
+IDXX,722.32,724.76,-0.3,Healthcare,Diagnostics & Research,診断・検査
+PLMR,170.13,170.62,-0.3,Financial Services,Insurance - Property & Casualty,住宅・災害保険
+PAYO,7.21,7.23,-0.3,Technology,Software - Infrastructure,フィンテック・決済
 RSSS,3.15,3.16,-0.3,Technology,Software - Application,AI・データ分析
-LLYVA,111.62,111.93,-0.3,Communication Services,Entertainment,ライブ・スポーツ興行
-LIND,40.43,40.56,-0.3,Consumer Cyclical,Travel Services,アウトドア・レジャー用品
-GCT,71.48,71.71,-0.3,Technology,Software - Infrastructure,EC・小売
-DOCU,87.96,88.28,-0.4,Technology,Software - Application,業務SaaS
-LTH,49.44,49.62,-0.4,Consumer Cyclical,Leisure,フィットネス・健康
-DRH,14.98,15.04,-0.4,Real Estate,REIT - Hotel & Motel,ホテル
-ED,121.15,121.69,-0.4,Utilities,Utilities - Regulated Electric,電力網・電気設備
-EXR,161.2,161.78,-0.4,Real Estate,REIT - Industrial,トランクルーム
-SLAB,222.25,223.08,-0.4,Technology,Semiconductors,アナログ・電源
-AWR,90.14,90.54,-0.4,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
-USFD,113.7,114.16,-0.4,Consumer Defensive,Food Distribution,食品・お菓子
-PAYO,7.2,7.23,-0.4,Technology,Software - Infrastructure,フィンテック・決済
-PTC,196.12,196.88,-0.4,Technology,Software - Application,業務SaaS
-BATRK,54.76,54.99,-0.4,Communication Services,Entertainment,ホテル・旅行・クルーズ
-TASK,9.94,9.99,-0.5,Technology,Information Technology Services,広告・マーケティング
-XERS,18.84,18.94,-0.5,Healthcare,Drug Manufacturers - Specialty & Generic,内分泌
-RGT,15.5,15.58,-0.5,Financial Services,Asset Management,
-MAR,425.82,428.44,-0.6,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
-ROP,489.66,492.57,-0.6,Technology,Software - Application,業務SaaS
-NOMD,12.37,12.44,-0.6,Consumer Defensive,Packaged Foods,食品・お菓子
-TAK,22.97,23.12,-0.6,Healthcare,Drug Manufacturers - Specialty & Generic,希少疾患・遺伝子
-BDX,219.91,221.24,-0.6,Healthcare,Medical Instruments & Supplies,診断・検査
-SBUX,109.24,110.01,-0.7,Consumer Cyclical,Restaurants,外食・カフェ
-SONO,19.02,19.16,-0.7,Technology,Consumer Electronics,ネットワーク・無線
-VNT,45.95,46.29,-0.7,Technology,Scientific & Technical Instruments,車載・EV
-SJM,135.16,136.16,-0.7,Consumer Defensive,Packaged Foods,食品・お菓子
-TRUP,38.51,38.77,-0.7,Financial Services,Insurance - Property & Casualty,医療・歯科保険
-VRNS,49.78,50.12,-0.7,Technology,Software - Infrastructure,サイバーセキュリティ
-AMPL,19.45,19.59,-0.7,Technology,Software - Application,AI・データ分析
-HNI,50.75,51.12,-0.7,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
-SIGI,104.2,104.93,-0.7,Financial Services,Insurance - Property & Casualty,労災・企業保険
-CB,378.46,381.28,-0.7,Financial Services,Insurance - Property & Casualty,労災・企業保険
-LILA,10.21,10.29,-0.8,Communication Services,Telecom Services,通信・光回線
-WM,244.42,246.32,-0.8,Industrials,Waste Management,廃棄物・リサイクル
-INTA,47.62,47.99,-0.8,Technology,Software - Application,AI・データ分析
-GSAT,86.33,87.06,-0.8,Communication Services,Telecom Services,衛星通信
-ULBI,15.67,15.79,-0.8,Industrials,Electrical Equipment & Parts,再エネ・蓄電池
-CRAI,233.37,235.21,-0.8,Industrials,Consulting Services,コンサル・政府向け
-COST,1096.73,1105.04,-0.8,Consumer Defensive,Discount Stores,ディスカウント・量販
-AMGN,481.26,485.35,-0.8,Healthcare,Drug Manufacturers - General,免疫・炎症
-FCN,211.91,213.91,-0.9,Industrials,Consulting Services,コンサル・政府向け
-IDXX,718.38,724.76,-0.9,Healthcare,Diagnostics & Research,診断・検査
-BWIN,32.21,32.49,-0.9,Financial Services,Insurance Brokers,保険代理店・仲介
-VLTO,119.25,120.33,-0.9,Industrials,Pollution & Treatment Controls,水・ポンプ・バルブ
-WMG,33.8,34.1,-0.9,Communication Services,Entertainment,動画・音楽・配信
-WTW,356.67,359.85,-0.9,Financial Services,Insurance Brokers,保険代理店・仲介
-MRSH,215.99,218.04,-0.9,Financial Services,Insurance Brokers,保険代理店・仲介
-LILAK,10.2,10.3,-1.0,Communication Services,Telecom Services,通信・光回線
-WAT,481.65,486.44,-1.0,Healthcare,Diagnostics & Research,分析・研究機器
-HST,25.85,26.11,-1.0,Real Estate,REIT - Hotel & Motel,ホテル
-CHD,113.58,114.74,-1.0,Consumer Defensive,Household & Personal Products,日用品
-AMG,398.9,402.77,-1.0,Financial Services,Asset Management,資産運用・PE
-LLY,1428.54,1443.5,-1.0,Healthcare,Drug Manufacturers - General,循環器・腎臓
-TCBS,18.29,18.48,-1.0,Financial Services,Banks - Regional,
-III,6.46,6.53,-1.1,Technology,Information Technology Services,AI・データ分析
-MMM,191.08,193.14,-1.1,Industrials,Conglomerates,電力網・電気設備
-SBGI,16.73,16.91,-1.1,Communication Services,Broadcasting,動画・音楽・配信
-EXLS,45.47,45.97,-1.1,Technology,Information Technology Services,AI・データ分析
-CME,320.22,323.63,-1.1,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
-OBIO,8.78,8.89,-1.2,Healthcare,Biotechnology,循環器・腎臓
-OUT,32.92,33.33,-1.2,Real Estate,REIT - Specialty,広告看板
-ZBH,109.16,110.43,-1.2,Healthcare,Medical Devices,整形外科・脊椎
-PERI,11.31,11.45,-1.2,Communication Services,Advertising Agencies,広告・マーケティング
-ELOG,2.46,2.49,-1.2,Industrials,Integrated Freight & Logistics,物流・宅配
-ABM,54.96,55.63,-1.2,Industrials,Specialty Business Services,施設管理・ユニフォーム
-ALLE,190.48,192.74,-1.2,Industrials,Security & Protection Services,警備・防犯・安全
-SO,95.52,96.7,-1.2,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
-ITT,229.68,232.54,-1.2,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
-OSPN,25.25,25.58,-1.3,Technology,Software - Infrastructure,サイバーセキュリティ
-IPAR,140.81,142.65,-1.3,Consumer Defensive,Household & Personal Products,美容・化粧品
-ACCO,5.51,5.58,-1.3,Industrials,Business Equipment & Supplies,工具・作業用品
-VREX,18.33,18.58,-1.3,Healthcare,Medical Devices,診断・検査
-FLYW,23.93,24.24,-1.3,Technology,Software - Infrastructure,フィンテック・決済
-EXPO,92.8,94.04,-1.3,Industrials,Engineering & Construction,建設・インフラ工事
-EVRG,87.11,88.26,-1.3,Utilities,Utilities - Regulated Electric,原子力・ウラン
-CMTV,48.94,49.63,-1.4,Financial Services,Banks - Regional,
-MGYR,22.77,23.09,-1.4,Financial Services,Banks - Regional,
-VCEL,62.14,63.04,-1.4,Healthcare,Biotechnology,皮膚
-ICE,178.01,180.59,-1.4,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
-PGNY,37.4,37.92,-1.4,Healthcare,Healthcare Plans,医療保険・メディケア
-BBIO,89.8,91.12,-1.4,Healthcare,Biotechnology,希少疾患・遺伝子
-PSA,338.05,342.76,-1.4,Real Estate,REIT - Industrial,トランクルーム
-RPRX,71.68,72.76,-1.5,Healthcare,Biotechnology,創薬支援・ロイヤリティ
-FTV,67.41,68.43,-1.5,Technology,Scientific & Technical Instruments,センサー・計測
-SIRI,33.1,33.6,-1.5,Communication Services,Entertainment,動画・音楽・配信
-MSEX,58.58,59.47,-1.5,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
-VPV,11.18,11.35,-1.5,Financial Services,Asset Management,資産運用・PE
-SAIC,167.0,169.67,-1.6,Technology,Information Technology Services,AI・データ分析
-PANL,9.2,9.35,-1.6,Industrials,Marine Shipping,コンテナ・ばら積み船
-CBNA,52.02,52.85,-1.6,Financial Services,Banks - Regional,
-GTN,6.88,6.99,-1.6,Communication Services,Broadcasting,動画・音楽・配信
-GIC,45.7,46.42,-1.6,Industrials,Industrial Distribution,電力網・電気設備
-AXGN,63.03,64.14,-1.7,Healthcare,Medical Devices,神経
-MANH,255.94,260.41,-1.7,Technology,Software - Application,業務SaaS
-CSL,413.88,420.86,-1.7,Industrials,Building Products & Equipment,空調・建材
-USPH,99.66,101.36,-1.7,Healthcare,Medical Care Facilities,検査・画像診断
-STE,261.08,265.66,-1.7,Healthcare,Medical Devices,手術・ロボット
-TMO,709.34,721.63,-1.7,Healthcare,Diagnostics & Research,分析・研究機器
-RYTM,119.14,121.15,-1.7,Healthcare,Biotechnology,内分泌
-TRGP,309.38,314.99,-1.8,Energy,Oil & Gas Midstream,パイプライン・貯蔵
-KNTK,58.81,59.89,-1.8,Energy,Oil & Gas Midstream,パイプライン・貯蔵
-MICC,20.06,20.42,-1.8,Consumer Defensive,Packaged Foods,
-XEL,80.91,82.41,-1.8,Utilities,Utilities - Regulated Electric,原子力・ウラン
-RSG,251.01,255.56,-1.8,Industrials,Waste Management,廃棄物・リサイクル
-ECL,309.36,315.01,-1.8,Basic Materials,Specialty Chemicals,衛生・水処理
-BHC,9.09,9.26,-1.8,Healthcare,Drug Manufacturers - Specialty & Generic,神経・精神
-BATRA,58.55,59.61,-1.8,Communication Services,Entertainment,ホテル・旅行・クルーズ
-GNE,18.84,19.19,-1.8,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
-ALL,267.9,272.88,-1.8,Financial Services,Insurance - Property & Casualty,自動車保険
-TVC,23.67,24.09,-1.8,Unknown,,
-BALL,66.59,67.86,-1.9,Consumer Cyclical,Packaging & Containers,飲料・お酒
-SPG,230.74,235.27,-1.9,Real Estate,REIT - Retail,商業施設・ネットリース
-VVV,39.52,40.27,-1.9,Consumer Cyclical,Auto & Truck Dealerships,自動車・部品
-CBLL,29.42,30.0,-1.9,Healthcare,Medical Devices,神経
-CLMB,44.84,45.71,-1.9,Technology,Electronics & Computer Distribution,AI・データセンター
-NVRI,24.77,25.25,-1.9,Industrials,Waste Management,鉄道
-MSCI,659.6,672.18,-1.9,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
-SMMT,28.49,29.05,-1.9,Healthcare,Biotechnology,呼吸器
-CHH,122.56,124.97,-1.9,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
-DD,157.46,160.72,-2.0,Basic Materials,Specialty Chemicals,包装・容器
-TTC,106.68,108.84,-2.0,Industrials,Tools & Accessories,建機・農機
-AZTA,48.75,49.76,-2.0,Healthcare,Medical Instruments & Supplies,分析・研究機器
-COTY,4.46,4.55,-2.0,Consumer Defensive,Household & Personal Products,美容・化粧品
-D,68.82,70.29,-2.1,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
-BOX,49.06,50.13,-2.1,Technology,Software - Infrastructure,データ・クラウド基盤
-CET,52.94,54.09,-2.1,Financial Services,Asset Management,
-SWIM,8.74,8.93,-2.1,Industrials,Building Products & Equipment,
-CTKB,6.68,6.82,-2.1,Healthcare,Medical Devices,分析・研究機器
-VTRS,20.5,20.93,-2.1,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
-MDLZ,66.4,67.81,-2.1,Consumer Defensive,Confectioners,食品・お菓子
-ALRM,66.97,68.43,-2.1,Technology,Software - Application,IoT・スマートホーム
-PRAX,392.89,401.71,-2.2,Healthcare,Biotechnology,神経・精神
-R,295.84,302.63,-2.2,Industrials,Rental & Leasing Services,物流・宅配
-VSTS,16.16,16.53,-2.2,Industrials,Rental & Leasing Services,施設管理・ユニフォーム
-GEN,31.55,32.27,-2.2,Technology,Software - Infrastructure,サイバーセキュリティ
-CNI,127.01,129.88,-2.2,Industrials,Railroads,鉄道
-TPC,99.03,101.25,-2.2,Industrials,Engineering & Construction,建設・インフラ工事
-KIM,25.21,25.78,-2.2,Real Estate,REIT - Retail,商業施設・ネットリース
-MCK,1080.1,1104.08,-2.2,Healthcare,Medical Distribution,薬局・医薬品流通
-MSI,554.73,566.97,-2.2,Technology,Communication Equipment,
-CRVL,91.33,93.48,-2.3,Financial Services,Insurance Brokers,労災・企業保険
-REYN,26.09,26.69,-2.3,Consumer Cyclical,Packaging & Containers,住宅・リフォーム
-RSKD,10.41,10.66,-2.3,Technology,Software - Application,EC・小売
-CWT,50.55,51.75,-2.3,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
-GWW,1467.9,1502.61,-2.3,Industrials,Industrial Distribution,水・ポンプ・バルブ
-UTL,54.85,56.12,-2.3,Utilities,Utilities - Diversified,電力網・電気設備
-CL,98.69,100.99,-2.3,Consumer Defensive,Household & Personal Products,日用品
-CSX,51.68,52.94,-2.4,Industrials,Railroads,鉄道
-ICCC,12.75,13.06,-2.4,Healthcare,Biotechnology,動物用医薬品
-FMX,129.31,132.53,-2.4,Consumer Defensive,Beverages - Brewers,飲料・お酒
-MNDO,1.24,1.27,-2.4,Technology,Software - Application,フィンテック・決済
-SHW,360.26,369.12,-2.4,Basic Materials,Specialty Chemicals,塗料・特殊化学
-KMB,109.4,112.05,-2.4,Consumer Defensive,Household & Personal Products,日用品
-HWBK,40.28,41.27,-2.4,Financial Services,Banks - Regional,
-ICLR,210.27,215.48,-2.4,Healthcare,Diagnostics & Research,受託研究（CRO）
-AAPL,349.46,358.54,-2.5,Technology,Consumer Electronics,PC・スマホ・家電
-HLT,370.13,379.61,-2.5,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
-ATR,142.67,146.35,-2.5,Healthcare,Medical Instruments & Supplies,
-GUER,8.2,8.41,-2.5,Technology,Semiconductors,ネットワーク・無線
-PANW,455.14,466.61,-2.5,Technology,Software - Infrastructure,サイバーセキュリティ
-PCOR,79.25,81.31,-2.5,Technology,Software - Application,業務SaaS
-PRCH,21.7,22.25,-2.5,Financial Services,Insurance - Property & Casualty,保証・権原保険
-KNSL,405.98,416.26,-2.5,Financial Services,Insurance - Property & Casualty,労災・企業保険
-SRZN,33.78,34.63,-2.5,Healthcare,Biotechnology,眼科
-MAS,85.7,87.93,-2.5,Industrials,Building Products & Equipment,水・ポンプ・バルブ
-JAZZ,254.98,261.62,-2.5,Healthcare,Biotechnology,神経・精神
-AMRX,22.85,23.46,-2.6,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
-PACS,48.97,50.26,-2.6,Healthcare,Medical Care Facilities,在宅医療・介護
-UPS,116.07,119.13,-2.6,Industrials,Integrated Freight & Logistics,物流・宅配
-IEX,233.68,239.96,-2.6,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
-KO,96.34,98.93,-2.6,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
-DRI,238.34,244.79,-2.6,Consumer Cyclical,Restaurants,外食・カフェ
-TAC,14.5,14.89,-2.6,Utilities,Utilities - Independent Power Producers,再エネ・蓄電池
-SKY,96.78,99.38,-2.6,Consumer Cyclical,Residential Construction,住宅・リフォーム
-GATX,194.09,199.25,-2.6,Industrials,Rental & Leasing Services,鉄道
-LNG,320.56,329.58,-2.7,Energy,Oil & Gas Midstream,LNG・天然ガス
-AFL,124.88,128.29,-2.7,Financial Services,Insurance - Life,医療・歯科保険
-AFRI,12.84,13.19,-2.7,Consumer Defensive,Farm Products,農産物・穀物
-WRB,77.16,79.34,-2.7,Financial Services,Insurance - Property & Casualty,専門保険（E&S）
-RLI,66.6,68.43,-2.7,Financial Services,Insurance - Property & Casualty,労災・企業保険
-GILD,173.35,178.29,-2.8,Healthcare,Drug Manufacturers - General,感染症・ワクチン
-KMDA,9.06,9.32,-2.8,Healthcare,Drug Manufacturers - Specialty & Generic,循環器・腎臓
-UNP,299.25,307.73,-2.8,Industrials,Railroads,鉄道
-CPK,137.56,141.7,-2.9,Utilities,Utilities - Regulated Gas,LNG・天然ガス
-TW,128.73,132.6,-2.9,Financial Services,Capital Markets,取引所・指数・データ
-CR,222.97,229.53,-2.9,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
-MTW,23.86,24.58,-2.9,Industrials,Farm & Heavy Construction Machinery,トラック・バス・特装車
-DLTR,150.17,154.65,-2.9,Consumer Defensive,Discount Stores,ディスカウント・量販
-OHI,48.87,50.32,-2.9,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
-SMP,44.32,45.64,-2.9,Consumer Cyclical,Auto Parts,自動車・部品
-ARMK,60.23,62.12,-3.0,Industrials,Specialty Business Services,施設管理・ユニフォーム
-UVE,47.52,48.98,-3.0,Financial Services,Insurance - Property & Casualty,保険代理店・仲介
-BSBK,9.15,9.43,-3.0,Financial Services,Banks - Regional,
-SGRY,26.15,26.96,-3.0,Healthcare,Medical Care Facilities,病院・外来手術
-DHR,233.3,240.61,-3.0,Healthcare,Diagnostics & Research,診断・検査
-KRSA,43.72,45.09,-3.0,Healthcare,Biotechnology,神経・精神
-HAYW,16.79,17.31,-3.0,Industrials,Electrical Equipment & Parts,水・ポンプ・バルブ
-APD,314.03,323.63,-3.0,Basic Materials,Specialty Chemicals,産業ガス
-AMT,188.84,194.86,-3.1,Real Estate,REIT - Specialty,通信塔
-ES,72.17,74.51,-3.1,Utilities,Utilities - Regulated Electric,水・ポンプ・バルブ
-MORN,241.05,248.65,-3.1,Financial Services,Financial Data & Stock Exchanges,資産運用・PE
-NDSN,328.0,338.59,-3.1,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
-OGS,85.63,88.41,-3.1,Utilities,Utilities - Regulated Gas,パイプライン・貯蔵
-VRTX,546.05,564.12,-3.2,Healthcare,Biotechnology,希少疾患・遺伝子
-CINF,187.03,193.12,-3.2,Financial Services,Insurance - Property & Casualty,労災・企業保険
-KMI,33.03,34.13,-3.2,Energy,Oil & Gas Midstream,パイプライン・貯蔵
-IHS,8.45,8.73,-3.2,Real Estate,Real Estate Services,通信塔
-RDWR,41.29,42.65,-3.2,Technology,Software - Infrastructure,サイバーセキュリティ
-CZR,29.45,30.41,-3.2,Consumer Cyclical,Resorts & Casinos,スポーツベッティング・カジノ
-GHC,1248.05,1288.78,-3.2,Industrials,Conglomerates,
-CDNA,85.56,88.47,-3.3,Healthcare,Diagnostics & Research,循環器
-MMSI,91.09,94.2,-3.3,Healthcare,Medical Instruments & Supplies,診断・検査
-ABNB,184.18,190.5,-3.3,Consumer Cyclical,Travel Services,ホテル・旅行・クルーズ
-AMPH,29.44,30.44,-3.3,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
-EPR,60.58,62.67,-3.3,Real Estate,REIT - Specialty,カジノ・娯楽施設
-PAG,213.25,220.45,-3.3,Consumer Cyclical,Auto & Truck Dealerships,自動車・部品
-MTD,1703.96,1762.28,-3.3,Healthcare,Diagnostics & Research,分析・研究機器
-INFU,14.78,15.28,-3.3,Healthcare,Medical Devices,がん治療機器
-IRWD,5.95,6.15,-3.3,Healthcare,Drug Manufacturers - Specialty & Generic,消化器
-VRSN,326.41,337.42,-3.3,Technology,Software - Infrastructure,データ・クラウド基盤
-TENB,54.2,56.11,-3.4,Technology,Software - Infrastructure,サイバーセキュリティ
-PDEX,70.95,73.41,-3.4,Healthcare,Medical Instruments & Supplies,手術・ロボット
-SKWD,63.42,65.63,-3.4,Financial Services,Insurance - Property & Casualty,労災・企業保険
-BBY,102.68,106.28,-3.4,Consumer Cyclical,Specialty Retail,家電・ゲーム販売
-KIDS,33.11,34.26,-3.4,Healthcare,Medical Devices,整形外科・脊椎
-COR,357.88,370.37,-3.4,Healthcare,Medical Distribution,薬局・医薬品流通
-LSBK,18.35,18.99,-3.4,Financial Services,Banks - Regional,
-EPC,28.49,29.51,-3.4,Consumer Defensive,Household & Personal Products,美容・化粧品
-HCSG,25.65,26.54,-3.4,Healthcare,Medical Care Facilities,病院・外来手術
-HNGE,119.04,123.23,-3.4,Healthcare,Health Information Services,
-ATEN,36.66,37.95,-3.4,Technology,Software - Infrastructure,通信・ネットワーク
-MGLD,1.96,2.03,-3.4,Financial Services,Asset Management,取引所・指数・データ
-CVLT,174.05,180.26,-3.4,Technology,Software - Application,データ・クラウド基盤
-SGU,12.85,13.31,-3.5,Energy,Oil & Gas Refining & Marketing,精製・燃料販売
-ULCC,8.28,8.58,-3.5,Industrials,Airlines,航空会社
-AVPT,18.08,18.73,-3.5,Technology,Software - Infrastructure,データ・クラウド基盤
-RGA,269.74,279.48,-3.5,Financial Services,Insurance - Reinsurance,再保険
-MLAB,140.5,145.63,-3.5,Technology,Scientific & Technical Instruments,
-AEE,113.31,117.49,-3.6,Utilities,Utilities - Regulated Electric,原子力・ウラン
-ABBV,289.37,300.28,-3.6,Healthcare,Drug Manufacturers - General,免疫・炎症
-PPG,123.77,128.39,-3.6,Basic Materials,Specialty Chemicals,塗料・特殊化学
-BGIN,5.86,6.08,-3.6,Technology,Computer Hardware,
-ATEX,110.89,115.06,-3.6,Communication Services,Telecom Services,通信・光回線
-EHC,137.38,142.51,-3.6,Healthcare,Medical Care Facilities,医療保険・メディケア
-PLUS,100.24,104.0,-3.6,Technology,Software - Application,業務SaaS
-CRT,13.37,13.89,-3.7,Energy,Oil & Gas E&P,建材・セメント
-RLGT,9.74,10.11,-3.7,Industrials,Integrated Freight & Logistics,物流・宅配
-AVNT,46.11,47.86,-3.7,Basic Materials,Specialty Chemicals,塗料・特殊化学
-CTAS,220.14,228.58,-3.7,Industrials,Specialty Business Services,施設管理・ユニフォーム
-PNW,103.82,107.91,-3.8,Utilities,Utilities - Regulated Electric,原子力・ウラン
-POWW,2.77,2.88,-3.8,Industrials,Aerospace & Defense,防衛
-NPK,160.2,166.58,-3.8,Industrials,Aerospace & Defense,防衛
-NRC,26.17,27.2,-3.8,Healthcare,Health Information Services,
-HMC,34.87,36.26,-3.8,Consumer Cyclical,Auto Manufacturers,アウトドア・レジャー用品
-RAL,73.31,76.21,-3.8,Technology,Electronic Components,センサー・計測
-VZ,48.72,50.66,-3.8,Communication Services,Telecom Services,通信・光回線
-WAB,293.59,305.15,-3.8,Industrials,Railroads,鉄道
-APOG,46.61,48.5,-3.9,Industrials,Building Products & Equipment,建設・インフラ工事
-EL,113.44,118.0,-3.9,Consumer Defensive,Household & Personal Products,美容・化粧品
-ITRI,102.86,107.02,-3.9,Technology,Scientific & Technical Instruments,センサー・計測
-CBRL,73.7,76.7,-3.9,Consumer Cyclical,Restaurants,外食・カフェ
-FUSB,16.53,17.2,-3.9,Financial Services,Banks - Regional,
-PXLW,7.06,7.35,-3.9,Technology,Software - Application,
-MRNA,258.39,269.0,-3.9,Healthcare,Biotechnology,感染症・ワクチン
-STGW,11.48,11.95,-3.9,Communication Services,Advertising Agencies,広告・マーケティング
-LIN,522.16,543.18,-3.9,Basic Materials,Specialty Chemicals,産業ガス
-AIZ,314.34,327.18,-3.9,Financial Services,Insurance - Property & Casualty,住宅・災害保険
-KOD,116.36,121.11,-3.9,Healthcare,Biotechnology,眼科
-BEKE,18.83,19.59,-3.9,Real Estate,Real Estate Services,不動産仲介・サービス
-CVCO,682.19,710.08,-3.9,Consumer Cyclical,Residential Construction,住宅・リフォーム
-MET,98.98,102.96,-3.9,Financial Services,Insurance - Life,生命保険・年金
-THC,281.17,292.97,-4.0,Healthcare,Medical Care Facilities,病院・外来手術
-TOP,17.0,17.7,-4.0,Financial Services,Capital Markets,オンライン証券・取引
-HR,20.48,21.33,-4.0,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
-NUE,266.56,277.65,-4.0,Basic Materials,Steel,鉄鋼・アルミ
-KHC,25.68,26.76,-4.0,Consumer Defensive,Packaged Foods,食品・お菓子
-CRTO,22.36,23.28,-4.0,Communication Services,Advertising Agencies,広告・マーケティング
-CPA,147.32,153.39,-4.0,Industrials,Airlines,航空会社
-BMY,64.69,67.39,-4.0,Healthcare,Drug Manufacturers - General,がん
-GFF,103.62,108.01,-4.1,Industrials,Building Products & Equipment,空調・建材
-PGR,229.26,239.14,-4.1,Financial Services,Insurance - Property & Casualty,労災・企業保険
-PROV,17.81,18.57,-4.1,Financial Services,Banks - Regional,
-SWBI,15.82,16.49,-4.1,Industrials,Aerospace & Defense,防衛
-COLD,16.0,16.69,-4.1,Real Estate,REIT - Industrial,物流倉庫
-STOK,36.74,38.35,-4.2,Healthcare,Biotechnology,希少疾患・遺伝子
-RGR,51.88,54.14,-4.2,Industrials,Aerospace & Defense,
-SEIC,106.93,111.63,-4.2,Financial Services,Asset Management,資産運用・PE
-GEHC,84.25,87.98,-4.2,Healthcare,Medical Devices,診断・検査
-MSGE,84.69,88.42,-4.2,Communication Services,Entertainment,ライブ・スポーツ興行
-EMR,163.09,170.2,-4.2,Industrials,Specialty Industrial Machinery,ロボット・自動化
-EG,415.75,433.91,-4.2,Financial Services,Insurance - Reinsurance,再保険
-AVY,184.93,193.05,-4.2,Consumer Cyclical,Packaging & Containers,包装・容器
-SKYH,11.0,11.49,-4.3,Real Estate,Real Estate - Development,
-KRYS,362.05,378.15,-4.3,Healthcare,Biotechnology,希少疾患・遺伝子
-NWN,51.87,54.19,-4.3,Utilities,Utilities - Regulated Gas,LNG・天然ガス
-FERG,253.37,264.74,-4.3,Industrials,Industrial Distribution,水・ポンプ・バルブ
-CARS,12.98,13.56,-4.3,Communication Services,Internet Content & Information,EC・小売
-BIIB,294.99,308.25,-4.3,Healthcare,Drug Manufacturers - General,神経・精神
-SGHT,12.31,12.88,-4.4,Healthcare,Medical Devices,眼科
-G,45.64,47.73,-4.4,Technology,Information Technology Services,AI・データ分析
-ELF,119.77,125.23,-4.4,Consumer Defensive,Household & Personal Products,美容・化粧品
-ITW,282.31,295.41,-4.4,Industrials,Specialty Industrial Machinery,建設・インフラ工事
-NSP,51.42,53.76,-4.4,Industrials,Staffing & Employment Services,人材派遣・採用
-FDS,327.52,342.51,-4.4,Financial Services,Financial Data & Stock Exchanges,資産運用・PE
-EVF,4.78,5.0,-4.4,Financial Services,Asset Management,取引所・指数・データ
-AWX,2.73,2.86,-4.5,Industrials,Waste Management,廃棄物・リサイクル
-FAST,53.04,55.55,-4.5,Industrials,Industrial Distribution,建設・インフラ工事
+CVLT,179.65,180.26,-0.3,Technology,Software - Application,データ・クラウド基盤
+DEO,105.38,105.75,-0.3,Consumer Defensive,Beverages - Wineries & Distilleries,飲料・お酒
+TXNM,59.16,59.34,-0.3,Utilities,Utilities - Regulated Electric,電力網・電気設備
+CME,322.59,323.63,-0.3,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
+FROG,119.79,120.1,-0.3,Technology,Software - Application,データ・クラウド基盤
+AHR,62.03,62.28,-0.4,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
+GSAT,86.75,87.06,-0.4,Communication Services,Telecom Services,衛星通信
+ALRM,68.13,68.43,-0.4,Technology,Software - Application,IoT・スマートホーム
+RXO,29.48,29.61,-0.4,Industrials,Trucking,物流・宅配
+SMA,40.9,41.06,-0.4,Real Estate,REIT - Industrial,トランクルーム
+VRNS,49.87,50.12,-0.5,Technology,Software - Infrastructure,サイバーセキュリティ
+A,184.04,184.95,-0.5,Healthcare,Diagnostics & Research,診断・検査
+FMBM,48.0,48.24,-0.5,Financial Services,Banks - Regional,
+HNGE,122.65,123.23,-0.5,Healthcare,Health Information Services,
+CHH,124.34,124.97,-0.5,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
+EXR,160.99,161.78,-0.5,Real Estate,REIT - Industrial,トランクルーム
+LILAK,10.24,10.3,-0.6,Communication Services,Telecom Services,通信・光回線
+GTLB,57.64,57.97,-0.6,Technology,Software - Infrastructure,データ・クラウド基盤
+ULBI,15.69,15.79,-0.6,Industrials,Electrical Equipment & Parts,再エネ・蓄電池
+WEC,118.64,119.33,-0.6,Utilities,Utilities - Regulated Electric,原子力・ウラン
+ATER,1.76,1.77,-0.6,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
+LILA,10.23,10.29,-0.6,Communication Services,Telecom Services,通信・光回線
+SJM,135.36,136.16,-0.6,Consumer Defensive,Packaged Foods,食品・お菓子
+CMBT,20.11,20.22,-0.6,Energy,Oil & Gas Midstream,基礎化学品
+BOX,49.85,50.13,-0.6,Technology,Software - Infrastructure,データ・クラウド基盤
+CB,378.93,381.28,-0.6,Financial Services,Insurance - Property & Casualty,労災・企業保険
+ICCC,12.97,13.06,-0.7,Healthcare,Biotechnology,動物用医薬品
+CPAY,462.34,465.63,-0.7,Technology,Software - Infrastructure,フィンテック・決済
+BATRA,59.19,59.61,-0.7,Communication Services,Entertainment,ホテル・旅行・クルーズ
+VRDN,38.71,38.99,-0.7,Healthcare,Biotechnology,希少疾患・遺伝子
+AWR,89.93,90.54,-0.7,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
+USFD,113.34,114.16,-0.7,Consumer Defensive,Food Distribution,食品・お菓子
+AJG,289.47,291.8,-0.8,Financial Services,Insurance Brokers,保険代理店・仲介
+EW,107.05,107.88,-0.8,Healthcare,Medical Devices,循環器
+NATL,49.64,50.02,-0.8,Technology,Software - Application,フィンテック・決済
+RGT,15.46,15.58,-0.8,Financial Services,Asset Management,
+PACS,49.86,50.26,-0.8,Healthcare,Medical Care Facilities,在宅医療・介護
+BWIN,32.22,32.49,-0.8,Financial Services,Insurance Brokers,保険代理店・仲介
+AMGN,481.12,485.35,-0.9,Healthcare,Drug Manufacturers - General,免疫・炎症
+MMM,191.49,193.14,-0.9,Industrials,Conglomerates,電力網・電気設備
+AER,176.11,177.62,-0.9,Industrials,Rental & Leasing Services,航空機・部品
+AWK,157.53,159.0,-0.9,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
+ABM,55.14,55.63,-0.9,Industrials,Specialty Business Services,施設管理・ユニフォーム
+IPAR,141.22,142.65,-1.0,Consumer Defensive,Household & Personal Products,美容・化粧品
+OGE,51.57,52.09,-1.0,Utilities,Utilities - Regulated Electric,発電・ガスタービン
+TMO,714.15,721.63,-1.0,Healthcare,Diagnostics & Research,分析・研究機器
+PERI,11.33,11.45,-1.0,Communication Services,Advertising Agencies,広告・マーケティング
+MSCI,665.2,672.18,-1.0,Financial Services,Financial Data & Stock Exchanges,取引所・指数・データ
+WM,243.54,246.32,-1.1,Industrials,Waste Management,廃棄物・リサイクル
+HCSG,26.24,26.54,-1.1,Healthcare,Medical Care Facilities,病院・外来手術
+EXPD,205.71,207.94,-1.1,Industrials,Integrated Freight & Logistics,物流・宅配
+VREX,18.38,18.58,-1.1,Healthcare,Medical Devices,診断・検査
+DUK,130.67,132.17,-1.1,Utilities,Utilities - Regulated Electric,原子力・ウラン
+FCN,211.47,213.91,-1.1,Industrials,Consulting Services,コンサル・政府向け
+MRSH,215.69,218.04,-1.1,Financial Services,Insurance Brokers,保険代理店・仲介
+LNG,325.79,329.58,-1.1,Energy,Oil & Gas Midstream,LNG・天然ガス
+KNTK,59.26,59.89,-1.1,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+VCTR,126.66,128.21,-1.2,Financial Services,Asset Management,資産運用・PE
+CBLL,29.64,30.0,-1.2,Healthcare,Medical Devices,神経
+MDLZ,67.01,67.81,-1.2,Consumer Defensive,Confectioners,食品・お菓子
+WTRG,47.46,48.03,-1.2,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
+HLT,375.16,379.61,-1.2,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
+PGNY,37.46,37.92,-1.2,Healthcare,Healthcare Plans,医療保険・メディケア
+ROP,486.53,492.57,-1.2,Technology,Software - Application,業務SaaS
+EXPO,92.9,94.04,-1.2,Industrials,Engineering & Construction,建設・インフラ工事
+CMTV,48.99,49.63,-1.3,Financial Services,Banks - Regional,
+AAPL,354.05,358.54,-1.3,Technology,Consumer Electronics,PC・スマホ・家電
+WAT,480.19,486.44,-1.3,Healthcare,Diagnostics & Research,分析・研究機器
+SBUX,108.55,110.01,-1.3,Consumer Cyclical,Restaurants,外食・カフェ
+APPN,56.95,57.69,-1.3,Technology,Software - Infrastructure,AI・データ分析
+MLAB,143.7,145.63,-1.3,Technology,Scientific & Technical Instruments,
+CARL,25.66,26.0,-1.3,Healthcare,Health Information Services,医療IT・データ
+LLY,1424.1,1443.5,-1.3,Healthcare,Drug Manufacturers - General,循環器・腎臓
+FDS,338.01,342.51,-1.3,Financial Services,Financial Data & Stock Exchanges,資産運用・PE
+GDYN,14.67,14.88,-1.4,Technology,Information Technology Services,AI・データ分析
+MICC,20.14,20.42,-1.4,Consumer Defensive,Packaged Foods,
+PRGO,16.64,16.87,-1.4,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
+SO,95.31,96.7,-1.4,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
+SBRA,21.96,22.27,-1.4,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
+ED,119.95,121.69,-1.4,Utilities,Utilities - Regulated Electric,電力網・電気設備
+TLS,9.86,10.0,-1.4,Technology,Software - Infrastructure,サイバーセキュリティ
+UTL,55.31,56.12,-1.4,Utilities,Utilities - Diversified,電力網・電気設備
+VNT,45.58,46.29,-1.5,Technology,Scientific & Technical Instruments,車載・EV
+SAIC,167.05,169.67,-1.5,Technology,Information Technology Services,AI・データ分析
+INFU,15.05,15.28,-1.5,Healthcare,Medical Devices,がん治療機器
+ITT,228.97,232.54,-1.5,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
+VLTO,118.42,120.33,-1.6,Industrials,Pollution & Treatment Controls,水・ポンプ・バルブ
+TVC,23.7,24.09,-1.6,Unknown,,
+MNDO,1.25,1.27,-1.6,Technology,Software - Application,フィンテック・決済
+CLMB,45.0,45.71,-1.6,Technology,Electronics & Computer Distribution,AI・データセンター
+XHR,22.22,22.59,-1.6,Real Estate,REIT - Hotel & Motel,ホテル
+PSA,337.31,342.76,-1.6,Real Estate,REIT - Industrial,トランクルーム
+ECL,309.57,315.01,-1.7,Basic Materials,Specialty Chemicals,衛生・水処理
+RPRX,71.49,72.76,-1.7,Healthcare,Biotechnology,創薬支援・ロイヤリティ
+COST,1085.86,1105.04,-1.7,Consumer Defensive,Discount Stores,ディスカウント・量販
+TFX,166.32,169.22,-1.7,Healthcare,Medical Instruments & Supplies,診断・検査
+NRC,26.75,27.2,-1.7,Healthcare,Health Information Services,
+GCT,70.51,71.71,-1.7,Technology,Software - Infrastructure,EC・小売
+ELF,123.16,125.23,-1.7,Consumer Defensive,Household & Personal Products,美容・化粧品
+WMG,33.51,34.1,-1.7,Communication Services,Entertainment,動画・音楽・配信
+CHD,112.83,114.74,-1.7,Consumer Defensive,Household & Personal Products,日用品
+MAX,14.9,15.15,-1.7,Communication Services,Internet Content & Information,
+VRSN,331.19,337.42,-1.8,Technology,Software - Infrastructure,データ・クラウド基盤
+SGHT,12.65,12.88,-1.8,Healthcare,Medical Devices,眼科
+GKOS,265.27,270.14,-1.8,Healthcare,Medical Devices,眼科
+SPG,231.0,235.27,-1.8,Real Estate,REIT - Retail,商業施設・ネットリース
+MITK,19.77,20.14,-1.8,Technology,Software - Application,サイバーセキュリティ
+MCK,1084.41,1104.08,-1.8,Healthcare,Medical Distribution,薬局・医薬品流通
+JXG,15.13,15.4,-1.8,Consumer Cyclical,Apparel Manufacturing,日用品
+CTKB,6.7,6.82,-1.8,Healthcare,Medical Devices,分析・研究機器
+CON,43.68,44.54,-1.9,Healthcare,Medical Care Facilities,検査・画像診断
+RMNI,5.54,5.65,-1.9,Technology,Software - Application,AI・データ分析
+COR,363.36,370.37,-1.9,Healthcare,Medical Distribution,薬局・医薬品流通
+CL,99.05,100.99,-1.9,Consumer Defensive,Household & Personal Products,日用品
+KO,97.05,98.93,-1.9,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
+BSBK,9.25,9.43,-1.9,Financial Services,Banks - Regional,
+KIM,25.29,25.78,-1.9,Real Estate,REIT - Retail,商業施設・ネットリース
+NDSN,332.03,338.59,-1.9,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
+RCEL,17.29,17.65,-2.0,Healthcare,Medical Devices,創傷・皮膚
+KNSA,107.81,109.97,-2.0,Healthcare,Drug Manufacturers - Specialty & Generic,循環器・腎臓
+SBGI,16.58,16.91,-2.0,Communication Services,Broadcasting,動画・音楽・配信
+MORN,243.36,248.65,-2.1,Financial Services,Financial Data & Stock Exchanges,資産運用・PE
+KNSL,407.54,416.26,-2.1,Financial Services,Insurance - Property & Casualty,労災・企業保険
+KIDS,33.53,34.26,-2.1,Healthcare,Medical Devices,整形外科・脊椎
+DRI,239.6,244.79,-2.1,Consumer Cyclical,Restaurants,外食・カフェ
+DHR,235.62,240.61,-2.1,Healthcare,Diagnostics & Research,診断・検査
+NET,376.0,384.01,-2.1,Technology,Software - Infrastructure,データ・クラウド基盤
+CRCT,9.67,9.88,-2.1,Technology,Computer Hardware,PC・スマホ・家電
+EVRG,86.37,88.26,-2.1,Utilities,Utilities - Regulated Electric,原子力・ウラン
+VSTS,16.19,16.53,-2.1,Industrials,Rental & Leasing Services,施設管理・ユニフォーム
+XERS,18.53,18.94,-2.2,Healthcare,Drug Manufacturers - Specialty & Generic,内分泌
+HWBK,40.38,41.27,-2.2,Financial Services,Banks - Regional,
+RSG,249.96,255.56,-2.2,Industrials,Waste Management,廃棄物・リサイクル
+CET,52.84,54.09,-2.3,Financial Services,Asset Management,
+TOP,17.3,17.7,-2.3,Financial Services,Capital Markets,オンライン証券・取引
+FLYW,23.68,24.24,-2.3,Technology,Software - Infrastructure,フィンテック・決済
+MTW,24.01,24.58,-2.3,Industrials,Farm & Heavy Construction Machinery,トラック・バス・特装車
+MSEX,58.12,59.47,-2.3,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
+NOMD,12.15,12.44,-2.3,Consumer Defensive,Packaged Foods,食品・お菓子
+WLYB,53.19,54.46,-2.3,Communication Services,Publishing,教育
+ALL,266.73,272.88,-2.3,Financial Services,Insurance - Property & Casualty,自動車保険
+MSI,553.33,566.97,-2.4,Technology,Communication Equipment,
+U,52.31,53.61,-2.4,Technology,Software - Application,ゲーム・3D
+ALLE,188.11,192.74,-2.4,Industrials,Security & Protection Services,警備・防犯・安全
+EL,115.18,118.0,-2.4,Consumer Defensive,Household & Personal Products,美容・化粧品
+CARS,13.24,13.56,-2.4,Communication Services,Internet Content & Information,EC・小売
+FERG,258.29,264.74,-2.4,Industrials,Industrial Distribution,水・ポンプ・バルブ
+MGYR,22.33,22.89,-2.4,Financial Services,Banks - Regional,
+TAK,22.57,23.12,-2.4,Healthcare,Drug Manufacturers - Specialty & Generic,希少疾患・遺伝子
+PLX,3.27,3.35,-2.4,Healthcare,Biotechnology,
+ARMK,60.54,62.12,-2.5,Industrials,Specialty Business Services,施設管理・ユニフォーム
+AMPH,29.69,30.44,-2.5,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
+PCOR,79.29,81.31,-2.5,Technology,Software - Application,業務SaaS
+BGIN,5.93,6.08,-2.5,Technology,Computer Hardware,
+KMI,33.27,34.13,-2.5,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+MTD,1718.87,1762.28,-2.5,Healthcare,Diagnostics & Research,分析・研究機器
+ABNB,185.76,190.5,-2.5,Consumer Cyclical,Travel Services,ホテル・旅行・クルーズ
+AFL,125.01,128.29,-2.6,Financial Services,Insurance - Life,医療・歯科保険
+EVER,29.8,30.6,-2.6,Communication Services,Internet Content & Information,EC・小売
+R,294.68,302.63,-2.6,Industrials,Rental & Leasing Services,物流・宅配
+TPC,98.59,101.25,-2.6,Industrials,Engineering & Construction,建設・インフラ工事
+CBNA,51.45,52.85,-2.6,Financial Services,Banks - Regional,
+BIIB,300.06,308.25,-2.7,Healthcare,Drug Manufacturers - General,神経・精神
+BALL,66.02,67.86,-2.7,Consumer Cyclical,Packaging & Containers,飲料・お酒
+STE,258.36,265.66,-2.7,Healthcare,Medical Devices,手術・ロボット
+GNE,18.68,19.19,-2.7,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
+ZBH,107.32,110.43,-2.8,Healthcare,Medical Devices,整形外科・脊椎
+BBIO,88.61,91.12,-2.8,Healthcare,Biotechnology,希少疾患・遺伝子
+GWW,1460.38,1502.61,-2.8,Industrials,Industrial Distribution,水・ポンプ・バルブ
+TGT,173.68,178.7,-2.8,Consumer Defensive,Discount Stores,ディスカウント・量販
+CR,223.11,229.53,-2.8,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
+UVE,47.6,48.98,-2.8,Financial Services,Insurance - Property & Casualty,保険代理店・仲介
+TTC,105.76,108.84,-2.8,Industrials,Tools & Accessories,建機・農機
+CWT,50.28,51.75,-2.8,Utilities,Utilities - Regulated Water,水・ポンプ・バルブ
+CZR,29.55,30.41,-2.8,Consumer Cyclical,Resorts & Casinos,スポーツベッティング・カジノ
+DD,155.98,160.72,-2.9,Basic Materials,Specialty Chemicals,包装・容器
+ACCO,5.42,5.58,-2.9,Industrials,Business Equipment & Supplies,工具・作業用品
+IHS,8.48,8.73,-2.9,Real Estate,Real Estate Services,通信塔
+OOMA,22.71,23.38,-2.9,Technology,Software - Application,通信・ネットワーク
+REYN,25.88,26.69,-3.0,Consumer Cyclical,Packaging & Containers,住宅・リフォーム
+CINF,187.26,193.12,-3.0,Financial Services,Insurance - Property & Casualty,労災・企業保険
+G,46.29,47.73,-3.0,Technology,Information Technology Services,AI・データ分析
+BDX,214.56,221.24,-3.0,Healthcare,Medical Instruments & Supplies,診断・検査
+OKE,93.59,96.44,-3.0,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+UPBD,29.39,30.31,-3.0,Technology,Software - Application,フィンテック・決済
+CTAS,221.75,228.58,-3.0,Industrials,Specialty Business Services,施設管理・ユニフォーム
+BNED,13.53,13.95,-3.0,Consumer Cyclical,Specialty Retail,スポーツ・アパレル
+WRB,76.86,79.34,-3.1,Financial Services,Insurance - Property & Casualty,専門保険（E&S）
+PLUS,100.81,104.0,-3.1,Technology,Software - Application,業務SaaS
+DLTR,149.9,154.65,-3.1,Consumer Defensive,Discount Stores,ディスカウント・量販
+ABBV,290.91,300.28,-3.1,Healthcare,Drug Manufacturers - General,免疫・炎症
+AMRX,22.74,23.46,-3.1,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
+H,195.5,201.75,-3.1,Consumer Cyclical,Lodging,ホテル・旅行・クルーズ
+MAS,85.24,87.93,-3.1,Industrials,Building Products & Equipment,水・ポンプ・バルブ
+XEL,79.78,82.41,-3.2,Utilities,Utilities - Regulated Electric,原子力・ウラン
+VZ,49.03,50.66,-3.2,Communication Services,Telecom Services,通信・光回線
+TGLS,57.46,59.35,-3.2,Basic Materials,Building Materials,鉄鋼・アルミ
+PGR,231.57,239.14,-3.2,Financial Services,Insurance - Property & Casualty,労災・企業保険
+RLI,66.21,68.43,-3.2,Financial Services,Insurance - Property & Casualty,労災・企業保険
+SGU,12.88,13.31,-3.2,Energy,Oil & Gas Refining & Marketing,精製・燃料販売
+MGLD,1.97,2.03,-3.2,Financial Services,Asset Management,取引所・指数・データ
+IEX,232.38,239.96,-3.2,Industrials,Specialty Industrial Machinery,水・ポンプ・バルブ
+FTV,66.23,68.43,-3.2,Technology,Scientific & Technical Instruments,センサー・計測
+PAG,213.12,220.45,-3.3,Consumer Cyclical,Auto & Truck Dealerships,自動車・部品
+OHI,48.64,50.32,-3.3,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
+MET,99.56,102.96,-3.3,Financial Services,Insurance - Life,生命保険・年金
+GIC,44.89,46.42,-3.3,Industrials,Industrial Distribution,電力網・電気設備
+INN,7.25,7.5,-3.3,Real Estate,REIT - Hotel & Motel,ホテル
+COTY,4.4,4.55,-3.3,Consumer Defensive,Household & Personal Products,美容・化粧品
+CSL,406.82,420.86,-3.3,Industrials,Building Products & Equipment,空調・建材
+SKWD,63.44,65.63,-3.3,Financial Services,Insurance - Property & Casualty,労災・企業保険
+USPH,97.93,101.36,-3.4,Healthcare,Medical Care Facilities,検査・画像診断
+KMB,108.21,112.05,-3.4,Consumer Defensive,Household & Personal Products,日用品
+GRDN,53.2,55.1,-3.4,Healthcare,Medical Care Facilities,薬局・医薬品流通
+VTRS,20.21,20.93,-3.4,Healthcare,Drug Manufacturers - Specialty & Generic,ジェネリック・市販薬
+AEYE,13.82,14.3,-3.4,Technology,Software - Application,業務SaaS
+CCSI,43.14,44.69,-3.5,Technology,Software - Infrastructure,ヘルスケアIT
+ATR,141.18,146.35,-3.5,Healthcare,Medical Instruments & Supplies,
+BEKE,18.9,19.59,-3.5,Real Estate,Real Estate Services,不動産仲介・サービス
+CPK,136.7,141.7,-3.5,Utilities,Utilities - Regulated Gas,LNG・天然ガス
+ICLR,208.0,215.48,-3.5,Healthcare,Diagnostics & Research,受託研究（CRO）
+SN,254.95,264.23,-3.5,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
+JAZZ,252.46,261.62,-3.5,Healthcare,Biotechnology,神経・精神
+HMR,1.89,1.96,-3.6,Industrials,Marine Shipping,タンカー・LNG船
+D,67.79,70.29,-3.6,Utilities,Utilities - Regulated Electric,再エネ・蓄電池
+OGS,85.19,88.41,-3.6,Utilities,Utilities - Regulated Gas,パイプライン・貯蔵
+ITRI,103.16,107.02,-3.6,Technology,Scientific & Technical Instruments,センサー・計測
+WLY,53.32,55.31,-3.6,Communication Services,Publishing,教育
+RCL,329.88,342.37,-3.6,Consumer Cyclical,Travel Services,ホテル・旅行・クルーズ
+TW,127.82,132.6,-3.6,Financial Services,Capital Markets,取引所・指数・データ
+VVV,38.83,40.27,-3.6,Consumer Cyclical,Auto & Truck Dealerships,自動車・部品
+ERIE,275.38,285.63,-3.6,Financial Services,Insurance Brokers,
+OKTA,223.47,232.17,-3.7,Technology,Software - Infrastructure,サイバーセキュリティ
+GILD,171.72,178.29,-3.7,Healthcare,Drug Manufacturers - General,感染症・ワクチン
+IOT,43.37,45.02,-3.7,Technology,Software - Infrastructure,データ・クラウド基盤
+ITW,284.55,295.41,-3.7,Industrials,Specialty Industrial Machinery,建設・インフラ工事
+EPD,37.35,38.8,-3.7,Energy,Oil & Gas Midstream,LNG・天然ガス
+RGA,269.02,279.48,-3.7,Financial Services,Insurance - Reinsurance,再保険
+MBBC,14.92,15.49,-3.7,Financial Services,Banks - Regional,
+PD,17.29,17.95,-3.7,Technology,Software - Application,AI・データ分析
+ATEX,110.79,115.06,-3.7,Communication Services,Telecom Services,通信・光回線
+SEIC,107.52,111.63,-3.7,Financial Services,Asset Management,資産運用・PE
+WAB,293.82,305.15,-3.7,Industrials,Railroads,鉄道
+FUSB,16.55,17.2,-3.8,Financial Services,Banks - Regional,
+TAC,14.33,14.89,-3.8,Utilities,Utilities - Independent Power Producers,再エネ・蓄電池
+UPS,114.55,119.13,-3.8,Industrials,Integrated Freight & Logistics,物流・宅配
+CNI,124.92,129.88,-3.8,Industrials,Railroads,鉄道
+PROV,17.86,18.57,-3.8,Financial Services,Banks - Regional,
+LSBK,18.27,18.99,-3.8,Financial Services,Banks - Regional,
+SIRI,32.29,33.6,-3.9,Communication Services,Entertainment,動画・音楽・配信
+SGRY,25.91,26.96,-3.9,Healthcare,Medical Care Facilities,病院・外来手術
+AIZ,314.42,327.18,-3.9,Financial Services,Insurance - Property & Casualty,住宅・災害保険
+APOG,46.62,48.5,-3.9,Industrials,Building Products & Equipment,建設・インフラ工事
+CRVL,89.86,93.48,-3.9,Financial Services,Insurance Brokers,労災・企業保険
+CDNA,85.0,88.47,-3.9,Healthcare,Diagnostics & Research,循環器
+GATX,191.46,199.25,-3.9,Industrials,Rental & Leasing Services,鉄道
+SHW,354.73,369.12,-3.9,Basic Materials,Specialty Chemicals,塗料・特殊化学
+SMC,34.68,36.09,-3.9,Energy,Oil & Gas Midstream,パイプライン・貯蔵
+LAMR,156.96,163.4,-3.9,Real Estate,REIT - Specialty,広告看板
+EPR,60.23,62.67,-3.9,Real Estate,REIT - Specialty,カジノ・娯楽施設
+ZIP,6.48,6.75,-4.0,Communication Services,Internet Content & Information,EC・小売
+APD,310.55,323.63,-4.0,Basic Materials,Specialty Chemicals,産業ガス
+CPA,147.29,153.39,-4.0,Industrials,Airlines,航空会社
+MSGE,84.92,88.42,-4.0,Communication Services,Entertainment,ライブ・スポーツ興行
+PRMB,24.12,25.13,-4.0,Consumer Defensive,Beverages - Non-Alcoholic,飲料・お酒
+SMP,43.8,45.64,-4.0,Consumer Cyclical,Auto Parts,自動車・部品
+HIPO,37.01,38.58,-4.1,Financial Services,Insurance - Property & Casualty,専門保険（E&S）
+CSX,50.78,52.94,-4.1,Industrials,Railroads,鉄道
+ES,71.47,74.51,-4.1,Utilities,Utilities - Regulated Electric,水・ポンプ・バルブ
+CLST,17.4,18.15,-4.1,Financial Services,Banks - Regional,
+SWIM,8.56,8.93,-4.1,Industrials,Building Products & Equipment,
+FMX,127.12,132.53,-4.1,Consumer Defensive,Beverages - Brewers,飲料・お酒
+CRT,13.3,13.89,-4.2,Energy,Oil & Gas E&P,建材・セメント
+AEE,111.82,116.71,-4.2,Utilities,Utilities - Regulated Electric,原子力・ウラン
+TRP,66.94,69.85,-4.2,Energy,Oil & Gas Midstream,LNG・天然ガス
+AMT,186.76,194.86,-4.2,Real Estate,REIT - Specialty,通信塔
+MGEE,79.57,83.15,-4.3,Utilities,Utilities - Regulated Electric,電力網・電気設備
+HR,20.42,21.33,-4.3,Real Estate,REIT - Healthcare Facilities,医療・高齢者施設
+GD,376.93,394.06,-4.3,Industrials,Aerospace & Defense,航空機・部品
+CBFV,39.36,41.11,-4.3,Financial Services,Banks - Regional,
+BBY,101.75,106.28,-4.3,Consumer Cyclical,Specialty Retail,家電・ゲーム販売
+TRNS,106.73,111.58,-4.3,Industrials,Specialty Business Services,コンサル・政府向け
+VRTX,540.0,564.12,-4.3,Healthcare,Biotechnology,希少疾患・遺伝子
+DSGX,91.85,95.99,-4.3,Technology,Software - Application,業務SaaS
+BTSG,69.79,72.91,-4.3,Healthcare,Health Information Services,薬局・医薬品流通
+SKY,95.05,99.38,-4.4,Consumer Cyclical,Residential Construction,住宅・リフォーム
+WEN,9.28,9.71,-4.4,Consumer Cyclical,Restaurants,外食・カフェ
+RLGT,9.67,10.11,-4.4,Industrials,Integrated Freight & Logistics,物流・宅配
+CROX,157.34,164.61,-4.4,Consumer Cyclical,Footwear & Accessories,アパレル・靴
+PPG,122.79,128.39,-4.4,Basic Materials,Specialty Chemicals,塗料・特殊化学
+GFF,103.27,108.01,-4.4,Industrials,Building Products & Equipment,空調・建材
+GGT,3.77,3.95,-4.4,Financial Services,Asset Management,取引所・指数・データ
+PAYC,261.98,274.16,-4.4,Technology,Software - Application,業務SaaS
+UNP,294.0,307.73,-4.5,Industrials,Railroads,鉄道
 TSN,64.0,66.99,-4.5,Consumer Defensive,Farm Products,食品・お菓子
-BCO,128.53,134.63,-4.5,Industrials,Security & Protection Services,警備・防犯・安全
-NAVN,29.21,30.58,-4.5,Technology,Software - Application,AI・データ分析
-AFG,153.92,161.19,-4.5,Financial Services,Insurance - Property & Casualty,専門保険（E&S）
-OKE,92.0,96.44,-4.6,Energy,Oil & Gas Midstream,パイプライン・貯蔵
-ACHC,37.02,38.8,-4.6,Healthcare,Medical Care Facilities,行動医療・依存症
-PVH,95.51,100.11,-4.6,Consumer Cyclical,Apparel Manufacturing,アパレル・靴
-CROX,156.98,164.61,-4.6,Consumer Cyclical,Footwear & Accessories,アパレル・靴
-VCTR,122.36,128.21,-4.6,Financial Services,Asset Management,資産運用・PE
-ERIE,276.3,289.63,-4.6,Financial Services,Insurance Brokers,
-RSVR,10.63,11.14,-4.6,Communication Services,Entertainment,動画・音楽・配信
-LAMR,155.93,163.4,-4.6,Real Estate,REIT - Specialty,広告看板
-EXEL,69.42,72.75,-4.6,Healthcare,Biotechnology,がん
-TRP,66.59,69.85,-4.7,Energy,Oil & Gas Midstream,LNG・天然ガス
-QLYS,232.26,243.81,-4.7,Technology,Software - Infrastructure,サイバーセキュリティ
-PFE,28.92,30.35,-4.7,Healthcare,Drug Manufacturers - General,循環器・腎臓
-TRNS,106.29,111.58,-4.7,Industrials,Specialty Business Services,コンサル・政府向け
+TGTX,67.31,70.48,-4.5,Healthcare,Biotechnology,神経・精神
+J,152.7,159.86,-4.5,Industrials,Engineering & Construction,建設・インフラ工事
+CPHC,15.94,16.69,-4.5,Consumer Cyclical,Resorts & Casinos,スポーツベッティング・カジノ
+NSP,51.34,53.76,-4.5,Industrials,Staffing & Employment Services,人材派遣・採用
+HAYW,16.53,17.31,-4.5,Industrials,Electrical Equipment & Parts,水・ポンプ・バルブ
+BHC,8.84,9.26,-4.5,Healthcare,Drug Manufacturers - Specialty & Generic,神経・精神
+AVY,184.31,193.05,-4.5,Consumer Cyclical,Packaging & Containers,包装・容器
+HEI,357.26,374.67,-4.6,Industrials,Aerospace & Defense,航空機・部品
+RAL,72.68,76.16,-4.6,Technology,Electronic Components,センサー・計測
+DGICB,33.95,35.58,-4.6,Financial Services,Insurance - Property & Casualty,労災・企業保険
+SAIL,26.19,27.46,-4.6,Technology,Software - Infrastructure,サイバーセキュリティ
+EVF,4.77,5.0,-4.6,Financial Services,Asset Management,取引所・指数・データ
+EHC,135.91,142.51,-4.6,Healthcare,Medical Care Facilities,医療保険・メディケア
+EG,414.03,433.91,-4.6,Financial Services,Insurance - Reinsurance,再保険
+HMN,51.24,53.73,-4.6,Financial Services,Insurance - Property & Casualty,生命保険・年金
+MRNA,256.68,269.0,-4.6,Healthcare,Biotechnology,感染症・ワクチン
+RSVR,10.62,11.14,-4.7,Communication Services,Entertainment,動画・音楽・配信
+LIN,517.4,543.18,-4.7,Basic Materials,Specialty Chemicals,産業ガス
 HHS,4.43,4.65,-4.7,Industrials,Conglomerates,ロボット・自動化
-LNT,73.27,76.85,-4.7,Utilities,Utilities - Regulated Electric,
-HIPO,36.78,38.58,-4.7,Financial Services,Insurance - Property & Casualty,専門保険（E&S）
-MHK,149.23,156.6,-4.7,Consumer Cyclical,"Furnishings, Fixtures & Appliances",住宅・リフォーム
-SOLV,87.98,92.44,-4.8,Healthcare,Medical Instruments & Supplies,創傷・皮膚
-NSC,334.78,351.53,-4.8,Industrials,Railroads,鉄道
-BAX,26.98,28.33,-4.8,Healthcare,Medical Instruments & Supplies,手術・ロボット
-NVS,157.03,164.98,-4.8,Healthcare,Drug Manufacturers - General,循環器・腎臓
-GCL,1.54,1.62,-4.9,Communication Services,Electronic Gaming & Multimedia,ゲーム・3D
-ZIP,6.42,6.75,-4.9,Communication Services,Internet Content & Information,EC・小売
-MGEE,79.1,83.15,-4.9,Utilities,Utilities - Regulated Electric,電力網・電気設備
-EPD,36.89,38.8,-4.9,Energy,Oil & Gas Midstream,LNG・天然ガス
-CCSI,42.46,44.69,-5.0,Technology,Software - Infrastructure,ヘルスケアIT
-AVA,39.32,41.38,-5.0,Utilities,Utilities - Diversified,電力網・電気設備
-DIN,36.93,38.86,-5.0,Consumer Cyclical,Restaurants,外食・カフェ
-HMN,51.05,53.73,-5.0,Financial Services,Insurance - Property & Casualty,生命保険・年金
-PFGC,110.84,116.65,-5.0,Consumer Defensive,Food Distribution,食品・お菓子
+LTH,47.27,49.62,-4.7,Consumer Cyclical,Leisure,フィットネス・健康
+IQV,266.06,279.36,-4.8,Healthcare,Diagnostics & Research,受託研究（CRO）
+SIBN,24.84,26.1,-4.8,Healthcare,Medical Devices,整形外科・脊椎
+FCAP,65.28,68.56,-4.8,Financial Services,Banks - Regional,
+EMR,161.98,170.2,-4.8,Industrials,Specialty Industrial Machinery,ロボット・自動化
+FAST,52.89,55.55,-4.8,Industrials,Industrial Distribution,建設・インフラ工事
+TDC,36.06,37.88,-4.8,Technology,Software - Infrastructure,AI・データ分析
+PVH,95.27,100.11,-4.8,Consumer Cyclical,Apparel Manufacturing,アパレル・靴
+KMDA,8.87,9.32,-4.8,Healthcare,Drug Manufacturers - Specialty & Generic,循環器・腎臓
+CVCO,675.34,710.08,-4.9,Consumer Cyclical,Residential Construction,住宅・リフォーム
+RL,392.07,412.07,-4.9,Consumer Cyclical,Apparel Manufacturing,アパレル・靴
+TDY,657.31,691.3,-4.9,Technology,Scientific & Technical Instruments,センサー・計測
+EPC,28.03,29.51,-5.0,Consumer Defensive,Household & Personal Products,美容・化粧品
+FOX,63.73,67.07,-5.0,Unknown,,
