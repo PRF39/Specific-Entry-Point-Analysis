@@ -687,6 +687,11 @@
   "sector": "Healthcare",
   "summary": "AN2 Therapeutics, Inc., a biopharmaceutical company, focuses on discovering and developing novel small molecule therapeutics. The company's initial candidate includes epetraborole, which is phase 3 clinical trial as a once-daily oral treatment for patients with non-tuberculous mycobacterial lung disease, as well as studying for the treatment of acute melioidosis. It also develops AN2-502998 (AN15368), an investigational, boron-based small molecule in development for the treatment of chronic Chagas disease that is in preclinical trials; and has various research programs targeting the development of novel compounds in oncology and infectious disease based on its boron chemistry platform. It has a license agreement with Anacor Pharmaceuticals, Inc. to use, develop, manufacture, commercialize compounds and products, including epetraborole for the treatment, diagnosis, or prevention of various human diseases; and Brii Biosciences Limited to research, develop, manufacture, and commercialize "
  },
+ "AOMC": {
+  "industry": "Other Industrial Metals & Mining",
+  "sector": "Basic Materials",
+  "summary": "American Ocean Minerals Corporation engages in establishing global supply chain for critical minerals and rare earth elements sourced from polymetallic nodules, containing minerals central to battery technology and the energy transition. The company offers various services for exploration of deep-sea critical minerals, including nickel, cobalt, copper, and manganese, such as deep ocean exploration, harvesting, and strategic partnerships. It also offers a platform that unites AOM-controlled and contracted areas with research and harvesting ships, logistics management, and U.S.-based processing. The company was incorporated in 2025 and is based in Tampa, Florida."
+ },
  "AOMR": {
   "industry": "REIT - Mortgage",
   "sector": "Real Estate",
@@ -2492,6 +2497,11 @@
   "industry": "Healthcare Plans",
   "sector": "Healthcare",
   "summary": "Centene Corporation operates as a managed care company that provides programs and services to under-insured families, and commercial organizations in the United States. It operates through four segments: Medicaid, Medicare, Commercial, and Other. The Medicaid segment offers the temporary assistance for needy families; medicaid expansion; aged, blind, or disabled; and children's health insurance programs, as well as long-term services and supports; foster care; and medicare-medicaid plans. This segment also provides healthcare products and services. The Medicare segment offers special needs and medicare supplement, and prescription drug plans. The Commercial segment provides health insurance marketplace product for individual and commercial group. The Other segment operates clinical healthcare and pharmacies, as well as offers vision and dental, behavioral health, and centralized services. It provides services through primary and specialty care physicians, hospitals, behavioral health p"
+ },
+ "CNEY": {
+  "industry": "Specialty Chemicals",
+  "sector": "Basic Materials",
+  "summary": "CN Energy Group. Inc., through its subsidiaries, manufactures and supplies wood-based activated carbon in China and the United States. The company's activated carbon is used in pharmaceutical and industrial manufacturing, water purification, environmental protection, and food and beverage production. It also engages in the generation and supply of biomass electricity; sale of minerals, stone, metal and construction materials, wood, chemical materials and products, and rubber and paper products; management and conversion of forest and natural ecosystem; and provision of robotics products, automation tools, and related software solutions to small and medium-sized industrial, logistics, and service businesses. The company was founded in 2009 and is headquartered in Lishui, China."
  },
  "CNI": {
   "industry": "Railroads",
@@ -12437,6 +12447,11 @@
   "industry": "Software - Application",
   "sector": "Technology",
   "summary": "Clear Secure, Inc. operates a secure identity platform under the CLEAR brand name primarily in the United States. It provides secure identity platform, a multi-layered infrastructure consisting of front-end, including enrollment, verification, and linking, as well as back-end. The company also offers CLEAR Plus, a consumer aviation subscription service, which enables access to predictable entry lanes in airport security checkpoints, as well as access to broader network; and CLEAR mobile app, which is used to enroll new members and improve the experience for existing members. In addition, it provides RESERVE powered by CLEAR to reservation spot for airport locations; Home to Gate, a feature to help travelers plan and time their trip to the airport; CLEAR1, a B2B offering that extends secure identity platform to partners to create friction-free experiences for their customers; CLEAR ID, a free and mobile digital ID that allow any traveler to verify their identity; CLEAR Concierge which e"
+ },
+ "YSXT": {
+  "industry": "Specialty Business Services",
+  "sector": "Industrials",
+  "summary": "YSX Tech. Co., Ltd, through its subsidiaries, provides business solutions in China. It operates through three segments: Auto Insurance Aftermarket Value-Added Services; Other Scenario-Based Customized Services; and Software Development and Information Technology Services. The company offers vehicle safety inspection and check services, including gearbox, transmission, steering system, multi-point, vehicle electronic system, and brake system inspection services; vehicle driving risk screening services; designated driver and rescue services, such as arranging designated drivers, car jump-start, and towing services; and vehicle maintenance and other value-added services comprising car wash, windshield and windscreen wiper maintenance, four-wheel positioning, tire repair and rotation, vehicle body paint, air conditioning system maintenance, engine inspection and maintenance, oil change, car waxing, and battery services. It also provides other scenario-based customized services, which inclu"
  },
  "ZBH": {
   "industry": "Medical Devices",
