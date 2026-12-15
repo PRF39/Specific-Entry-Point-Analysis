@@ -867,7 +867,7 @@
   "summary": "Assembly Biosciences, Inc., a biotechnology company, develops therapeutic candidates for the treatment of viral diseases worldwide. Its pipeline includes long-acting helicase-primase inhibitors candidates, including ABI-5366 and ABI-1179, which are in Phase 1 clinical studies for recurrent genital herpes; and ABI-6250, an orally bioavailable hepatitis delta virus entry inhibitor that is in Phase 1a clinical study for the treatment of chronic hepatitis delta virus (HDV) infection. The company also develops ABI-4334, an orally bioavailable next generation capsid assembly modulator that is in Phase 1b study clinical trial for the treatment of chronic hepatitis B virus (HBV) infection; and ABI-7272, an oral broad-spectrum NNPI for the treatment of transplant-associated herpesviruses. It has an option, license, and collaboration agreement with Gilead Sciences, Inc. for the research and development of virology therapies. The company was formerly known as Ventrus Biosciences, Inc. and changed"
  },
  "ASMH": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "ASO": {
@@ -1044,6 +1044,10 @@
   "industry": "Medical Devices",
   "sector": "Healthcare",
   "summary": "Anteris Technologies Global Corp., a structural heart company, develops and commercializes minimally invasive medical devices to treat heart valve diseases. It offers the DurAVR transcatheter heart valve system, a novel transcatheter aortic valve for the treatment of severe aortic stenosis that is shaped to mimic the performance of a healthy human aortic valve. The company also develops ADAPT anti-calcification tissue, an anti-calcification preparation which transforms xenograft tissue into durable bioscaffolds that are used to mimic human tissue for surgical repair in multiple settings, including aortic valve replacement; and ComASUR delivery system, a physician-developed balloon expandable delivery system that contains a reinforced steerable catheter for a precise deflection through the heart anatomy in a controlled manner to avoid damage to the aorta. Anteris Technologies Global Corp. is based in Toowong, Australia."
+ },
+ "AVRX": {
+  "checked": "2026-12-15",
+  "sector": null
  },
  "AVT": {
   "industry": "Electronics & Computer Distribution",
@@ -1505,6 +1509,11 @@
   "sector": "Healthcare",
   "summary": "BioLife Solutions, Inc. develops, manufactures, and markets bioproduction products and services for the cell and gene therapy (CGT) industry in the United States, Europe, the Middle East, Africa, and internationally. The company's products are used in the basic and applied research, and commercial manufacturing of biologic-based therapies. It offers proprietary biopreservation media products, including HypoThermosol FRS and CryoStor Freeze Media that are formulated to mitigate preservation-induced, delayed-onset cell damage and death; bioproduction products, such as human platelet lysates for cell expansion and CellSeal closed system vials that are used in CGT; CryoCase cryo-compatible transparent rigid containers for closed-system fill and retrieval, and automated cell processing machines;  and the ThawSTAR line include automated thawing devices for frozen cell and gene therapies packaged in cryovials and cryobags. The company also provides evo shipping containers that are cloud-conne"
  },
+ "BLIV": {
+  "industry": "Software - Application",
+  "sector": "Technology",
+  "summary": "BeLive Holdings engages in the provision of technology solution for live commerce and shoppable short videos in Asia, Oceania, and Europe. It engages in the provision of enterprise-grade BeLive White Label solutions and cloud-based BeLive SaaS solutions; and sale of software development kits (SDK) to system integrators. The company is also involved in the investment activities; development of software and programming activities; and computer programming and system administration activities; creative agency dealing in content production and campaign marketing activities. BeLive Holdings was founded in 2014 and is headquartered in Singapore."
+ },
  "BLK": {
   "industry": "Asset Management",
   "sector": "Financial Services",
@@ -1660,7 +1669,7 @@
   "sector": null
  },
  "BPH": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "BPOP": {
@@ -3218,6 +3227,11 @@
   "sector": "Industrials",
   "summary": "T3 Defense Inc. acquires and operates aerospace and defense businesses in the United States and Israel. It engages in supplying generators for iron dome launchers and defense systems; defense and aerospace applications, including GPS-denied navigation, 3D mapping, simulation systems, and AI training platforms; design and manufacture of motion control systems for military and civilian use; and distribution of advanced drone payload systems for defense and homeland security markets. The company also offers unmanned arial systems and services; design, development, production, and manufacturing of serial, fully integrated electro-mechanical machines, and sophisticated assembly lines. In addition, it is involved in aviation and defense infrastructure, such as logistics hubs, maintenance, repair, and operations facilities, and aircraft modernization capabilities. The company was formerly known as Nukkleus Inc. and changed its name to T3 Defense Inc. in February 2026. T3 Defense Inc. was foun"
  },
+ "DFSC": {
+  "industry": "Aerospace & Defense",
+  "sector": "Industrials",
+  "summary": "DEFSEC Technologies Inc. engages in the development and commercialization of tactical systems for security, and personal defense markets. The company offers DEFSEC Lightning, a military digitization technology; Less-Lethal Munitions Systems, including PARA SHOT, a next-generation less-lethal system and ARWEN, a 40mm munition and new marking cartridge; It also provides BMA-Ready Solutions, including TAK and ATAK, tactical digital fires, battlefield laser detection system, and phantom tactical multi-function electromagnetic spectrum operations system. DEFSEC Technologies Inc. was formerly known as KWESST Micro Systems Inc. and changed its name to DEFSEC Technologies Inc. in June 2025. DEFSEC Technologies Inc. was founded in 2017 and is headquartered in Ottawa, Canada."
+ },
  "DGICA": {
   "industry": "Insurance - Property & Casualty",
   "sector": "Financial Services",
@@ -3896,6 +3910,11 @@
   "industry": "Software - Application",
   "sector": "Technology",
   "summary": "Elastic N.V., a search artificial intelligence (AI) company, provides software platforms to run in hybrid, public or private clouds, and multi-cloud environments in the United States and internationally. It primarily offers Elasticsearch Platform, a set of software products that ingest and store data from various sources and formats, as well as performs search, analysis, and visualization on that data. The company also provides Elastic search product a distributed, real-time vector database and analytics engine and data store for all types of data, including textual, numerical, geospatial, structured, and unstructured; Kibana, a user interface, management, and configuration interface for the platforms; Search & AI, a platform with retrieval algorithms and the ability to integrate with large language models; and elastic security, a security solution that provides unified protection to prevent, detect, and respond to threats. In addition, it offers Elastic Observability, a solution that "
+ },
+ "ESYN": {
+  "industry": "Restaurants",
+  "sector": "Consumer Cyclical",
+  "summary": "EnerSyn Global Inc. engages in the food and beverage business in Singapore and South Korea. The company provides Hapi Café, a health-focused dining destination offering a various nutritious meal, including Keto and plant-based options; Hapi Marketplace, a business-to-consumer platform featuring diverse product categories; and Hapi Wealth Builder, an educational program focused on wealth-building strategies; and provides participants the opportunity to attend courses, workshops, and coaching sessions in person fostering a collaborative learning environment for those dedicated to learning about investment in equities and wealth-building strategies. The company was formerly known as HWH International Inc. and change its name to EnerSyn Global Inc. in September 2026. The company was founded in 2021 and is based in Bethesda, Maryland."
  },
  "ETD": {
   "industry": "Furnishings, Fixtures & Appliances",
@@ -5409,7 +5428,7 @@
   "summary": "HSBC Holdings plc engages in the provision of banking and financial products and services worldwide. It operates through four segments: Hong Kong, UK, Corporate and Institutional Banking, and International Wealth and Premier Banking. The Hong Kong segment is involved in the retail banking and wealth and commercial banking of HSBC Hong Kong and Hang Seng Bank. The UK segment engages in UK retail banking and wealth, as well as first direct and M&S Bank, UK Commercial Banking, and HSBC Innovation Bank. The Corporate and Institutional Banking segment is involved in transaction banking and capital markets. The International Wealth and Premier Banking segment is involved in the business comprising premier banking outside of Hong Kong and the UK, its private bank, asset management, and insurance businesses. The company was founded in 1865 and is headquartered in London, the United Kingdom."
  },
  "HSBH": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "HSCS": {
@@ -5756,6 +5775,11 @@
   "industry": "Banks - Regional",
   "sector": "Financial Services",
   "summary": "Independent Bank Corp. operates as the bank holding company for Rockland Trust Company that provides commercial banking products and services to individuals and small-to-medium sized businesses in the United States. It provides interest checking, money market, and savings accounts, as well as demand deposits and time certificates of deposit. The company also offers commercial real estate and construction, commercial and industrial, small business, secured and unsecured commercial, and consumer real estate loans; term loans and revolving/nonrevolving lines of credit; overdraft protection and letters of credit; and residential mortgages and home equity loans and lines. In addition, it provides cash management services, such as ACH transaction processing, positive pay, and remote deposit services; investment management and trust services to individuals, institutions, small businesses, and charitable institutions; interchange fees; ATM fees; mobile, online, and telephone banking; estate se"
+ },
+ "INDP": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Indaptus Therapeutics, Inc., a clinical biotechnology company, engages in the development of various anti-cancer and anti-viral immunotherapy products. Its lead clinical candidate consists of Decoy20, which is used to produce single agent activity and/or combination therapy-based durable responses of lymphoma, hepatocellular, colorectal, and pancreatic tumors, and chronic hepatitis B virus, and human immunodeficiency virus infection, as well as for the treatment of advanced solid tumors. The company was formerly known as Intec Parent, Inc. and changed its name to Indaptus Therapeutics, Inc. in August 2021. Indaptus Therapeutics, Inc. is headquartered in New York, New York."
  },
  "INDV": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -6637,6 +6661,11 @@
   "industry": "Farm Products",
   "sector": "Consumer Defensive",
   "summary": "Limoneira Company operates as an agribusiness company in the United States and internationally. The company operates through four segments: Fresh Lemons, Lemon Packing, Avocados, and Other Agribusiness. It produces, processes, harvests, and packs oranges, specialty citrus, and wine grapes. The company also rents residential housing units and commercial office buildings, as well as leases land to third-party agricultural tenants. In addition, it is involved in the organic recycling operations; provision of farm management services; and development of land parcels, multi-family housing, and single-family homes. The company markets and sells its lemons directly to food service, wholesale, and retail customers; avocados, oranges, specialty citrus, and other crops to third-party packing houses; and wine grapes to wine producers. Limoneira Company was founded in 1893 and is headquartered in Santa Paula, California."
+ },
+ "LMRI": {
+  "industry": "Medical Devices",
+  "sector": "Healthcare",
+  "summary": "Lumexa Imaging Holdings, Inc. owns and operates diagnostic imaging centres in the United States. The company provides outpatient medical imaging services, such as magnetic resonance imaging (MRI), computed tomography (CT), and positron emission tomography (PET) services, as well as X-ray, ultrasound, and mammography diagnostic and screening imaging services. Lumexa Imaging Holdings, Inc. was founded in 2018 and is based in Raleigh, North Carolina."
  },
  "LMT": {
   "industry": "Aerospace & Defense",
@@ -7732,7 +7761,7 @@
   "summary": "Nicolet Bankshares, Inc. operates as the bank holding company for Nicolet National Bank that provides banking products and services for businesses and individuals in Wisconsin, Michigan, and Minnesota. The company accepts demand deposits, checking, savings, and money market accounts; various certificates of deposit; and individual retirement accounts. It also offers commercial loans, including commercial, industrial, and business loans and lines of credit; commercial real estate loans; agricultural (AG) production and AG real estate loans; commercial real estate investment loans; construction and land development loans; residential real estate loans, such as residential first lien and junior lien mortgages, home equity loans, and residential construction loans; and consumer loans. In addition, the company provides cash management, international banking, personal brokerage, safe deposit boxes, and trust and fiduciary services, as well as wealth management and retirement plan services. F"
  },
  "NIQ": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "NJR": {
@@ -9856,7 +9885,7 @@
   "summary": "Banco Santander, S.A. provides various financial products and services to individuals, small and medium-sized enterprises, large corporations, and public entities worldwide. The company operates through five segments: Retail & Commercial Banking, Digital Consumer Bank, Corporate & Investment Banking, Wealth Management & Insurance, and Payments. It offers demand and time deposits, mutual funds, and current and savings accounts; mortgages, consumer finance, loans, and various financing solutions; and project finance, debt capital markets, global transaction banking, and corporate finance services. The company also provides credit and debit cards, real estate loans, microfinance, and auto loans; corporate and investment banking services; advice on mergers and acquisitions; wealth, asset, and risk management services; and digital payments and technology solutions. In addition, it is involved in the securitization, leasing, management of portfolios, e-commerce, air transport, aircraft renta"
  },
  "SAPH": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "SB": {
@@ -10110,7 +10139,7 @@
   "summary": "Sotera Health Company provides sterilization solutions, lab testing, and advisory services for the healthcare industry in the United States, Canada, Europe, and internationally. The company operates through three segments: Sterigenics, Nordion, and Nelson Labs. The Sterigenics segment offers outsourced terminal sterilization and irradiation services using gamma irradiation, ethylene oxide processing, and electron beam irradiation technologies for medical devices, pharmaceutical, and food safety and advanced applications markets. The Nordion segment provides Cobalt-60 used in the sterilization and irradiation processes for the medical device, pharmaceutical, food safety, and high-performance materials industries, as well as in the treatment of cancer. It also offers gamma irradiation systems. The Nelson Labs segment provides outsourced microbiological and analytical chemistry testing and advisory services for the medical device and pharmaceutical industries. The company was formerly kno"
  },
  "SHEH": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "SHEL": {
@@ -10134,7 +10163,7 @@
   "summary": "The Sherwin-Williams Company engages in the development, manufacture, distribution, and sale of paint, coatings, and related products to professional, industrial, commercial and retail customers. The company operates through three segments: Paint Stores Group, Consumer Brands Group, and Performance Coatings Group. The Paint Stores Group segment offers architectural paint and coatings; protective and marine products; and OEM product finishes and related products for architectural and industrial paint contractors, and do-it-yourself homeowners under the Sherwin-Williams brand. The Consumer Brands Group segment supplies a portfolio of branded and private-label architectural paints, stains, varnishes, industrial products, wood finishes products, wood preservatives, applicators, corrosion inhibitors, aerosols, caulks, and adhesives to retailers, including home centers and hardware stores, and dedicated dealers and distributors. The Performance Coatings Group segment develops and sells indus"
  },
  "SI": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "SIBN": {
@@ -10811,7 +10840,7 @@
   "summary": ""
  },
  "TCBI": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "TCBK": {
@@ -11310,7 +11339,7 @@
   "summary": "Thayer Ventures Acquisition Corporation II does not have significant operations. It intends to effect a merger, share exchange, asset acquisition, share purchase, reorganization, or similar business combination with one or more businesses. The company was incorporated in 2024 and is based in Valencia, California."
  },
  "TVC": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-15",
   "sector": null
  },
  "TVTX": {
