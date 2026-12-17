@@ -325,8 +325,9 @@
   "summary": "Argan, Inc., through its subsidiaries, provides engineering, procurement, construction, commissioning, maintenance, project development, and technical consulting services to the power generation market in the United States, Republic of Ireland, and the United Kingdom. It operates through three segments: Power, Industrial, and Teledata. Its Power segment offers engineering, procurement, and construction, as well as designing, building, and commissioning of large-scale energy projects; and design, construction, project management, start-up, and operation, as well as provides technical consulting services; and turbine, boiler, and large rotating equipment. This segment serves independent power producers, public utilities, power plant equipment suppliers, and other commercial firms. The company's Industrial segment provides field services that support new plant construction and additions; maintenance turnarounds; shutdowns and emergency mobilizations for industrial plants; and fabricates, "
  },
  "AGXI": {
-  "checked": "2026-12-02",
-  "sector": null
+  "industry": "Electrical Equipment & Parts",
+  "sector": "Industrials",
+  "summary": "Ace Green Holdings, Inc. develops and offers battery recycling technology. The company also recycles used lead-acid batteries, which release no greenhouse gas emissions. It also operates modular, Scope 1 carbon emissions-free recycling facilities for lithium and lead batteries used in various industries including electronics, automotive and energy storage. ACE Green Recycling, Inc. has a partnership with Pondy Oxides & Chemicals. The company is based in Houston, Texas."
  },
  "AGYS": {
   "industry": "Software - Application",
@@ -3602,6 +3603,11 @@
   "sector": "Utilities",
   "summary": "Consolidated Edison, Inc., through its subsidiaries, engages in the regulated electric, gas, and steam delivery businesses in the United States. The company offers electric services to approximately 3.7 million customers in New York City and Westchester County; gas to approximately 1.1 million customers in Manhattan, the Bronx, parts of Queens, and Westchester County; and steam to approximately 1,490 customers in parts of Manhattan. It also supplies electricity to approximately 0.3 million customers in southeastern New York and northern New Jersey; and gas to approximately 0.1 million customers in southeastern New York. In addition, the company operates 552 circuit miles of transmission lines; 16 transmission substations; 63 distribution substations; 89,675 in-service line transformers; 3,764 pole miles of overhead distribution lines; and 2,417 miles of underground distribution lines, as well as 4,374 miles of mains and 379, 939 service lines for natural gas distribution. Further, it i"
  },
+ "EDHL": {
+  "industry": "Advertising Agencies",
+  "sector": "Communication Services",
+  "summary": "Everbright Digital Holding Limited, together with its subsidiaries, provides marketing solutions in Hong Kong. The company offers a range of digital marketing solutions, including metaverse stimulation, virtual reality and augmented reality design and creation, creative event planning and management, intellectual property character creation, and social media marketing. It serves real estate developers, concert organizers, and public charitable organizations. The company was founded in 2021 and is headquartered in Kwun Tong, Hong Kong. Everbright Digital Holding Limited is a subsidiary of Everbright Digital Global Limited."
+ },
  "EDU": {
   "industry": "Education & Training Services",
   "sector": "Consumer Defensive",
@@ -4496,6 +4502,11 @@
   "summary": "Fossil Group, Inc., together with its subsidiaries, designs, develops, markets, and distributes consumer fashion accessories in the United States, Europe, Asia, and internationally. The company's products include traditional watches, smartwatches, jewelry, handbags, small leather goods, belts, and sunglasses. It also manufactures and distributes private label brands. The company offers its products under its proprietary brands, such as FOSSIL, SKAGEN, MICHELE, RELIC, and ZODIAC; and under the licensed brands, including ARMANI EXCHANGE, DIESEL, EMPORIO ARMANI, KATE SPADE NEW YORK, MICHAEL KORS, SKECHERS, and TORY BURCH. It sells its products through company-owned retail and outlet stores, department and specialty retail stores, mass market stores, e-commerce sites, licensed and franchised FOSSIL retail stores, retail concessions, and airlines, as well as operate stores under the WATCH STATION and WSI brands. The company was formerly known as Fossil, Inc. and changed its name to Fossil G"
  },
  "FOX": {
+  "industry": "Entertainment",
+  "sector": "Communication Services",
+  "summary": "Fox Corporation operates as a news, sports, and entertainment company in the United States. It operates in two segments, Cable Network Programming and Television. The Cable Network Programming segment produces and licenses news and sports content for distribution through traditional cable television systems, direct broadcast satellite operators, telecommunication companies, virtual multi-channel video programming distributors, and other digital platforms. The Television segment produces, acquires, markets, and distributes programming through the FOX broadcast network; advertising-supported video-on-demand service Tubi; and operates full power broadcast television stations, including duopolies and other digital platforms. This segment also produces content for third parties. It also engages in the consumer finance marketplace; and provision of television and film production services along with office space, studio operation services, and all operations of the facility. Fox Corporation w"
+ },
+ "FOXA": {
   "industry": "Entertainment",
   "sector": "Communication Services",
   "summary": "Fox Corporation operates as a news, sports, and entertainment company in the United States. It operates in two segments, Cable Network Programming and Television. The Cable Network Programming segment produces and licenses news and sports content for distribution through traditional cable television systems, direct broadcast satellite operators, telecommunication companies, virtual multi-channel video programming distributors, and other digital platforms. The Television segment produces, acquires, markets, and distributes programming through the FOX broadcast network; advertising-supported video-on-demand service Tubi; and operates full power broadcast television stations, including duopolies and other digital platforms. This segment also produces content for third parties. It also engages in the consumer finance marketplace; and provision of television and film production services along with office space, studio operation services, and all operations of the facility. Fox Corporation w"
