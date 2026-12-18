@@ -5,14 +5,14 @@
    18.2,
    13.7
   ],
-  "eps_est": 14.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-23",
   "next": "2027-02-24",
   "rev": [
    8.1
   ],
-  "rev_est": 9.8
+  "rev_est": null
  },
  "AAPL": {
   "eps": [
@@ -65,14 +65,14 @@
    33.0,
    8.3
   ],
-  "eps_est": 43.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-11",
   "rev": [
    18.9
   ],
-  "rev_est": 17.3
+  "rev_est": null
  },
  "ABSI": {
   "eps": [
@@ -95,14 +95,14 @@
    -54.2,
    -7.5
   ],
-  "eps_est": 459.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    5.1
   ],
-  "rev_est": 4.8
+  "rev_est": null
  },
  "ACN": {
   "eps": [
@@ -123,14 +123,14 @@
    16.8,
    10.1
   ],
-  "eps_est": 11.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-01-27",
   "rev": [
    6.1
   ],
-  "rev_est": 5.9
+  "rev_est": null
  },
  "ADPT": {
   "eps": [
@@ -138,14 +138,14 @@
    "lossw",
    "loss"
   ],
-  "eps_est": 55.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-04",
   "rev": [
    -10.7
   ],
-  "rev_est": 12.4
+  "rev_est": null
  },
  "AER": {
   "eps": [
@@ -165,17 +165,17 @@
  "AEYE": {
   "eps": [
    57.9,
-   22.2,
-   18.8
+   53.3,
+   22.2
   ],
-  "eps_est": 48.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-26",
   "next": "2027-03-04",
   "rev": [
    7.2
   ],
-  "rev_est": 9.3
+  "rev_est": null
  },
  "AFG": {
   "eps": [
@@ -213,14 +213,14 @@
    0.0,
    27.3
   ],
-  "eps_est": 11.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    29.5
   ],
-  "rev_est": 31.6
+  "rev_est": null
  },
  "AII": {
   "eps": [
@@ -257,14 +257,14 @@
    21.9,
    21.8
   ],
-  "eps_est": 16.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-01-28",
   "rev": [
    18.2
   ],
-  "rev_est": 6.6
+  "rev_est": null
  },
  "ALKS": {
   "eps": [
@@ -300,14 +300,14 @@
    17.6,
    -3.2
   ],
-  "eps_est": 19.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-22",
   "next": "2027-02-16",
   "rev": [
    9.6
   ],
-  "rev_est": 8.8
+  "rev_est": null
  },
  "ALRM": {
   "eps": [
@@ -330,14 +330,14 @@
    53.8,
    58.3
   ],
-  "eps_est": 33.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-02-11",
   "rev": [
    12.7
   ],
-  "rev_est": 14.1
+  "rev_est": null
  },
  "AMGN": {
   "eps": [
@@ -345,14 +345,14 @@
    4.5,
    5.1
   ],
-  "eps_est": 6.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-02",
   "rev": [
    8.5
   ],
-  "rev_est": 6.1
+  "rev_est": null
  },
  "AMLX": {
   "eps": [
@@ -360,12 +360,12 @@
    "loss",
    "loss"
   ],
-  "eps_est": -24.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-04",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "AMPH": {
   "eps": [
@@ -373,28 +373,28 @@
    7.1,
    -43.2
   ],
-  "eps_est": 43.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    8.2
   ],
-  "rev_est": 6.9
+  "rev_est": null
  },
  "AMPL": {
   "eps": [
    100.0,
    -200.0
   ],
-  "eps_est": 51.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-17",
   "rev": [
    24.9
   ],
-  "rev_est": 23.1
+  "rev_est": null
  },
  "AMRX": {
   "eps": [
@@ -402,14 +402,14 @@
    20.0,
    28.6
   ],
-  "eps_est": 15.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-26",
   "rev": [
    10.0
   ],
-  "rev_est": 3.2
+  "rev_est": null
  },
  "ANET": {
   "eps": [
@@ -417,29 +417,29 @@
    39.7,
    33.8
   ],
-  "eps_est": 57.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-09",
   "rev": [
    58.5
   ],
-  "rev_est": 59.7
+  "rev_est": null
  },
  "ANF": {
   "eps": [
    61.9,
-   79.7,
+   43.3,
    -7.5
   ],
-  "eps_est": 26.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-24",
   "next": "2027-03-03",
   "rev": [
-   4.8
+   11.2
   ],
-  "rev_est": 7.5
+  "rev_est": null
  },
  "APA": {
   "eps": [
@@ -475,14 +475,14 @@
   "eps": [
    59.4
   ],
-  "eps_est": 116.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-18",
   "rev": [
    25.5
   ],
-  "rev_est": 16.1
+  "rev_est": null
  },
  "ARDT": {
   "eps": [
@@ -490,14 +490,14 @@
    -50.9,
    57.9
   ],
-  "eps_est": 10.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-03-03",
   "rev": [
    3.1
   ],
-  "rev_est": 2.1
+  "rev_est": null
  },
  "ARHS": {
   "eps": [
@@ -535,14 +535,14 @@
    "turn",
    "loss"
   ],
-  "eps_est": 51.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    45.1
   ],
-  "rev_est": 25.9
+  "rev_est": null
  },
  "ASC": {
   "eps": [
@@ -571,6 +571,36 @@
    4.4
   ],
   "rev_est": 5.1
+ },
+ "ASUR": {
+  "eps": [
+   -14.3,
+   62.5,
+   31.6
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-10-29",
+  "next": "2027-02-25",
+  "rev": [
+   10.4
+  ],
+  "rev_est": null
+ },
+ "ATEN": {
+  "eps": [
+   34.8,
+   19.0,
+   20.0
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-11-05",
+  "next": "2027-02-03",
+  "rev": [
+   22.6
+  ],
+  "rev_est": null
  },
  "ATEX": {
   "eps": [
@@ -649,14 +679,14 @@
    333.3,
    100.0
   ],
-  "eps_est": 11.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    19.5
   ],
-  "rev_est": 21.6
+  "rev_est": null
  },
  "AWK": {
   "eps": [
@@ -692,14 +722,14 @@
    0.0,
    "turn"
   ],
-  "eps_est": 108.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-23",
   "rev": [
    26.2
   ],
-  "rev_est": 39.1
+  "rev_est": null
  },
  "AZTA": {
   "eps": [
@@ -707,14 +737,14 @@
    -15.8,
    -180.0
   ],
-  "eps_est": 26.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-10",
   "next": "2027-02-03",
   "rev": [
-   5.1
+   5.0
   ],
-  "rev_est": 6.7
+  "rev_est": null
  },
  "BALL": {
   "eps": [
@@ -759,18 +789,18 @@
  },
  "BB": {
   "eps": [
+   80.0,
    75.0,
-   100.0,
    100.0
   ],
-  "eps_est": -6.7,
-  "fetched": "2026-12-04",
-  "last": "2026-09-24",
-  "next": "2026-12-17",
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-17",
+  "next": null,
   "rev": [
-   26.0
+   25.6
   ],
-  "rev_est": 6.0
+  "rev_est": null
  },
  "BBIO": {
   "eps": [
@@ -784,6 +814,21 @@
   "next": "2027-02-23",
   "rev": [],
   "rev_est": 97.4
+ },
+ "BBNX": {
+  "eps": [
+   "lossw",
+   "lossw",
+   "loss"
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-10-27",
+  "next": "2027-02-16",
+  "rev": [
+   30.3
+  ],
+  "rev_est": null
  },
  "BBY": {
   "eps": [
@@ -806,14 +851,14 @@
    -12.2,
    -13.4
   ],
-  "eps_est": -19.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-09",
   "rev": [
    5.4
   ],
-  "rev_est": -14.4
+  "rev_est": null
  },
  "BEKE": {
   "eps": [
@@ -864,29 +909,29 @@
    -34.2,
    18.2
   ],
-  "eps_est": 38.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
-  "next": "2027-02-05",
+  "next": "2027-02-04",
   "rev": [
    10.6
   ],
-  "rev_est": 14.2
+  "rev_est": null
  },
  "BILL": {
   "eps": [
    93.4,
-   36.0,
-   14.3
+   58.5,
+   36.0
   ],
-  "eps_est": 52.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    12.5
   ],
-  "rev_est": -13.3
+  "rev_est": null
  },
  "BJRI": {
   "eps": [
@@ -894,14 +939,14 @@
    -3.1,
    -3.4
   ],
-  "eps_est": -8.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-01",
   "rev": [
    8.6
   ],
-  "rev_est": 2.2
+  "rev_est": null
  },
  "BLKB": {
   "eps": [
@@ -922,14 +967,14 @@
    18.2,
    15.5
   ],
-  "eps_est": -63.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-06",
   "next": "2027-02-24",
   "rev": [
    1.7
   ],
-  "rev_est": -0.1
+  "rev_est": null
  },
  "BNED": {
   "eps": [],
@@ -946,14 +991,14 @@
    21.2,
    23.3
   ],
-  "eps_est": -20.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-12-01",
   "next": "2027-03-02",
   "rev": [
-   9.2
+   10.6
   ],
-  "rev_est": 10.5
+  "rev_est": null
  },
  "BR": {
   "eps": [
@@ -974,14 +1019,14 @@
    53.1,
    -34.0
   ],
-  "eps_est": 31.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-11",
   "rev": [
    1.6
   ],
-  "rev_est": 2.6
+  "rev_est": null
  },
  "BRZE": {
   "eps": [
@@ -1002,14 +1047,14 @@
    104.5,
    105.3
   ],
-  "eps_est": 64.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-30",
   "next": "2027-02-26",
   "rev": [
    26.4
   ],
-  "rev_est": 22.7
+  "rev_est": null
  },
  "BWIN": {
   "eps": [
@@ -1017,14 +1062,14 @@
    14.3,
    -3.1
   ],
-  "eps_est": 42.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-25",
   "rev": [
    31.4
   ],
-  "rev_est": 40.8
+  "rev_est": null
  },
  "CACI": {
   "eps": [
@@ -1044,17 +1089,17 @@
  "CAH": {
   "eps": [
    27.8,
-   34.9,
-   36.3
+   25.0,
+   34.9
   ],
-  "eps_est": 17.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    5.5
   ],
-  "rev_est": 4.1
+  "rev_est": null
  },
  "CARL": {
   "eps": [
@@ -1074,29 +1119,29 @@
    24.4,
    21.6
   ],
-  "eps_est": 33.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    0.2
   ],
-  "rev_est": -0.3
+  "rev_est": null
  },
  "CART": {
   "eps": [
    17.6,
    9.8,
-   66.0
+   54.1
   ],
-  "eps_est": 124.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-04",
   "rev": [
    16.6
   ],
-  "rev_est": 14.6
+  "rev_est": null
  },
  "CBC": {
   "eps": [],
@@ -1115,14 +1160,14 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": -36.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-23",
   "rev": [
    29.9
   ],
-  "rev_est": 28.7
+  "rev_est": null
  },
  "CBOE": {
   "eps": [
@@ -1130,14 +1175,14 @@
    44.7,
    48.0
   ],
-  "eps_est": 17.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-30",
   "next": "2027-02-05",
   "rev": [
    19.0
   ],
-  "rev_est": 8.2
+  "rev_est": null
  },
  "CBRL": {
   "eps": [
@@ -1161,11 +1206,11 @@
    -30.3
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2020-08-06",
   "next": "2027-02-18",
   "rev": [],
-  "rev_est": 2.0
+  "rev_est": null
  },
  "CDNA": {
   "eps": [
@@ -1173,14 +1218,14 @@
    270.0,
    240.0
   ],
-  "eps_est": 200.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-24",
   "rev": [
    39.3
   ],
-  "rev_est": 25.3
+  "rev_est": null
  },
  "CDW": {
   "eps": [
@@ -1188,14 +1233,14 @@
    11.9,
    6.0
   ],
-  "eps_est": 11.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-03",
   "rev": [
    17.7
   ],
-  "rev_est": 12.9
+  "rev_est": null
  },
  "CERT": {
   "eps": [
@@ -1203,14 +1248,14 @@
    14.3,
    -35.7
   ],
-  "eps_est": 9.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    4.4
   ],
-  "rev_est": -7.8
+  "rev_est": null
  },
  "CGON": {
   "eps": [
@@ -1218,14 +1263,14 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": -32.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-06",
   "next": "2027-02-26",
   "rev": [
    -3.7
   ],
-  "rev_est": -53.2
+  "rev_est": null
  },
  "CHD": {
   "eps": [
@@ -1233,14 +1278,14 @@
    -5.3,
    4.4
   ],
-  "eps_est": 18.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-30",
   "next": "2027-01-29",
   "rev": [
    1.0
   ],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "CHEF": {
   "eps": [
@@ -1272,24 +1317,39 @@
   ],
   "rev_est": 2.1
  },
+ "CHPT": {
+  "eps": [
+   "loss",
+   "loss",
+   "loss"
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-03",
+  "next": "2027-03-03",
+  "rev": [
+   14.3
+  ],
+  "rev_est": null
+ },
  "CHYM": {
   "eps": [
    "turn",
    "turn"
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    32.1
   ],
-  "rev_est": 28.3
+  "rev_est": null
  },
  "CKX": {
   "eps": [],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": null,
   "next": null,
   "rev": [
@@ -1316,14 +1376,14 @@
    "turn",
    "turn"
   ],
-  "eps_est": 877.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-24",
   "next": "2027-02-25",
   "rev": [
-   81.5
+   76.8
   ],
-  "rev_est": 26.8
+  "rev_est": null
  },
  "CNK": {
   "eps": [
@@ -1406,14 +1466,14 @@
    40.5,
    25.0
   ],
-  "eps_est": 5.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    8.6
   ],
-  "rev_est": 6.4
+  "rev_est": null
  },
  "COP": {
   "eps": [
@@ -1436,14 +1496,14 @@
    -53.7,
    20.6
   ],
-  "eps_est": -14.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-18",
   "next": "2027-02-10",
   "rev": [
-   31.9
+   25.7
   ],
-  "rev_est": 29.5
+  "rev_est": null
  },
  "CPAY": {
   "eps": [
@@ -1451,14 +1511,14 @@
    36.5,
    28.6
   ],
-  "eps_est": 27.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-03",
   "rev": [
    17.9
   ],
-  "rev_est": 10.0
+  "rev_est": null
  },
  "CR": {
   "eps": [
@@ -1466,14 +1526,14 @@
    20.1,
    18.7
   ],
-  "eps_est": 21.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-01-25",
   "rev": [
    28.1
   ],
-  "rev_est": 26.7
+  "rev_est": null
  },
  "CRBG": {
   "eps": [
@@ -1509,14 +1569,14 @@
    -3.2,
    -12.0
   ],
-  "eps_est": 39.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-17",
   "rev": [
    -2.2
   ],
-  "rev_est": -2.2
+  "rev_est": null
  },
  "CROX": {
   "eps": [
@@ -1539,14 +1599,14 @@
    34.8,
    55.6
   ],
-  "eps_est": 28.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-23",
   "next": "2027-03-02",
   "rev": [
-   25.8
+   28.3
   ],
-  "rev_est": 25.9
+  "rev_est": null
  },
  "CSL": {
   "eps": [
@@ -1593,18 +1653,18 @@
  },
  "CTAS": {
   "eps": [
+   16.5,
    13.3,
-   15.6,
-   9.7
+   15.6
   ],
-  "eps_est": 12.7,
-  "fetched": "2026-12-04",
-  "last": "2026-09-23",
-  "next": "2026-12-17",
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-17",
+  "next": null,
   "rev": [
-   10.9
+   8.9
   ],
-  "rev_est": 8.2
+  "rev_est": null
  },
  "CUZ": {
   "eps": [
@@ -1625,14 +1685,14 @@
    40.6,
    24.3
   ],
-  "eps_est": 19.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-01-26",
   "rev": [
    13.1
   ],
-  "rev_est": 8.0
+  "rev_est": null
  },
  "CVX": {
   "eps": [
@@ -1670,14 +1730,14 @@
    5.6,
    73.9
   ],
-  "eps_est": 85.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
    28.2
   ],
-  "rev_est": 21.6
+  "rev_est": null
  },
  "CYRX": {
   "eps": [
@@ -1685,14 +1745,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": 14.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-02",
   "rev": [
    13.5
   ],
-  "rev_est": 12.3
+  "rev_est": null
  },
  "DAL": {
   "eps": [
@@ -1730,14 +1790,14 @@
    0.0,
    -200.0
   ],
-  "eps_est": -10.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-02-25",
   "rev": [
    70.7
   ],
-  "rev_est": 31.5
+  "rev_est": null
  },
  "DD": {
   "eps": [
@@ -1757,9 +1817,9 @@
  "DEO": {
   "eps": [],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2023-01-25",
-  "next": "2027-02-04",
+  "next": "2027-02-10",
   "rev": [],
   "rev_est": null
  },
@@ -1784,14 +1844,14 @@
    19.1,
    13.1
   ],
-  "eps_est": 10.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-22",
   "next": "2027-02-09",
   "rev": [
    10.0
   ],
-  "rev_est": 8.6
+  "rev_est": null
  },
  "DHR": {
   "eps": [
@@ -1812,14 +1872,14 @@
    -0.9,
    3.9
   ],
-  "eps_est": -7.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    15.2
   ],
-  "rev_est": 20.9
+  "rev_est": null
  },
  "DIS": {
   "eps": [
@@ -1827,14 +1887,14 @@
    28.0,
    8.3
   ],
-  "eps_est": 26.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-17",
   "next": "2027-02-01",
   "rev": [
-   15.5
+   6.8
   ],
-  "rev_est": 7.5
+  "rev_est": null
  },
  "DLTR": {
   "eps": [
@@ -1842,14 +1902,14 @@
    250.6,
    38.1
   ],
-  "eps_est": 1.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-24",
   "next": "2027-03-15",
   "rev": [
-   7.0
+   6.9
   ],
-  "rev_est": 5.9
+  "rev_est": null
  },
  "DOCU": {
   "eps": [
@@ -1872,14 +1932,14 @@
    55.6,
    75.0
   ],
-  "eps_est": 8.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-25",
   "rev": [
    4.3
   ],
-  "rev_est": 3.1
+  "rev_est": null
  },
  "DRI": {
   "eps": [
@@ -1932,14 +1992,14 @@
    23.3,
    9.0
   ],
-  "eps_est": 16.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-01-27",
   "rev": [
    9.4
   ],
-  "rev_est": 6.2
+  "rev_est": null
  },
  "ECO": {
   "eps": [
@@ -2082,14 +2142,14 @@
    -33.6,
    40.3
   ],
-  "eps_est": 37.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-17",
   "next": "2027-02-02",
   "rev": [
    -4.8
   ],
-  "rev_est": -7.8
+  "rev_est": null
  },
  "ENTG": {
   "eps": [
@@ -2097,14 +2157,14 @@
    40.9,
    28.4
   ],
-  "eps_est": 95.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-04",
   "rev": [
    24.6
   ],
-  "rev_est": 25.5
+  "rev_est": null
  },
  "EOG": {
   "eps": [
@@ -2154,17 +2214,17 @@
  "ETON": {
   "eps": [
    1150.0,
-   "turn",
+   1333.3,
    "turn"
   ],
-  "eps_est": 257.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-25",
   "rev": [
    157.9
   ],
-  "rev_est": 182.6
+  "rev_est": null
  },
  "ETSY": {
   "eps": [
@@ -2187,14 +2247,14 @@
    16.1,
    13.0
   ],
-  "eps_est": -61.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-02",
   "next": "2027-02-22",
   "rev": [
    25.4
   ],
-  "rev_est": 11.8
+  "rev_est": null
  },
  "EW": {
   "eps": [
@@ -2202,14 +2262,14 @@
    16.4,
    21.9
   ],
-  "eps_est": 13.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-09",
   "rev": [
    10.5
   ],
-  "rev_est": 8.9
+  "rev_est": null
  },
  "EWTX": {
   "eps": [
@@ -2217,12 +2277,12 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": 10.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-25",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "EXEL": {
   "eps": [
@@ -2230,14 +2290,14 @@
    21.3,
    40.3
   ],
-  "eps_est": 9.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-09",
   "rev": [
    10.2
   ],
-  "rev_est": 9.8
+  "rev_est": null
  },
  "EXLS": {
   "eps": [
@@ -2245,14 +2305,14 @@
    20.4,
    20.8
   ],
-  "eps_est": 15.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-23",
   "rev": [
    19.7
   ],
-  "rev_est": 17.5
+  "rev_est": null
  },
  "EXPD": {
   "eps": [
@@ -2260,14 +2320,14 @@
    51.5,
    16.3
   ],
-  "eps_est": 83.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-16",
   "rev": [
    41.9
   ],
-  "rev_est": 41.1
+  "rev_est": null
  },
  "EXPO": {
   "eps": [
@@ -2275,14 +2335,14 @@
    15.4,
    13.5
   ],
-  "eps_est": 12.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-04",
   "rev": [
    18.1
   ],
-  "rev_est": 12.5
+  "rev_est": null
  },
  "EXR": {
   "eps": [
@@ -2348,16 +2408,16 @@
   "eps": [
    "turn",
    "turn",
-   "lossw"
+   "turn"
   ],
-  "eps_est": 277.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-12",
   "next": "2027-03-23",
   "rev": [
    57.3
   ],
-  "rev_est": 59.5
+  "rev_est": null
  },
  "FIGS": {
   "eps": [
@@ -2373,13 +2433,13 @@
  },
  "FIRY": {
   "eps": [
-   "loss",
+   "lossw",
    "loss",
    "loss"
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
-  "last": "2026-05-15",
+  "fetched": "2026-12-18",
+  "last": "2026-08-13",
   "next": "2027-03-31",
   "rev": [
    14.5
@@ -2418,14 +2478,14 @@
    450.0,
    75.0
   ],
-  "eps_est": 52.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-23",
   "rev": [
    25.1
   ],
-  "rev_est": 17.8
+  "rev_est": null
  },
  "FMX": {
   "eps": [
@@ -2485,14 +2545,14 @@
    50.0,
    35.0
   ],
-  "eps_est": 33.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-11",
   "rev": [
    30.9
   ],
-  "rev_est": 27.1
+  "rev_est": null
  },
  "FTDR": {
   "eps": [
@@ -2530,14 +2590,14 @@
    21.1,
    700.0
   ],
-  "eps_est": 120.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-25",
   "rev": [
    -1.4
   ],
-  "rev_est": 1.9
+  "rev_est": null
  },
  "FTV": {
   "eps": [
@@ -2561,13 +2621,13 @@
    -66.7
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    13.0
   ],
-  "rev_est": 17.8
+  "rev_est": null
  },
  "FWONK": {
   "eps": [
@@ -2575,14 +2635,14 @@
    -98.7,
    -90.6
   ],
-  "eps_est": 124.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    13.0
   ],
-  "rev_est": 17.8
+  "rev_est": null
  },
  "GCMG": {
   "eps": [
@@ -2605,14 +2665,14 @@
    1.8,
    49.4
   ],
-  "eps_est": 28.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    27.3
   ],
-  "rev_est": 21.6
+  "rev_est": null
  },
  "GDYN": {
   "eps": [
@@ -2620,14 +2680,14 @@
    10.0,
    -18.2
   ],
-  "eps_est": 63.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-03-04",
   "rev": [
    9.7
   ],
-  "rev_est": 6.9
+  "rev_est": null
  },
  "GEN": {
   "eps": [
@@ -2635,14 +2695,14 @@
    10.9,
    13.6
   ],
-  "eps_est": 15.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-04",
   "rev": [
    12.2
   ],
-  "rev_est": 11.0
+  "rev_est": null
  },
  "GFF": {
   "eps": [
@@ -2665,14 +2725,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": 40.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-18",
   "rev": [
    36.1
   ],
-  "rev_est": 31.7
+  "rev_est": null
  },
  "GIB": {
   "eps": [
@@ -2708,14 +2768,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": 267.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-16",
   "rev": [
    58.0
   ],
-  "rev_est": 63.0
+  "rev_est": null
  },
  "GPN": {
   "eps": [
@@ -2738,14 +2798,14 @@
    31.8,
    38.1
   ],
-  "eps_est": 22.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-11",
   "rev": [
    -1.7
   ],
-  "rev_est": -1.2
+  "rev_est": null
  },
  "GRMN": {
   "eps": [
@@ -2768,14 +2828,14 @@
    -500.0,
    "loss"
   ],
-  "eps_est": -9.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-26",
   "rev": [
    -4.0
   ],
-  "rev_est": 5.8
+  "rev_est": null
  },
  "GTE": {
   "eps": [],
@@ -2835,14 +2895,14 @@
    3.6,
    4.0
   ],
-  "eps_est": -3.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    9.3
   ],
-  "rev_est": 5.6
+  "rev_est": null
  },
  "HAS": {
   "eps": [
@@ -2850,14 +2910,14 @@
    -1.5,
    41.3
   ],
-  "eps_est": -3.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-20",
   "next": "2027-02-09",
   "rev": [
    15.0
   ],
-  "rev_est": -1.2
+  "rev_est": null
  },
  "HAYW": {
   "eps": [
@@ -2878,14 +2938,14 @@
    "turn",
    60.9
   ],
-  "eps_est": -38.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-21",
   "next": "2027-02-10",
   "rev": [
    3.3
   ],
-  "rev_est": 15.2
+  "rev_est": null
  },
  "HELE": {
   "eps": [
@@ -2893,14 +2953,14 @@
    -58.5,
    -64.4
   ],
-  "eps_est": 31.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-08",
   "next": "2027-01-07",
   "rev": [
    2.1
   ],
-  "rev_est": -2.3
+  "rev_est": null
  },
  "HGTY": {
   "eps": [
@@ -2967,14 +3027,14 @@
    61.4,
    -15.7
   ],
-  "eps_est": 50.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-02",
   "next": "2027-02-09",
   "rev": [
    52.4
   ],
-  "rev_est": 46.4
+  "rev_est": null
  },
  "HNI": {
   "eps": [
@@ -3057,14 +3117,14 @@
    21.4,
    -11.0
   ],
-  "eps_est": -91.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-06",
   "next": "2027-02-10",
   "rev": [
    26.1
   ],
-  "rev_est": 27.3
+  "rev_est": null
  },
  "HURN": {
   "eps": [
@@ -3087,14 +3147,12 @@
    2.4,
    0.0
   ],
-  "eps_est": 29.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-17",
   "next": "2027-01-14",
-  "rev": [
-   16.0
-  ],
-  "rev_est": 10.4
+  "rev": [],
+  "rev_est": null
  },
  "IBTA": {
   "eps": [
@@ -3102,14 +3160,14 @@
    -6.1,
    -33.3
   ],
-  "eps_est": 73.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-02",
   "next": "2027-02-24",
   "rev": [
    17.5
   ],
-  "rev_est": 9.4
+  "rev_est": null
  },
  "ICLR": {
   "eps": [
@@ -3117,14 +3175,14 @@
    -21.5,
    -23.3
   ],
-  "eps_est": 11.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-17",
   "rev": [
    -2.9
   ],
-  "rev_est": -3.5
+  "rev_est": null
  },
  "ICUI": {
   "eps": [
@@ -3220,18 +3278,18 @@
  },
  "IOT": {
   "eps": [
+   60.0,
    66.7,
-   54.5,
-   63.6
+   54.5
   ],
-  "eps_est": 25.7,
-  "fetched": "2026-12-04",
-  "last": "2026-09-03",
-  "next": null,
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-03",
+  "next": "2027-03-04",
   "rev": [
-   29.9
+   30.1
   ],
-  "rev_est": 23.8
+  "rev_est": null
  },
  "IPAR": {
   "eps": [
@@ -3239,14 +3297,14 @@
    -4.0,
    2.3
   ],
-  "eps_est": -49.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-23",
   "rev": [
    -0.0
   ],
-  "rev_est": -0.6
+  "rev_est": null
  },
  "IQV": {
   "eps": [
@@ -3269,12 +3327,12 @@
    "loss",
    "lossw"
   ],
-  "eps_est": 7.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "ITT": {
   "eps": [
@@ -3282,14 +3340,14 @@
    26.8,
    36.6
   ],
-  "eps_est": 22.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-04",
   "rev": [
    44.2
   ],
-  "rev_est": 38.4
+  "rev_est": null
  },
  "JAKK": {
   "eps": [
@@ -3364,14 +3422,14 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": 22.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-25",
   "rev": [
    18.6
   ],
-  "rev_est": 12.1
+  "rev_est": null
  },
  "KIM": {
   "eps": [
@@ -3405,14 +3463,14 @@
    30.4,
    145.5
   ],
-  "eps_est": 50.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-23",
   "rev": [
    58.1
   ],
-  "rev_est": 50.9
+  "rev_est": null
  },
  "KNSL": {
   "eps": [
@@ -3433,14 +3491,14 @@
    -70.0,
    196.2
   ],
-  "eps_est": -74.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    22.7
   ],
-  "rev_est": 38.8
+  "rev_est": null
  },
  "KO": {
   "eps": [
@@ -3460,15 +3518,15 @@
  "KOD": {
   "eps": [
    "loss",
-   "loss",
-   "lossw"
+   "lossw",
+   "loss"
   ],
-  "eps_est": 6.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-12",
   "next": "2027-03-30",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "KRSA": {
   "eps": [],
@@ -3500,23 +3558,23 @@
    "loss",
    "loss"
   ],
-  "eps_est": -29.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-25",
   "rev": [],
-  "rev_est": -53.1
+  "rev_est": null
  },
  "LBRX": {
   "eps": [
    "lossw"
   ],
-  "eps_est": -308.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-25",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "LFST": {
   "eps": [
@@ -3524,14 +3582,14 @@
    266.7,
    40.0
   ],
-  "eps_est": 10.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    25.3
   ],
-  "rev_est": 19.5
+  "rev_est": null
  },
  "LGND": {
   "eps": [
@@ -3554,14 +3612,14 @@
    14.7,
    10.7
   ],
-  "eps_est": 10.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-23",
   "rev": [
    6.9
   ],
-  "rev_est": 6.9
+  "rev_est": null
  },
  "LILA": {
   "eps": [
@@ -3595,14 +3653,14 @@
    "loss",
    200.0
   ],
-  "eps_est": 27.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-25",
   "rev": [
    12.1
   ],
-  "rev_est": 9.6
+  "rev_est": null
  },
  "LIVN": {
   "eps": [
@@ -3610,14 +3668,14 @@
    20.0,
    11.4
   ],
-  "eps_est": 12.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    9.9
   ],
-  "rev_est": 7.8
+  "rev_est": null
  },
  "LLY": {
   "eps": [
@@ -3639,13 +3697,13 @@
    "turn"
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    71.6
   ],
-  "rev_est": 12.4
+  "rev_est": null
  },
  "LMRI": {
   "eps": [],
@@ -3662,14 +3720,14 @@
    60.6,
    147.8
   ],
-  "eps_est": 233.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-25",
   "rev": [
    39.0
   ],
-  "rev_est": 23.6
+  "rev_est": null
  },
  "LPG": {
   "eps": [
@@ -3718,14 +3776,14 @@
    156.1,
    "lossw"
   ],
-  "eps_est": -32.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-18",
   "rev": [
    18.9
   ],
-  "rev_est": 9.8
+  "rev_est": null
  },
  "MA": {
   "eps": [
@@ -3733,14 +3791,14 @@
    21.4,
    23.3
   ],
-  "eps_est": 7.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-01-28",
   "rev": [
    14.0
   ],
-  "rev_est": 12.6
+  "rev_est": null
  },
  "MAC": {
   "eps": [
@@ -3808,14 +3866,14 @@
    -36.4,
    -33.3
   ],
-  "eps_est": -81.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-24",
   "rev": [
    22.7
   ],
-  "rev_est": 25.8
+  "rev_est": null
  },
  "MBX": {
   "eps": [
@@ -3823,12 +3881,12 @@
    "lossw",
    "loss"
   ],
-  "eps_est": -89.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-03-18",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "MCK": {
   "eps": [
@@ -3909,14 +3967,14 @@
    30.0,
    8.3
   ],
-  "eps_est": 39.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    13.8
   ],
-  "rev_est": 18.5
+  "rev_est": null
  },
  "MHK": {
   "eps": [
@@ -3963,14 +4021,14 @@
    11.1,
    13.8
   ],
-  "eps_est": 10.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-20",
   "next": "2027-01-19",
   "rev": [
    1.0
   ],
-  "rev_est": 5.3
+  "rev_est": null
  },
  "MMSI": {
   "eps": [
@@ -3991,14 +4049,14 @@
    -72.4,
    -61.3
   ],
-  "eps_est": 118.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-21",
-  "next": "2027-02-02",
+  "next": "2027-02-03",
   "rev": [
    -3.4
   ],
-  "rev_est": 5.0
+  "rev_est": null
  },
  "MORN": {
   "eps": [
@@ -4036,14 +4094,14 @@
    "loss",
    "lossw"
   ],
-  "eps_est": -1.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-06",
   "next": "2027-02-12",
   "rev": [
-   30.9
+   29.2
   ],
-  "rev_est": -11.8
+  "rev_est": null
  },
  "MRSH": {
   "eps": [
@@ -4051,14 +4109,14 @@
    8.8,
    7.5
   ],
-  "eps_est": 4.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-15",
   "next": "2027-01-28",
   "rev": [
    8.1
   ],
-  "rev_est": 4.8
+  "rev_est": null
  },
  "MRX": {
   "eps": [
@@ -4109,14 +4167,14 @@
    "turn",
    "lossw"
   ],
-  "eps_est": -405.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-06",
   "next": "2027-02-09",
   "rev": [
    15.3
   ],
-  "rev_est": -33.6
+  "rev_est": null
  },
  "MSI": {
   "eps": [
@@ -4124,14 +4182,14 @@
    23.5,
    6.0
   ],
-  "eps_est": 19.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-09",
   "rev": [
    12.2
   ],
-  "rev_est": 13.2
+  "rev_est": null
  },
  "MSM": {
   "eps": [
@@ -4169,14 +4227,14 @@
    475.0,
    "loss"
   ],
-  "eps_est": 68.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-09",
   "rev": [
    10.9
   ],
-  "rev_est": 0.6
+  "rev_est": null
  },
  "NATL": {
   "eps": [
@@ -4208,14 +4266,14 @@
    25.9,
    21.5
   ],
-  "eps_est": 11.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-22",
   "next": "2027-01-28",
   "rev": [
    20.9
   ],
-  "rev_est": 10.4
+  "rev_est": null
  },
  "NDSN": {
   "eps": [
@@ -4235,14 +4293,14 @@
    133.3,
    66.7
   ],
-  "eps_est": 15.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-16",
   "rev": [
    11.4
   ],
-  "rev_est": 10.7
+  "rev_est": null
  },
  "NET": {
   "eps": [
@@ -4250,14 +4308,14 @@
    38.1,
    56.2
   ],
-  "eps_est": 54.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-09",
   "rev": [
    39.2
   ],
-  "rev_est": 37.8
+  "rev_est": null
  },
  "NIQ": {
   "eps": [
@@ -4276,14 +4334,14 @@
    57.6,
    39.8
   ],
-  "eps_est": 12.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    21.8
   ],
-  "rev_est": 11.6
+  "rev_est": null
  },
  "NSP": {
   "eps": [
@@ -4300,18 +4358,33 @@
   ],
   "rev_est": 0.6
  },
+ "NTAP": {
+  "eps": [
+   38.5,
+   66.5,
+   25.9
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-11-30",
+  "next": "2027-03-04",
+  "rev": [
+   34.9
+  ],
+  "rev_est": null
+ },
  "NTSK": {
   "eps": [
    "loss"
   ],
-  "eps_est": 14.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-12-02",
   "next": "2027-03-10",
   "rev": [
-   29.2
+   26.7
   ],
-  "rev_est": 24.9
+  "rev_est": null
  },
  "NUE": {
   "eps": [
@@ -4335,13 +4408,13 @@
    "turn"
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-01",
   "rev": [
    0.1
   ],
-  "rev_est": -45.2
+  "rev_est": null
  },
  "OGN": {
   "eps": [
@@ -4364,14 +4437,14 @@
    15.4,
    5.8
   ],
-  "eps_est": 9.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-12-01",
   "next": "2027-03-03",
   "rev": [
-   10.6
+   12.4
   ],
-  "rev_est": 10.4
+  "rev_est": null
  },
  "OMC": {
   "eps": [
@@ -4394,14 +4467,14 @@
    35.5,
    -47.5
   ],
-  "eps_est": 92.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-25",
   "rev": [
-   20.5
+   3.2
   ],
-  "rev_est": 1.0
+  "rev_est": null
  },
  "ORKA": {
   "eps": [
@@ -4409,12 +4482,12 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": -69.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-03-11",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "OSPN": {
   "eps": [
@@ -4422,14 +4495,14 @@
    -11.8,
    -13.3
   ],
-  "eps_est": -13.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-25",
   "rev": [
-   1.0
+   12.0
   ],
-  "rev_est": 4.4
+  "rev_est": null
  },
  "OUT": {
   "eps": [
@@ -4437,14 +4510,14 @@
    87.5,
    "turn"
   ],
-  "eps_est": 9.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    9.3
   ],
-  "rev_est": 10.5
+  "rev_est": null
  },
  "P": {
   "eps": [
@@ -4463,14 +4536,14 @@
   "eps": [
    37.0
   ],
-  "eps_est": 14.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-25",
   "rev": [
    11.5
   ],
-  "rev_est": 23.1
+  "rev_est": null
  },
  "PAG": {
   "eps": [
@@ -4478,14 +4551,14 @@
    -4.2,
    -10.0
   ],
-  "eps_est": 12.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-10",
   "rev": [
-   6.0
+   4.5
   ],
-  "rev_est": 6.2
+  "rev_est": null
  },
  "PANW": {
   "eps": [
@@ -4493,14 +4566,14 @@
    7.4,
    6.2
   ],
-  "eps_est": -2.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-18",
   "next": "2027-02-16",
   "rev": [
    39.2
   ],
-  "rev_est": 36.7
+  "rev_est": null
  },
  "PAY": {
   "eps": [
@@ -4508,14 +4581,14 @@
    66.7,
    50.0
   ],
-  "eps_est": 17.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-02",
   "next": "2027-02-22",
   "rev": [
    19.8
   ],
-  "rev_est": 13.7
+  "rev_est": null
  },
  "PAYC": {
   "eps": [
@@ -4551,14 +4624,14 @@
    6.5,
    2.5
   ],
-  "eps_est": 15.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    21.7
   ],
-  "rev_est": 16.6
+  "rev_est": null
  },
  "PCOR": {
   "eps": [
@@ -4579,14 +4652,14 @@
    17.9,
    18.9
   ],
-  "eps_est": 7.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    10.7
   ],
-  "rev_est": 9.5
+  "rev_est": null
  },
  "PD": {
   "eps": [
@@ -4650,14 +4723,14 @@
    14.6,
    4.2
   ],
-  "eps_est": 13.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-25",
   "rev": [
    8.9
   ],
-  "rev_est": 12.0
+  "rev_est": null
  },
  "PI": {
   "eps": [
@@ -4665,14 +4738,14 @@
    7.5,
    -33.3
   ],
-  "eps_est": 215.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-04",
   "rev": [
    16.7
   ],
-  "rev_est": 13.7
+  "rev_est": null
  },
  "PK": {
   "eps": [
@@ -4680,29 +4753,29 @@
    "turn",
    450.0
   ],
-  "eps_est": 21.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-25",
   "rev": [
    -1.3
   ],
-  "rev_est": 1.8
+  "rev_est": null
  },
  "PLMR": {
   "eps": [
    49.8,
    34.1,
-   23.5
+   47.1
   ],
-  "eps_est": 22.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-11",
   "rev": [
    58.0
   ],
-  "rev_est": 37.3
+  "rev_est": null
  },
  "PLSE": {
   "eps": [
@@ -4737,14 +4810,14 @@
    1.6,
    -9.9
   ],
-  "eps_est": 12.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-09",
   "rev": [
    9.7
   ],
-  "rev_est": 6.8
+  "rev_est": null
  },
  "PRCH": {
   "eps": [
@@ -4752,14 +4825,14 @@
    150.0,
    -200.0
   ],
-  "eps_est": 150.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-10",
   "rev": [
    13.0
   ],
-  "rev_est": 25.3
+  "rev_est": null
  },
  "PRGO": {
   "eps": [
@@ -4821,14 +4894,14 @@
    -3.7,
    50.3
   ],
-  "eps_est": 6.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-09",
   "rev": [
    -24.7
   ],
-  "rev_est": 1.8
+  "rev_est": null
  },
  "PTGX": {
   "eps": [
@@ -4836,14 +4909,14 @@
    "turn",
    "turn"
   ],
-  "eps_est": 70.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    5723.6
   ],
-  "rev_est": 525.6
+  "rev_est": null
  },
  "PUBM": {
   "eps": [
@@ -4851,14 +4924,14 @@
    140.0,
    "lossw"
   ],
-  "eps_est": 31.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-02-25",
   "rev": [
    17.1
   ],
-  "rev_est": 15.0
+  "rev_est": null
  },
  "PVH": {
   "eps": [
@@ -4881,12 +4954,12 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": -77.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-31",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "PYPL": {
   "eps": [
@@ -4907,14 +4980,14 @@
    17.9,
    16.8
   ],
-  "eps_est": 11.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-02-02",
   "rev": [
    10.7
   ],
-  "rev_est": 9.6
+  "rev_est": null
  },
  "QNST": {
   "eps": [
@@ -4922,14 +4995,14 @@
    100.0,
    47.6
   ],
-  "eps_est": 36.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-04",
   "rev": [
    45.8
   ],
-  "rev_est": 28.4
+  "rev_est": null
  },
  "QTWO": {
   "eps": [
@@ -4966,14 +5039,14 @@
    55.0,
    1.5
   ],
-  "eps_est": 40.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-25",
   "rev": [
    17.2
   ],
-  "rev_est": 14.1
+  "rev_est": null
  },
  "RBRK": {
   "eps": [
@@ -4981,14 +5054,14 @@
    "turn",
    "turn"
   ],
-  "eps_est": 105.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-30",
   "next": "2027-03-11",
   "rev": [
-   37.9
+   31.8
   ],
-  "rev_est": 21.0
+  "rev_est": null
  },
  "RCEL": {
   "eps": [
@@ -4997,13 +5070,13 @@
    "loss"
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-11",
   "rev": [
    53.1
   ],
-  "rev_est": 47.4
+  "rev_est": null
  },
  "RCL": {
   "eps": [
@@ -5026,14 +5099,14 @@
    -10.7,
    -7.4
   ],
-  "eps_est": 9.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-10",
   "rev": [
    12.1
   ],
-  "rev_est": 11.0
+  "rev_est": null
  },
  "REGN": {
   "eps": [
@@ -5041,14 +5114,14 @@
    10.9,
    15.2
   ],
-  "eps_est": 125.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-30",
-  "next": "2027-01-28",
+  "next": "2027-01-29",
   "rev": [
    36.3
   ],
-  "rev_est": 50.7
+  "rev_est": null
  },
  "RELY": {
   "eps": [
@@ -5056,26 +5129,26 @@
    489.5,
    115.8
   ],
-  "eps_est": -5.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-17",
   "rev": [
    21.5
   ],
-  "rev_est": 20.3
+  "rev_est": null
  },
  "REPL": {
   "eps": [
    "loss",
    "loss"
   ],
-  "eps_est": 38.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-03",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "REYN": {
   "eps": [
@@ -5124,14 +5197,14 @@
    26.8,
    -41.3
   ],
-  "eps_est": 103.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-17",
   "rev": [
    16.5
   ],
-  "rev_est": -1.4
+  "rev_est": null
  },
  "RLAY": {
   "eps": [
@@ -5139,12 +5212,12 @@
    "loss",
    "loss"
   ],
-  "eps_est": -14.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-25",
   "rev": [],
-  "rev_est": -16.0
+  "rev_est": null
  },
  "RLI": {
   "eps": [
@@ -5195,14 +5268,14 @@
    -24.1,
    -26.5
   ],
-  "eps_est": 21.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
    -2.5
   ],
-  "rev_est": -3.7
+  "rev_est": null
  },
  "RPRX": {
   "eps": [
@@ -5210,14 +5283,15 @@
    15.8,
    22.6
   ],
-  "eps_est": 6.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
-   13.3
+   13.3,
+   16.5
   ],
-  "rev_est": 9.9
+  "rev_est": null
  },
  "RS": {
   "eps": [
@@ -5240,14 +5314,14 @@
    0.0,
    66.7
   ],
-  "eps_est": 30.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-11",
   "next": "2027-03-03",
   "rev": [
    40.7
   ],
-  "rev_est": 30.2
+  "rev_est": null
  },
  "RVMD": {
   "eps": [
@@ -5268,14 +5342,14 @@
    19.5,
    5.0
   ],
-  "eps_est": -4.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-01",
   "rev": [
    4.3
   ],
-  "rev_est": -1.3
+  "rev_est": null
  },
  "RXO": {
   "eps": [
@@ -5283,14 +5357,14 @@
    50.0,
    "lossw"
   ],
-  "eps_est": 246.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-05",
   "rev": [
    31.7
   ],
-  "rev_est": 29.0
+  "rev_est": null
  },
  "RYAN": {
   "eps": [
@@ -5339,18 +5413,18 @@
  },
  "S": {
   "eps": [
+   "turn",
    "lossw",
-   100.0,
-   75.0
+   "loss"
   ],
-  "eps_est": 30.5,
-  "fetched": "2026-12-04",
-  "last": "2026-08-27",
-  "next": null,
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-03",
+  "next": "2027-03-11",
   "rev": [
-   20.6
+   21.5
   ],
-  "rev_est": 19.8
+  "rev_est": null
  },
  "SAIC": {
   "eps": [
@@ -5470,14 +5544,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": -37.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-03-08",
   "rev": [
    -12.2
   ],
-  "rev_est": -7.9
+  "rev_est": null
  },
  "SEZL": {
   "eps": [
@@ -5485,14 +5559,14 @@
    63.8,
    43.0
   ],
-  "eps_est": 27.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    42.6
   ],
-  "rev_est": 45.6
+  "rev_est": null
  },
  "SG": {
   "eps": [
@@ -5500,14 +5574,14 @@
    "lossw",
    "lossw"
   ],
-  "eps_est": 11.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    2.1
   ],
-  "rev_est": 9.5
+  "rev_est": null
  },
  "SGHT": {
   "eps": [
@@ -5515,14 +5589,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": -37.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-03-03",
   "rev": [
    25.2
   ],
-  "rev_est": 20.6
+  "rev_est": null
  },
  "SGMT": {
   "eps": [
@@ -5530,12 +5604,12 @@
    "loss",
    "loss"
   ],
-  "eps_est": -4.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-12",
   "next": "2027-03-11",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "SGRY": {
   "eps": [
@@ -5543,14 +5617,14 @@
    -41.2,
    -175.0
   ],
-  "eps_est": 65.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-03-01",
   "rev": [
    -0.8
   ],
-  "rev_est": -18.5
+  "rev_est": null
  },
  "SHEL": {
   "eps": [
@@ -5571,14 +5645,14 @@
    "loss",
    "loss"
   ],
-  "eps_est": -63.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-02",
   "next": "2027-02-22",
   "rev": [
    14.5
   ],
-  "rev_est": 20.4
+  "rev_est": null
  },
  "SIGI": {
   "eps": [
@@ -5586,29 +5660,29 @@
    48.9,
    -4.0
   ],
-  "eps_est": 6.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-21",
   "next": "2027-01-28",
   "rev": [
    -2.5
   ],
-  "rev_est": -2.2
+  "rev_est": null
  },
  "SIRI": {
   "eps": [
    -7.1,
    22.8,
-   25.4
+   7.5
   ],
-  "eps_est": 192.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-04",
   "rev": [
    -0.3
   ],
-  "rev_est": -0.7
+  "rev_est": null
  },
  "SJM": {
   "eps": [
@@ -5627,18 +5701,18 @@
  },
  "SKWD": {
   "eps": [
-   21.9,
+   16.4,
    46.1,
    38.9
   ],
-  "eps_est": 10.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-23",
   "rev": [
-   19.3
+   19.0
   ],
-  "rev_est": 28.6
+  "rev_est": null
  },
  "SKY": {
   "eps": [
@@ -5658,31 +5732,31 @@
  "SLAB": {
   "eps": [
    228.1,
-   "turn",
+   545.5,
    "turn"
   ],
-  "eps_est": 63.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-10",
   "next": "2027-02-03",
   "rev": [
    21.8
   ],
-  "rev_est": 18.8
+  "rev_est": null
  },
  "SLDE": {
   "eps": [
    38.0,
    89.3
   ],
-  "eps_est": -32.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-27",
   "next": "2027-02-23",
   "rev": [
    35.9
   ],
-  "rev_est": 5.3
+  "rev_est": null
  },
  "SLS": {
   "eps": [
@@ -5701,14 +5775,14 @@
   "eps": [
    40.0
   ],
-  "eps_est": 34.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    16.1
   ],
-  "rev_est": 8.9
+  "rev_est": null
  },
  "SN": {
   "eps": [
@@ -5716,14 +5790,14 @@
    29.9,
    25.3
   ],
-  "eps_est": 8.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
    21.2
   ],
-  "rev_est": 18.3
+  "rev_est": null
  },
  "SONO": {
   "eps": [
@@ -5731,14 +5805,14 @@
    42.1,
    "loss"
   ],
-  "eps_est": -40.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-10",
   "next": "2027-02-02",
   "rev": [
    19.6
   ],
-  "rev_est": 10.2
+  "rev_est": null
  },
  "SPG": {
   "eps": [
@@ -5800,18 +5874,18 @@
  },
  "SWBI": {
   "eps": [
+   275.0,
    "turn",
-   80.0,
-   300.0
+   80.0
   ],
-  "eps_est": 100.0,
-  "fetched": "2026-12-04",
-  "last": "2026-09-03",
-  "next": null,
+  "eps_est": null,
+  "fetched": "2026-12-18",
+  "last": "2026-12-03",
+  "next": "2027-03-04",
   "rev": [
-   32.3
+   21.8
   ],
-  "rev_est": 9.5
+  "rev_est": null
  },
  "SWK": {
   "eps": [
@@ -5864,14 +5938,14 @@
    21.8,
    21.1
   ],
-  "eps_est": 7.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    0.5
   ],
-  "rev_est": 3.6
+  "rev_est": null
  },
  "SYRE": {
   "eps": [
@@ -5879,12 +5953,12 @@
    "loss",
    "lossw"
   ],
-  "eps_est": -34.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-18",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "TAK": {
   "eps": [
@@ -5922,14 +5996,14 @@
    "turn",
    "lossw"
   ],
-  "eps_est": 132.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-22",
   "rev": [
    20.7
   ],
-  "rev_est": 21.5
+  "rev_est": null
  },
  "TDC": {
   "eps": [
@@ -5952,14 +6026,14 @@
    50.0,
    30.6
   ],
-  "eps_est": 19.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-28",
   "next": "2027-02-03",
   "rev": [
    9.5
   ],
-  "rev_est": 7.0
+  "rev_est": null
  },
  "TFX": {
   "eps": [
@@ -5967,14 +6041,14 @@
    -52.8,
    -52.2
   ],
-  "eps_est": 0.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    0.1
   ],
-  "rev_est": 1.6
+  "rev_est": null
  },
  "TGLS": {
   "eps": [
@@ -5992,17 +6066,17 @@
  "TGT": {
   "eps": [
    48.9,
-   31.5,
-   1.2
+   100.5,
+   31.5
   ],
-  "eps_est": 9.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-18",
   "next": "2027-03-03",
   "rev": [
-   5.3
+   7.1
   ],
-  "rev_est": 5.4
+  "rev_est": null
  },
  "TGTX": {
   "eps": [
@@ -6010,14 +6084,14 @@
    -70.6,
    500.0
   ],
-  "eps_est": 114.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-03-01",
   "rev": [
    60.7
   ],
-  "rev_est": 52.3
+  "rev_est": null
  },
  "THC": {
   "eps": [
@@ -6025,14 +6099,12 @@
    52.2,
    10.6
   ],
-  "eps_est": 11.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-10",
-  "rev": [
-   18.7
-  ],
-  "rev_est": 2.7
+  "rev": [],
+  "rev_est": null
  },
  "TIC": {
   "eps": [],
@@ -6092,14 +6164,14 @@
    12.5,
    5.6
   ],
-  "eps_est": 8.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-21",
   "next": "2027-01-28",
   "rev": [
    9.1
   ],
-  "rev_est": 5.2
+  "rev_est": null
  },
  "TNET": {
   "eps": [
@@ -6147,14 +6219,14 @@
    357.9,
    94.3
   ],
-  "eps_est": 153.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-24",
   "rev": [
    21.5
   ],
-  "rev_est": 13.3
+  "rev_est": null
  },
  "TREX": {
   "eps": [
@@ -6177,14 +6249,14 @@
    60.9,
    46.0
   ],
-  "eps_est": 12.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-18",
   "rev": [
    34.9
   ],
-  "rev_est": 32.3
+  "rev_est": null
  },
  "TRMD": {
   "eps": [
@@ -6206,13 +6278,13 @@
    9.9
   ],
   "eps_est": null,
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-11",
   "rev": [
    10.5
   ],
-  "rev_est": 9.2
+  "rev_est": null
  },
  "TRV": {
   "eps": [
@@ -6250,14 +6322,14 @@
    51.8,
    31.2
   ],
-  "eps_est": 106.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-21",
   "next": "2027-01-26",
   "rev": [
    27.7
   ],
-  "rev_est": 37.2
+  "rev_est": null
  },
  "TYL": {
   "eps": [
@@ -6278,14 +6350,14 @@
    55.6,
    -4.2
   ],
-  "eps_est": 121.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-10",
   "rev": [
    32.2
   ],
-  "rev_est": 38.2
+  "rev_est": null
  },
  "UNFI": {
   "eps": [
@@ -6306,14 +6378,14 @@
    -4.5,
    8.0
   ],
-  "eps_est": 4.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-18",
   "rev": [
    -1.6
   ],
-  "rev_est": -0.3
+  "rev_est": null
  },
  "UPS": {
   "eps": [
@@ -6351,14 +6423,14 @@
    21.0,
    14.7
   ],
-  "eps_est": 22.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-11",
   "rev": [
    2.1
   ],
-  "rev_est": 8.0
+  "rev_est": null
  },
  "UVE": {
   "eps": [
@@ -6381,14 +6453,14 @@
    17.9,
    -25.3
   ],
-  "eps_est": 45.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    8.2
   ],
-  "rev_est": 10.4
+  "rev_est": null
  },
  "VCEL": {
   "eps": [
@@ -6396,14 +6468,14 @@
    "turn",
    "loss"
   ],
-  "eps_est": 24.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    26.5
   ],
-  "rev_est": 22.7
+  "rev_est": null
  },
  "VCTR": {
   "eps": [
@@ -6426,14 +6498,14 @@
    33.3,
    13.3
   ],
-  "eps_est": 32.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
    11.0
   ],
-  "rev_est": 10.9
+  "rev_est": null
  },
  "VIA": {
   "eps": [],
@@ -6465,27 +6537,27 @@
    19.4,
    12.6
   ],
-  "eps_est": 10.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-29",
   "next": "2027-02-02",
   "rev": [
    7.5
   ],
-  "rev_est": 10.1
+  "rev_est": null
  },
  "VOR": {
   "eps": [
    "loss",
    "loss",
-   "turn"
+   "loss"
   ],
-  "eps_est": -100.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-30",
   "next": "2027-03-16",
   "rev": [],
-  "rev_est": 0.0
+  "rev_est": null
  },
  "VOYA": {
   "eps": [
@@ -6534,14 +6606,14 @@
    33.3,
    500.0
   ],
-  "eps_est": -46.5,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-09",
   "rev": [
    17.3
   ],
-  "rev_est": 14.9
+  "rev_est": null
  },
  "VRSN": {
   "eps": [
@@ -6549,29 +6621,29 @@
    7.7,
    11.4
   ],
-  "eps_est": 9.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-22",
   "next": "2027-02-04",
   "rev": [
    5.7
   ],
-  "rev_est": 6.4
+  "rev_est": null
  },
  "VSTS": {
   "eps": [
    600.0,
    "turn",
-   -28.6
+   "turn"
   ],
-  "eps_est": 461.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-12-01",
   "next": "2027-01-28",
   "rev": [
-   -1.8
+   -7.0
   ],
-  "rev_est": 1.5
+  "rev_est": null
  },
  "VSXY": {
   "eps": [
@@ -6594,14 +6666,14 @@
    11.3,
    18.0
   ],
-  "eps_est": 5.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-02-25",
   "rev": [
    -0.3
   ],
-  "rev_est": 2.7
+  "rev_est": null
  },
  "VVV": {
   "eps": [
@@ -6652,14 +6724,14 @@
    3.4,
    20.0
   ],
-  "eps_est": 2.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-10",
   "rev": [
    120.9
   ],
-  "rev_est": 94.3
+  "rev_est": null
  },
  "WELL": {
   "eps": [
@@ -6667,14 +6739,14 @@
    20.0,
    37.5
   ],
-  "eps_est": 411.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-10-26",
   "next": "2027-02-09",
   "rev": [
-   40.5
+   38.4
   ],
-  "rev_est": 24.4
+  "rev_est": null
  },
  "WEX": {
   "eps": [
@@ -6723,14 +6795,14 @@
    104.0,
    258.3
   ],
-  "eps_est": 25.2,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-19",
   "next": "2027-02-04",
   "rev": [
    7.1
   ],
-  "rev_est": 4.5
+  "rev_est": null
  },
  "WTRG": {
   "eps": [
@@ -6738,8 +6810,8 @@
    -2.6,
    -19.4
   ],
-  "eps_est": 23.4,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-25",
   "rev": [
@@ -6778,28 +6850,28 @@
  "WWW": {
   "eps": [
    119.4,
-   38.9,
-   7.1
+   14.3,
+   38.9
   ],
-  "eps_est": 22.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-12",
   "next": "2027-02-25",
   "rev": [
    7.5
   ],
-  "rev_est": 4.3
+  "rev_est": null
  },
  "XERS": {
   "eps": [],
-  "eps_est": 16.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-05",
   "next": "2027-03-04",
   "rev": [
    44.2
   ],
-  "rev_est": 38.7
+  "rev_est": null
  },
  "XHR": {
   "eps": [
@@ -6822,14 +6894,14 @@
    77.8,
    500.0
   ],
-  "eps_est": 71.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-03",
   "next": "2027-02-23",
   "rev": [
    39.7
   ],
-  "rev_est": 33.0
+  "rev_est": null
  },
  "XNCR": {
   "eps": [
@@ -6837,14 +6909,14 @@
    "loss",
    "lossw"
   ],
-  "eps_est": -827.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-04",
   "next": "2027-02-24",
   "rev": [
    454.9
   ],
-  "rev_est": 3.5
+  "rev_est": null
  },
  "ZBH": {
   "eps": [
@@ -6867,14 +6939,14 @@
    92.9,
    45.5
   ],
-  "eps_est": -1.3,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-09",
   "next": "2027-02-23",
   "rev": [
    46.1
   ],
-  "rev_est": 33.8
+  "rev_est": null
  },
  "ZIM": {
   "eps": [
@@ -6882,14 +6954,14 @@
    284.2,
    -125.4
   ],
-  "eps_est": 1803.1,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-18",
   "next": "2027-03-08",
   "rev": [
    52.6
   ],
-  "rev_est": 88.4
+  "rev_est": null
  },
  "ZS": {
   "eps": [
@@ -6897,13 +6969,13 @@
    33.7,
    28.6
   ],
-  "eps_est": 18.6,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-18",
   "last": "2026-11-23",
   "next": "2027-02-25",
   "rev": [
-   24.9
+   20.5
   ],
-  "rev_est": 17.9
+  "rev_est": null
  }
 }
