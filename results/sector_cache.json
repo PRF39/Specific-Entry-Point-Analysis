@@ -1215,6 +1215,11 @@
   "sector": "Healthcare",
   "summary": "BridgeBio Pharma, Inc., a biopharmaceutical company, discovers, develops, and delivers medicines for patients with genetic diseases. The company offers Attruby, a next-generation oral small molecule near-complete TTR stabilizer for the treatment of cardiomyopathy of wild-type or transthyretin-mediated amyloidosis (ATTR-CM); Fosdenopterin, an intravenous formulation of synthetic cyclic pyranopterin monophosphate for the treatment of molybdenum cofactor deficiency under the NULIBRY brand name; and low-dose infigratinib, an oral FGFR1-3 selective tyrosine kinase inhibitor, which is in Phase 3 clinical stage or the treatment of children with achondroplasia and hypochondroplasia. It also develops Encaleret, an oral small molecule, negative allosteric modulator of the calcium sensing receptor, which is in phase 3 clinical study for the treatment of Autosomal Dominant Hypocalcemia Type 1(ADH1) and Chronic Hypoparathyroidism (CHP); BBP-418, an investigational, orally administered, and small mo"
  },
+ "BBNX": {
+  "industry": "Medical Devices",
+  "sector": "Healthcare",
+  "summary": "Beta Bionics, Inc., a commercial-stage medical device company, engages in the design, development, and commercialization of solutions to enhance the health and quality of life of insulin-requiring people with diabetes. It offers iLet Bionic Pancreas, an insulin delivery device for the treatment of type 1 diabetes in adults and children six years of age and older. The company is also developing Patch Pump, an insulin pump that is designed to adhere directly to the skin and administer insulin without the need for tubing; Bihormonal iLet, which combines automated delivery of insulin and glucagon; and iLet to treat people with insulin-dependent type-2 diabetes. It has collaboration and license agreement with Xeris Pharmaceuticals, Inc. (Xeris) to develop and commercialize a pump-compatible glucagon formulation; and development and commercialization agreement with Abbott Diabetes Care Inc. to develop and commercialize an automated insulin delivery system. The company was incorporated in 201"
+ },
  "BBT": {
   "industry": "Banks - Regional",
   "sector": "Financial Services",
@@ -2313,6 +2318,11 @@
   "sector": "Consumer Cyclical",
   "summary": "Choice Hotels International, Inc., together with its subsidiaries, operates as a hotel franchisor in the United States and internationally. It operates through Hotel Franchising & Management and Corporate & Other segments. The company franchises lodging properties under the Comfort Inn, Comfort Suites, Quality, Clarion, Clarion Pointe, Sleep Inn, Ascend Collection, Econo Lodge, Rodeway Inn, MainStay Suites, Suburban Studios, WoodSpring Suites, Everhome Suites, Cambria Hotels, Radisson Blu, Radisson RED, Radisson, Park Plaza, Country Inn & Suites by Radisson, Radisson Inn & Suites, Park Inn by Radisson, Radisson Individuals, and Radisson Collection brand names. The company was founded in 1939 and is headquartered in North Bethesda, Maryland."
  },
+ "CHKP": {
+  "industry": "Software - Infrastructure",
+  "sector": "Technology",
+  "summary": "Check Point Software Technologies Ltd. develops, markets, and supports a range of products and services for IT security worldwide. It provides a multilevel security architecture that defends enterprises' cloud, network, mobile devices, endpoints information, and IOT solutions. The company offers Mesh Network Security, which comprises Firewall, Maestro Hyperscale Firewall, Firewall Software R82.10, Spark Firewall, and AI Powered Security Management for hybrid cloud, internet and perimeter gateways, and branch locations. It also provides Workspace Security Platform, including email, endpoint, mobile, browser, and XDR security solutions across devices, browsers, SaaS apps, and remote access. In addition, the company offers Threat Exposure Management platforms comprising threat intelligence, vulnerability detection and prioritization, and safe remediation. Further, it offers AI Security platforms comprising workforce and agent security, and red teaming solutions. Additionally, the company "
+ },
  "CHMG": {
   "industry": "Banks - Regional",
   "sector": "Financial Services",
@@ -2633,6 +2643,11 @@
   "industry": "Medical Care Facilities",
   "sector": "Healthcare",
   "summary": "Concentra Group Holdings Parent, Inc. provides occupational health services in the United States. The company operates in three segments: Occupational Health centers, Onsite health clinics, and Other business. It offers occupational health services, including workers compensation, employer, and consumer health services; and employer-sponsored primary care services at workplace, including mobile health and episodic specialty testing services. It also operates Concentra Telemed, a telemedicine platform for the treatment of work-related injuries and illnesses; Concentra Pharmacy for distributing repackaged medications; and Concentra Medical Compliance Administration, a third-party administrator that helps to manage abuse testing programs for employers with regulated or non-regulated workforces. In addition, the company provides injury care, primary care, urgent care, preventive care, clinical testing, physical examinations and evaluations, drug and alcohol screenings, clinical testing, va"
+ },
+ "COOT": {
+  "industry": "Packaged Foods",
+  "sector": "Consumer Defensive",
+  "summary": "Australian Oilseeds Holdings Limited, through its subsidiaries, manufactures and sells chemical free, non-genetically modified organism, and sustainable edible oils and products derived from oilseeds worldwide. It offers vegetable oils, including unrefined canola oil, premium canola oil, extra filtered canola oil, RBD canola oil, safflower oil, sunflower oil, RBD sunflower oil, soyabean oil, linseed oil, and extra virgin olive oil. The company also provides protein meals, such as organic and non-organic cold pressed canola, sunflower, safflower, soybean, and linseed meals. It markets its products to wholesale and retail customers. Australian Oilseeds Holdings Limited was founded in 1991 and is based in Cootamundra, Australia."
  },
  "COP": {
   "industry": "Oil & Gas E&P",
@@ -3393,6 +3408,10 @@
   "sector": "Industrials",
   "summary": "Dover Corporation provides equipment and components, consumable supplies, aftermarket parts, software and digital solutions, and support services worldwide. The company's Engineered Products segment provides various equipment, component, software, solution, and services that are used in vehicle aftermarket, aerospace and defense, industrial winch and hoist, and fluid dispensing end-market. This segment offers software solutions and services used in light and heavy-duty vehicle lifts, wheel service equipment, vehicle diagnostics, and vehicle collision repair solutions; winches, hoists, bearings, drives, and electric monitoring system; and radio frequency and microwave filters and switches, and signal intelligence solutions, as well as soldering and fluid dispensing solutions. Its Clean Energy & Fueling segment offers component, equipment, and software and service solution enabling safe storage and transport of fuel, cryogenic gases, and hazardous fluids, as well as operation of retail f"
  },
+ "DPU": {
+  "checked": "2026-12-19",
+  "sector": null
+ },
  "DRDB": {
   "industry": "Shell Companies",
   "sector": "Financial Services",
@@ -3612,6 +3631,11 @@
   "industry": "Education & Training Services",
   "sector": "Consumer Defensive",
   "summary": "New Oriental Education & Technology Group Inc. through its subsidiaries, provides educational and value-added telecommunication services in the People's Republic of China. It operates through four segments: Educational Services and Test Preparation Courses; Private Label Products and Livestreaming E-Commerce; Overseas Study Consulting Services; and Educational Materials and Distribution. The company offers test preparation courses to students taking language and entrance exams used by educational institutions. It also provides non-academic tutoring courses; intelligent learning systems and devices to offer a digital learning experience for students; and overseas studies consulting services. In addition, the company develops and edits educational materials for language training and test preparation; online education services through the Koolearn.com platform; sells private label products; and engages in livestreaming e-commerce business. Further, it offers educational programs, services"
+ },
+ "EE": {
+  "industry": "Oil & Gas Midstream",
+  "sector": "Energy",
+  "summary": "Excelerate Energy, Inc. owns and operates liquefied natural gas (LNG) and natural gas infrastructure assets. The company operates floating regasification terminals. It also offers various terminal services, including providing the crew, and technical and other services related to the floating regasification terminal's operation. In addition, the company sells natural gas, LNG, power, and steam. The company was founded in 2003 and is headquartered in The Woodlands, Texas. Excelerate Energy, Inc. is a subsidiary of Excelerate Energy Holdings, LLC."
  },
  "EFC": {
   "industry": "REIT - Mortgage",
@@ -4235,6 +4259,11 @@
   "industry": "Utilities - Regulated Electric",
   "sector": "Utilities",
   "summary": "FirstEnergy Corp., together with its subsidiaries, engages in the generation, distribution, and transmission of electricity in the United States. It operates through Distribution, Integrated, and Stand-Alone Transmission segments. The company owns and operates coal-fired, nuclear, hydroelectric, wind, and solar power generating facilities. The company operates 252,959 distribution line miles and 24,157 transmission line miles, including overhead pole line and underground conduit carrying primary, secondary, and street lighting circuits. The company serves customers in Ohio, Pennsylvania, New Jersey, West Virginia, Maryland, and New York. FirstEnergy Corp. was incorporated in 1996 and is headquartered in Akron, Ohio."
+ },
+ "FEAM": {
+  "industry": "Specialty Chemicals",
+  "sector": "Basic Materials",
+  "summary": "5E Advanced Materials, Inc., an exploration stage company, engages in the exploration and development of mineral properties in the United States. The company explores for borates and lithium deposits. It holds 100% interest in the Fort Cady project located in the Mojave Desert region in eastern San Bernardino County, California. The company was formerly known as American Pacific Borates Limited. 5E Advanced Materials, Inc. was incorporated in 2021 and is based in Hesperia, California."
  },
  "FEIM": {
   "industry": "Communication Equipment",
@@ -5837,6 +5866,11 @@
   "sector": "Healthcare",
   "summary": "InnovAge Holding Corp. manages and provides a range of medical and ancillary services for seniors. It manages its business through Program of All-Inclusive Care for the Elderly (PACE) approach. The company also offers in-home care services consisting of skilled, unskilled, and personal care; in-center services, such as primary care, physical therapy, occupational therapy, speech therapy, dental services, mental health and psychiatric services, meals, and activities; transportation to and from the PACE center and third-party medical appointments; and care management. It serves participants in the United States; and operates PACE centers in Colorado, California, New Mexico, Pennsylvania, Florida, and Virginia. The company was formerly known as TCO Group Holdings, Inc. and changed its name to InnovAge Holding Corp. in January 2021. InnovAge Holding Corp. was founded in 1989 and is headquartered in Denver, Colorado."
  },
+ "INSM": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Insmed Incorporated develops and commercializes therapies for patients with serious and rare diseases in the United States, Europe, Japan, and internationally. The company offers ARIKAYCE for the treatment of refractory nontuberculous mycobacterial lung infections, as well as is in phase 3 clinical trial for the treatment of mycobacterium avium complex lung disease as part of a combination antibacterial drug regimen for adult patients. It also develops brensocatib, an oral reversible inhibitor of dipeptidyl peptidase 1(DPP1) that is in phase 3 clinical trial for the treatment of bronchiectasis; and in phase 2 clinical trial for the treatment of chronic rhinosinusitis without nasal polyps and hidradenitis suppurativa. In addition, the company is developing treprostinil palmitil inhalation powder, an inhaled formulation of a treprostinil prodrug treprostinil palmitil, which is in phase 3 clinical trial for the treatment of pulmonary hypertension associated with interstitial lung disease;"
+ },
  "INSW": {
   "industry": "Oil & Gas Midstream",
   "sector": "Energy",
@@ -6599,6 +6633,11 @@
   "sector": "Financial Services",
   "summary": "Silver Spike Investment Corp., is a a business development company. It is a specialty finance company, focuses on investing across the cannabis ecosystem through investments in the form of direct loans to, and equity ownership of, privately held cannabis companies. It intends to partner with private equity firms, entrepreneurs, business owners, and management teams to provide credit and equity financing alternatives to support buyouts, recapitalizations, growth initiatives, refinancings, and acquisitions across cannabis companies, including cannabis-enabling technology companies, cannabis-related health and wellness companies, and hemp and CBD distribution companies. The company was founded in 2021 and is based in New York, New York."
  },
+ "LIFE": {
+  "industry": "Insurance Brokers",
+  "sector": "Financial Services",
+  "summary": "Ethos Technologies Inc. provides third-party administrator services for insurance policies in the United States. The company offers Ethos, a three-sided technology platform that serves an ecosystem of consumers, agents, and carriers. It also provides term life insurance, whole life insurance, and indexed universal life insurance products, as well as wills and estate planning, and supplemental health insurance products. The company was formerly known as Ethos Insurance Corporation and changed its name to Ethos Technologies Inc. in August 2016. The company was incorporated in 2016 and is based in San Francisco, California."
+ },
  "LILA": {
   "industry": "Telecom Services",
   "sector": "Communication Services",
@@ -6902,6 +6941,11 @@
   "sector": "Industrials",
   "summary": "ManpowerGroup Inc. provides workforce solutions and services under the Manpower, the Experis, and the Talent Solutions brands in the Americas, Southern Europe, Northern Europe, and the Asia Pacific/the Middle East. The company offers recruitment services, including permanent, temporary, and contract recruitment of professionals, as well as administrative, industrial, and information technology professional positions; assessment, upskilling, reskilling, training and development, career management, and workforce consulting services; and outsourcing services related to human resources functions primarily in the areas of large-scale recruiting and workforce-intensive initiatives. It also offers contingent staffing and permanent recruitment services; information technology professional resourcing and project services; and recruitment process outsourcing solutions; and right management services, as well as TAPFIN, a managed service provider solution. ManpowerGroup Inc. was incorporated in 19"
  },
+ "MANE": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Veradermics, Incorporated, a clinical-stage biopharmaceutical company, focused on developing novel therapeutics for dermatologic and aesthetic conditions. The company develops treatments for Pattern Hair Loss affecting adults and children. The company's products include VDPHL01, an oral, non-hormonal treatment for men and women with PHL for chronic hair loss therapy. Additionally, it engages in the development of VDMN, a dissolvable microarray patch technology for immunotherapy of common warts; VDAA for the treatment of alopecia areata; and VDMC for the treatment of molluscum contagiosum. Its products are used for the treatment of androgenetic alopecia, common warts, molluscum contagiosum, alopecia areata, and atopic dermatitis. The company serves healthcare providers and clinicians treating dermatologic and aesthetic conditions in both adult and pediatric populations, as well as the broader medical and clinical research community involved in dermatology. Veradermics, Incorporated was "
+ },
  "MANH": {
   "industry": "Software - Application",
   "sector": "Technology",
@@ -7076,6 +7120,11 @@
   "industry": "Diagnostics & Research",
   "sector": "Healthcare",
   "summary": "Medpace Holdings, Inc. provides clinical research-based drug and medical device development services in North America, Europe, Asia, South America, Africa, and Australia. The company offers a suite of services supporting the clinical development process from Phase I to Phase IV in various therapeutic areas. It provides clinical development services to the pharmaceutical, biotechnology, and medical device industries; and development plan design, coordinated central laboratory, project management, regulatory affairs, clinical monitoring, data management and analysis, pharmacovigilance new drug application submissions, and post-marketing clinical support services. In addition, the company offers bio-analytical laboratory services, clinical human pharmacology, imaging services, and electrocardiography reading support for clinical trials. Medpace Holdings, Inc. was founded in 1992 and is based in Cincinnati, Ohio."
+ },
+ "MEGL": {
+  "industry": "Capital Markets",
+  "sector": "Financial Services",
+  "summary": "Magic Empire Global Limited, through its subsidiaries, provides corporate finance advisory services in Hong Kong. The company provides initial public offering sponsorship, financial and independent financial advisory, and compliance advisory. It also offers corporate services, which include accounting and financial reporting advisory, company secretarial services, internal control enhancement, investor relations advisory, and other consulting services. Magic Empire Global Limited was incorporated in 2016 and is headquartered in Central, Hong Kong."
  },
  "MEI": {
   "industry": "Electronic Components",
@@ -9435,10 +9484,20 @@
   "sector": "Healthcare",
   "summary": "Dr. Reddy's Laboratories Limited, together with its subsidiaries, operates as an integrated pharmaceutical company North America, Europe, India, Russia, and internationally. The company operates through Global Generics, Pharmaceutical Services and Active Ingredients (PSAI), and Others segment. Its Global Generics segment manufactures and markets prescription and over-the-counter finished pharmaceutical products that are marketed under a brand name or as a generic finished dosages with therapeutic equivalence to branded formulations, as well as engages in the biologics business. The PSAI segment manufactures and markets active pharmaceutical ingredients and intermediates, which are principal ingredients for finished pharmaceutical products. This segment also provides contract research services; and manufactures and sells active pharmaceutical ingredients and steroids with the customer requirements. Its Others segment engages in developing therapies in the fields of oncology and inflamma"
  },
+ "REAL": {
+  "industry": "Luxury Goods",
+  "sector": "Consumer Cyclical",
+  "summary": "The RealReal, Inc. operates an online marketplace for resale luxury goods worldwide. It provides a range of product categories, including women's fashion, men's fashion, jewelry, and watches. The company sells products through its website, online marketplace, mobile app, and retail stores. The RealReal, Inc. was incorporated in 2011 and is headquartered in San Francisco, California."
+ },
  "REAX": {
   "industry": "Real Estate Services",
   "sector": "Real Estate",
   "summary": "Real REMAX Group Inc., together with its subsidiaries, operates as a real estate technology company in the United States and Canada. The company provides title, mortgage, wallet, and franchising and ancillary services. It also offers ancillary services, including mortgage origination, title and escrow services, and financial technology and lending products. In addition, the company conducts educational conferences and networking events for training and developing new real estate professionals under the Real Young Professionals division. The company was formerly known as The Real Brokerage, Inc. and changed its name to Real REMAX Group Inc. in August 2026. The company was founded in 2014 and is headquartered in Miami, Florida."
+ },
+ "REED": {
+  "industry": "Beverages - Non-Alcoholic",
+  "sector": "Consumer Defensive",
+  "summary": "Reed's, Inc. engages in the manufacture and distribution of natural beverages in the United States and the Asia-Pacific region. The company offers reed's craft ginger beer; reed's real ginger ales; reed's ready to drink; reed's functional soda; flying cauldron soda; and virgil's handcrafted sodas. It sells its products to natural food and gourmet retailers, grocery store chains, mass merchants, club stores, convenience and drug stores, liquor stores, industrial cafeterias, and on-premise bars and restaurants, as well as directly to consumers through its website, Amazon, and third party e-commerce retailers; and Reed's and Virgil's brand names. The company was formerly known as Original Beverage Corporation and changed its name to Reed's, Inc. in 2001. Reed's, Inc. was founded in 1987 and is headquartered in Norwalk, Connecticut."
  },
  "REG": {
   "industry": "REIT - Retail",
@@ -9950,7 +10009,7 @@
   "summary": "Starbucks Corporation, together with its subsidiaries, operates as a roaster, marketer, and retailer of coffee internationally. The company operates through three segments: North America, International, and Channel Development. Its stores offer coffee, tea, and other beverages, roasted whole beans and ground coffees, complementary food, packaged coffees, single-serve products, and ready-to-drink beverages; and various food products, such as pastries, breakfast sandwiches, and lunch items. The company also licenses its trademarks through licensed stores, and grocery and foodservice accounts. The company offers its products under the Starbucks Coffee, Teavana, Ethos, and Starbucks Reserve brands. Starbucks Corporation was founded in 1971 and is based in Seattle, Washington."
  },
  "SBXD": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "sector": "Financial Services",
   "summary": ""
  },
@@ -10680,6 +10739,11 @@
   "industry": "Oil & Gas Integrated",
   "sector": "Energy",
   "summary": "Suncor Energy Inc. operates as an integrated energy company in Canada, the United States, and internationally. The company operates through Oil Sands; Exploration and Production; and Refining and Marketing segments. The Oil Sands segment produces bitumen; and markets, supplies, and transports and manages crude oil, power, and byproducts. The Exploration and Production segment is involved in the offshore operations on the east coast of Canada, and onshore assets in Libya and Syria; and marketing and risk management of crude oil. The Refining and Marketing segment refines and supplies crude oil and intermediate feedstock into a range of petroleum and petrochemical products, as well as sells refined petroleum products to retail customers. This segment is also involved in the trading of crude oil and refined products, natural gas, and power. The company was formerly known as Suncor Inc. and changed its name to Suncor Energy Inc. in April 1997. Suncor Energy Inc. was founded in 1917 and is "
+ },
+ "SUNB": {
+  "industry": "Rental & Leasing Services",
+  "sector": "Industrials",
+  "summary": "Sunbelt Rentals Holdings, Inc., together with its subsidiaries, engages in the construction, industrial, and general equipment rental business under the Sunbelt Rentals brand name in the United States, the United Kingdom, and Canada. The company operates through North America-General Tool, North America-Specialty, and United Kingdom segments. It provides construction, industrial and general equipment, such as mobile elevating work platforms, skid steers, forklifts, excavators, lighting equipment and small general tools; and power and hvac, climate control, scaffold services, flooring solutions, pump solutions, trench safety, industrial tool, film and television, temporary structures, ground protection, temporary fencing, and temporary walls. The company serves multinational businesses, local contractors, individual do-it-yourselfers, construction and industrial customers, service, repair and facility management businesses, emergency response organizations, event organizers, as well as "
  },
  "SUPN": {
   "industry": "Drug Manufacturers - Specialty & Generic",
@@ -12088,6 +12152,11 @@
   "sector": "Healthcare",
   "summary": "Waters Corporation provides analytical workflow solutions in Asia, the Americas, and Europe. The company operates through two segments, Waters and TA. The company designs, manufactures, sells, and services liquid chromatography, as well as mass spectrometry (MS) technology systems and supports products, including chromatography columns, and other consumable products. It also designs, manufactures, sells, and services thermal analysis, rheometry, and calorimetry instruments for use in predicting the suitability and stability of fine chemicals, pharmaceuticals, water, polymers, metals, and viscous liquids for various industrial, consumer goods, and healthcare products, as well as for life science research; and develops and supplies software-based products that interface with its instruments, as well as other manufacturers' instruments. In addition, the company offers MS technology, which is used in drug discovery and development comprising clinical trial testing, the analysis of proteins"
  },
+ "WAY": {
+  "industry": "Health Information Services",
+  "sector": "Healthcare",
+  "summary": "Waystar Holding Corp. develops a cloud-based software solution for healthcare payments. Its platform offers financial clearance, patient financial care, claim and payer payment management, denials prevention and recovery, clinical integrity and revenue capture, and analytics and reporting solutions. It primarily serves healthcare industry. The company was founded in 2017 and is headquartered in Lehi, Utah."
+ },
  "WBD": {
   "industry": "Entertainment",
   "sector": "Communication Services",
@@ -12542,6 +12611,11 @@
   "industry": "Internet Content & Information",
   "sector": "Communication Services",
   "summary": "ZipRecruiter, Inc. operates an online marketplace that connects job seekers and employers in the United States and internationally. Its two-sided marketplace enables employers to post jobs and access other features, as well as the job seekers that apply to jobs with a single click. The company was incorporated in 2010 and is headquartered in Santa Monica, California."
+ },
+ "ZJYL": {
+  "industry": "Medical Instruments & Supplies",
+  "sector": "Healthcare",
+  "summary": "Jin Medical International Ltd. engages in the design, development, manufacture, and sale of wheelchair and other living aids for people with disabilities, the elderly, and people recovering from injury. The company offers wheelchairs and wheelchair components, such as wheels and brakes; oxygen concentrators, bath aids, and rehabilitative devices, as well as infrastructures for shared wheelchairs and other shared health products; oxygen chambers and beauty instruments; and shampoo instruments and nano thermal therapy chambers. It operates in the Mainland China, Japan, the United States, Hong Kong, Singapore, Korea, Australia, and internationally. The company was founded in 2006 and is based in Changzhou, China. Jin Medical International Ltd. operates as a subsidiary of Jolly Harmony Enterprises Limited."
  },
  "ZKP": {
   "industry": "Shell Companies",
