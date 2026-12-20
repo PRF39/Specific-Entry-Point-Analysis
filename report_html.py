@@ -1515,7 +1515,7 @@ HOLD_CSS = """
 .hold.h-empty h2{border-top:0;padding:.7rem 0 0 1rem;flex:0 0 auto}
 .hold.h-empty h2 .note,.hold.h-empty #hold-list,.hold.h-empty #watch-list,.hold.h-empty .sz summary span{display:none}
 .hold.h-empty .hold-tools{padding:.7rem 0 0}
-.hold.h-empty .sz{margin:0 0 0 1rem}
+.hold.h-empty .sz{margin:0 0 0 1rem;min-width:0}
 .hold.h-empty .sz[open],.hold.h-empty form:not([hidden]){flex-basis:calc(100% - 2rem)}
 .hold.h-empty .sz[open] summary span{display:inline}
 #hold-alert div+div{margin-top:.2rem}
@@ -1570,11 +1570,14 @@ HOLD_CSS = """
 .hc-er{margin-top:.15rem;font-size:.72rem;color:var(--m)}
 .hc-er.warn{color:var(--dn);font-weight:700}
 .hf-btn button[type=submit]{color:var(--ink);background:var(--p);border-color:var(--p);font-weight:700;font-size:.8rem;padding:.35rem 1rem}
-#sell-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--y);border-radius:.6rem;
+#sell-form,#trade-form{margin:.6rem 1rem 0;padding:.7rem;background:var(--s);border:1px solid var(--y);border-radius:.6rem;
   display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
-#sell-form[hidden]{display:none}
-#sell-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
-#sell-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;padding:.4rem .5rem;font-size:16px;min-width:0}
+#trade-form{margin:.5rem 0 0}
+#sell-form[hidden],#trade-form[hidden]{display:none}
+#sell-form label,#trade-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--m)}
+#sell-form input,#trade-form input{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;padding:.4rem .5rem;font-size:16px;min-width:0}
+.hs-tb button+button{margin-left:.25rem}
+.hs-tb tr.ed td:not(:last-child){background:rgba(240,210,100,.08)}
 .sf-t{grid-column:1/-1;margin:0;font-size:.8rem;font-weight:700}
 .hc-act button[data-s]{color:var(--y);border-color:rgba(240,210,100,.5)}
 .hs-sum{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.75rem;margin:.5rem 0 .3rem}
@@ -1585,6 +1588,8 @@ HOLD_CSS = """
 .hs-tb td.r,.hs-tb th.r{text-align:right}
 .hs-tb button{font:inherit;font-size:.68rem;color:var(--m);background:none;border:1px solid var(--b);border-radius:.3rem;padding:.05rem .4rem;cursor:pointer}
 .hs-wrap{overflow-x:auto}
+/* 狭い画面で表を横に動かさなくても「編集」「削除」を押せるように、ボタンの列を右端に固定 */
+.hs-tb td:last-child{position:sticky;right:0;background:var(--bg)}
 .xf p{font-size:.72rem;line-height:1.5;margin:.5rem 0}
 .xf textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:.4rem;
   padding:.4rem .5rem;font-size:14px;font-family:ui-monospace,monospace}
@@ -1615,6 +1620,16 @@ HOLD_HTML = """
   <div class="hold-tools"><button type="button" id="hold-add">＋ 買った銘柄を追加</button><span id="hold-date"></span></div>
   <details class="sz" id="hist">
     <summary>売買の履歴<span id="hist-sum" class="mu"></span></summary>
+    <form id="trade-form" hidden autocomplete="off">
+      <p class="sf-t" id="trade-t"></p>
+      <label>ティッカー<input name="t" required autocapitalize="characters" spellcheck="false"></label>
+      <label>買値（$）<input name="bp" type="number" step="any" min="0" required inputmode="decimal"></label>
+      <label>売値（$）<input name="sp" type="number" step="any" min="0" required inputmode="decimal"></label>
+      <label>株数（任意）<input name="sh" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label>買った日（米国の現地日付・任意）<input name="bd" type="date"></label>
+      <label>売った日（米国の現地日付）<input name="sd" type="date" required></label>
+      <div class="hf-btn"><button type="submit">保存</button><button type="button" id="trade-cancel">キャンセル</button></div>
+    </form>
     <div id="hist-body"></div>
   </details>
   <details class="sz" id="xfer">
@@ -1905,10 +1920,10 @@ function history_(){
     +'<div class="hs-wrap"><table class="hs-tb"><thead><tr><th>銘柄</th><th>買った日→売った日</th><th class="r">買値→売値</th>'
     +'<th class="r">損益</th><th class="r">金額</th><th></th></tr></thead><tbody>'
     +rows.map(function(x){var r=x.r,d=days(r.bd,r.sd);
-      return '<tr><td><b>'+esc(r.t)+'</b></td><td class="num">'+md(r.bd)+' → '+md(r.sd)+(d!=null?' <span class="mu">('+d+'日)</span>':'')+'</td>'
+      return '<tr'+(x.i===tedit?' class="ed"':'')+'><td><b>'+esc(r.t)+'</b></td><td class="num">'+md(r.bd)+' → '+md(r.sd)+(d!=null?' <span class="mu">('+d+'日)</span>':'')+'</td>'
         +'<td class="r num">'+usd(r.bp)+' → '+usd(r.sp)+'</td><td class="r num '+cls(x.pl)+'">'+pct(x.pl)+'</td>'
         +'<td class="r num '+(x.amt!=null?cls(x.amt):'mu')+'">'+(x.amt!=null?(x.amt>=0?'+':'−')+'$'+Math.abs(x.amt).toFixed(0)+' <span class="mu">'+r.sh+'株</span>':'—')+'</td>'
-        +'<td class="r"><button type="button" data-hd="'+x.i+'">削除</button></td></tr>';}).join('')
+        +'<td class="r"><button type="button" data-he="'+x.i+'">編集</button><button type="button" data-hd="'+x.i+'">削除</button></td></tr>';}).join('')
     +'</tbody></table></div>';
 }
 /* 成績の分析: 期待値・保有日数・損益分岐の勝率・成績から見た損切り幅（平均利益の 1/3〜1/2、上限 10%） */
@@ -1938,9 +1953,31 @@ function analysis(rows,w,l,aw,al){
   if(rows.length<10)p.push('<span class="mu">まだ '+rows.length+' 回なので参考程度です（10回以上で見直すのがおすすめ）。</span>');
   return x+(p.length?'<div class="hs-an">'+p.map(function(t){return '<p>'+t+'</p>';}).join('')+'</div>':'');
 }
+var tedit=-1;
+function openTrade(i){  // 履歴の 1 件を直す（実際の約定値と違ったときなど）
+  var f=$('trade-form'),r=T[i];if(!r)return;tedit=i;f.hidden=false;
+  $('trade-t').textContent=r.t+'（'+md(r.sd)+' 売り）の記録を直す';
+  ['t','bp','sp','sh','bd','sd'].forEach(function(k){f.elements[k].value=r[k]!=null?r[k]:'';});
+  history_();f.scrollIntoView({behavior:'smooth',block:'nearest'});f.elements.bp.focus();
+}
+function closeTrade(){tedit=-1;$('trade-form').hidden=true;history_();}
+$('trade-cancel').addEventListener('click',closeTrade);
+$('trade-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,r=T[tedit];if(!r)return;
+  var num=function(k){var v=parseFloat(f.elements[k].value);return v>0?v:null;};
+  var t=f.elements.t.value.trim().toUpperCase().replace(/^\$/,'');
+  if(!/^[A-Z][A-Z.\-]{0,6}$/.test(t)){alert('ティッカーを確認してください');return;}
+  var bp=num('bp'),sp=num('sp'),sd=f.elements.sd.value,bd=f.elements.bd.value||null;
+  if(!bp||!sp||!sd){alert('買値・売値・売った日を入れてください');return;}
+  if(bd&&sd<bd&&!confirm('売った日が買った日より前です。このまま保存しますか？'))return;
+  var n=T.slice();n[tedit]=Object.assign({},r,{t:t,bp:bp,sp:sp,sh:num('sh'),bd:bd,sd:sd});
+  if(!storeT(n))return;T=n;tedit=-1;f.hidden=true;render();  // 成績・自分の調子も計算し直す
+});
 $('hist-body').addEventListener('click',function(e){
+  var eb=e.target.closest('button[data-he]');if(eb){openTrade(+eb.getAttribute('data-he'));return;}
   var b=e.target.closest('button[data-hd]');if(!b)return;var i=+b.getAttribute('data-hd'),r=T[i];
   if(!confirm(r.t+'（'+md(r.sd)+' 売り）の記録を削除しますか？'))return;
+  if(tedit>=0){tedit=-1;$('trade-form').hidden=true;}  // 番号がずれるので編集中のフォームは閉じる
   var n=T.slice();n.splice(i,1);if(storeT(n)){T=n;render();}  // 自分の調子も判定し直す
 });
 var sellI=-1;
