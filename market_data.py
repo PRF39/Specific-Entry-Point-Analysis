@@ -48,6 +48,7 @@ class MarketData:
     high:    dict = field(default_factory=dict)        # {symbol: Series}（VCP 判定用、日中の高値）
     low:     dict = field(default_factory=dict)        # {symbol: Series}（同、日中の安値）
     index_close: dict = field(default_factory=dict)    # {"^GSPC": Series, ...}
+    index_bars: dict = field(default_factory=dict)     # {"^GSPC": DataFrame(Close, Low, Volume)}（FTD の判定用、10 年分）
     spacs:   set  = field(default_factory=set)         # 除外した SPAC（過去の CSV からも除くため）
     usdjpy:  float | None = None                       # ドル円（株数の計算で円の資金をドルに直す）
 
@@ -225,6 +226,21 @@ def fetch_indexes() -> dict:
     return out
 
 
+def fetch_index_bars(period: str = "10y") -> dict:
+    """FTD・売り抜け日の判定用に S&P500・NASDAQ総合の終値・安値・出来高（調整の始まりからたどるので長めに取る）"""
+    out = {}
+    for sym in ("^GSPC", "^IXIC"):
+        try:
+            d = yf.Ticker(sym).history(period=period, auto_adjust=False)[["Close", "Low", "Volume"]]
+            d.index = d.index.tz_localize(None).normalize()
+            d = d.dropna()
+            if len(d) >= MIN_BARS:
+                out[sym] = d
+        except Exception as exc:
+            log.warning(f"指数の出来高の取得に失敗しました（{sym}）: {exc}")
+    return out
+
+
 def fetch_usdjpy() -> float | None:
     """ドル円の直近値（取得できなければ None）"""
     try:
@@ -245,4 +261,4 @@ def load() -> MarketData:
     log.info(f"株価データ取得開始 ({len(tickers)} 銘柄)...")
     close, volume, high, low = fetch_prices(tickers["symbol"].tolist())
     return MarketData(tickers=tickers, close=close, volume=volume, high=high, low=low,
-                      index_close=fetch_indexes(), spacs=spacs, usdjpy=fetch_usdjpy())
+                      index_close=fetch_indexes(), index_bars=fetch_index_bars(), spacs=spacs, usdjpy=fetch_usdjpy())

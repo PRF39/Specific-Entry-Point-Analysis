@@ -409,6 +409,24 @@ tr.click:hover td{background:rgba(242,169,59,.07)}
 .tkl{color:var(--m);font-size:.72rem}
 .notice{font-size:.72rem;color:var(--m);padding:0 1rem .9rem}
 
+/* 買い始めの 3 段階。いちばん大事な ③ を大きく */
+.s3{list-style:none;counter-reset:s3;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:.6rem;margin:0 1rem .5rem;padding:0}
+.s3 li{--c:var(--m);counter-increment:s3;background:var(--s);border:1px solid var(--b2);border-radius:10px;padding:.55rem .75rem;
+  display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.s3 .s-ok{--c:var(--up)}.s3 .s-wait{--c:var(--y)}.s3 .s-ng{--c:var(--dn)}
+.s3-t{font-size:.72rem;color:var(--m)}
+.s3-t::before{content:counter(s3) ". "}
+.s3-h{font-size:.95rem;color:var(--c)}
+.s3 .key{border-color:var(--c)}
+.s3 .key .s3-h{font-size:1.25rem}
+.s3-d{font-size:.7rem;color:var(--m);line-height:1.45}
+.s3-n{margin:0 1rem .8rem;font-size:.7rem;color:var(--m)}
+.s3-n summary{cursor:pointer}
+.s3-n p{margin:.3rem 0 0;line-height:1.6}
+/* 4 項目ランク */
+.c-f4{display:flex;gap:.45rem;font-size:.66rem;color:var(--m);margin:0 0 .15rem}
+.c-f4 b{font-family:var(--f-num);font-size:.74rem}
+.r4{color:var(--up)}.r3{color:var(--y)}.r2{color:var(--t)}.r1{color:var(--m)}
 /* 地合い */
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;padding:0 1rem .5rem}
 .mk-c{background:var(--s);border:1px solid var(--b2);border-radius:10px;padding:.55rem .75rem}
@@ -513,6 +531,9 @@ footer{text-align:center;color:var(--m);font-size:.68rem;padding:1.6rem 1rem 2.4
   .picks details{margin:.6rem .6rem 0}
   .trk details{margin:0 .6rem .8rem}
   .mks{margin:0 .6rem .7rem}
+  .s3{grid-template-columns:1fr 1fr;gap:.45rem;margin:0 .6rem .5rem}
+  .s3 .key{grid-column:1/-1}
+  .s3-n{margin:0 .6rem .7rem}
   .mk-note{padding:0 .6rem .4rem}
   .c-vcp{font-size:.62rem}
   .mk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0 .6rem .4rem}
@@ -567,6 +588,7 @@ function fmt(type,v){
     case 'fund':return GS[v]||'—';
     case 'score':return v+'点';
     case 'basen':return v+'回目';
+    case 'f4':return v+'点';
     default:return v;
   }
 }
@@ -579,6 +601,7 @@ function tone(type,v){
   if(type==='earn')return v<=EW?'dn':'mu';
   if(type==='fund')return GC[v]||'';
   if(type==='score')return v>=70?'at':v>=50?'near':'mu';
+  if(type==='f4')return v>=17?'at':v>=14?'near':'mu';
   if(type==='basen')return v<=2?'up':v===3?'bc3':'dn';
   return '';
 }
@@ -600,6 +623,14 @@ function fdLine(r){
     +'\n◎ EPS +25%以上で加速、かつ売上 +15%以上 ／ ○ どちらか ／ △ どちらも満たさない ／ ✕ 前年割れ';
   return '<div class="c-fd" title="'+esc(tip)+'">業績 <b class="'+GC[r.fg]+'">'+GS[r.fg]+'</b> EPS '+(chain||'—')
     +(r.fr!=null?' ・売上 '+gtxt(r.fr)+pc(r.fr):'')+(r.fee!=null?' <span class="mu">予 '+gtxt(r.fee)+'%</span>':'')+'</div>';
+}
+
+/* ── 4 項目ランク（トレンド・RS・業績・VCP）。f4: [トレンド, RS, 業績, VCP]（4=A 〜 1=D、null=なし）、fs: 合計（RS は 2 倍） ── */
+function f4Line(r){
+  if(!r.f4)return '';
+  return '<div class="c-f4 num" title="4項目ランク（A〜D）合計 '+r.fs+' / 20点（RSは2倍）。公開データで作った代わりの指標で、Fab 5の公式の値ではありません">'
+    +['トレンド','RS','業績','VCP'].map(function(n,i){var v=r.f4[i];
+      return '<span>'+n+' <b class="r'+(v||1)+'">'+(v?'DCBA'[v-1]:'—')+'</b></span>';}).join('')+'</div>';
 }
 
 /* ── 決算までの日数（見ている日の日付から数える。過ぎた予定日は「未定」扱い）── */
@@ -937,7 +968,7 @@ function card(r){
     +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
     +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
     +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
-    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+vcpLine(r)+fdLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+f4Line(r)+vcpLine(r)+fdLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
 }
 
 function cell(c,r){
@@ -1237,6 +1268,21 @@ def regime_banner(env: dict | None) -> str:
     )
 
 
+STEP_MARK = {"ok": "✓", "wait": "…", "ng": "✗", "na": "–"}
+
+
+def steps_html(env: dict | None) -> str:
+    """買い始めの 3 段階（FTD → 売り抜け → ブレイクの継続）。地合いの帯の下にいつも出す"""
+    st = market_env.steps(env)
+    if not st:
+        return ""
+    items = "".join(
+        f'<li class="s-{x["st"]}{" key" if x["k"] == "follow" else ""}"><span class="s3-t">{html.escape(x["title"])}</span>'
+        f'<b class="s3-h"><span aria-hidden="true">{STEP_MARK[x["st"]]}</span> {html.escape(x["head"])}</b>'
+        f'<span class="s3-d num">{html.escape(x["text"])}</span></li>' for x in st)
+    return f'<ol class="s3">{items}</ol>{STEP_NOTE}'
+
+
 def market_html(env: dict | None, prev: dict | None = None) -> str:
     """地合い（主要指数の位置関係 + 市場の広がり）。env は market_env.compute() の結果"""
     if not env or not (env.get("indexes") or env.get("universe")):
@@ -1302,8 +1348,20 @@ def market_html(env: dict | None, prev: dict | None = None) -> str:
         f'<p class="mk-note">米国市場 {html.escape(env.get("date", ""))} 終値 ・ 新高値・新安値は52週高値（安値）の1%以内</p>'
         f'{regime_banner(env)}'
         f'<div class="mk-grid">{"".join(cards)}</div>'
-        '</details></section>'
+        f'</details>{steps_html(env)}</section>'
     )
+
+
+# 10 年の検証（results/backtest_ftd.md）で差が出なかったので、投入の目安や採点には使わず、参考表示にとどめる
+STEP_NOTE = (
+    '<details class="s3-n"><summary>3段階は参考表示です。過去10年の検証では、✓がそろっても成績は良くなりませんでした（くわしく）</summary><p>'
+    'ブレイク 18,654件を、その日の状態で分けた PF（利益の合計÷損失の合計。1 を超えればプラス）：<br>'
+    '① FTD が有効 1.11／なし 1.12。FTD の基準を少し変えると優劣も入れ替わる。<br>'
+    '② FTD 後の売り抜け日 0〜2日 1.21／3〜4日 1.09／5日以上 0.96。少ないほど良いが、前半の期間では差がはっきりしない。<br>'
+    '③ 上昇を続けている割合 50%以上 1.03／50%未満 1.24。期待と逆で、前半・後半とも同じ向き。<br>'
+    '✓が3つそろう 1.07／そろわない 1.11。<br>'
+    'このため、3段階は投入の目安・今日の注目の採点には使っていません。</p></details>'
+)
 
 
 KPI_TICKERS_MAX = 8   # パネルにティッカーを並べるのはこの銘柄数まで（多いときはタップで一覧）
@@ -1798,12 +1856,24 @@ function formPub(f){  // 一覧のカードの株数の目安（別のスクリ�
 /* ── 資金全体のリスクと、地合いに合わせた投入の目安（ミネルヴィニの段階的な投入）── */
 var EXPO={good:[100,'◎良好','〜100%（勝てているときだけ段階的に増やす）'],caution:[50,'△注意','〜50%（新規は少なめに）'],
   bad:[25,'✕悪い','0〜25%（新規は見送り）']};
+/* 段階的な投入: 試し買い 25% から始め、保有株の合計が利益のときだけ 50 → 75 → 100% と 1 段ずつ上げる。上限は地合い */
+var STEPS=[25,50,75,100];
+function stepUp(cap,now,pl,lv){
+  if(lv==='cold')return {to:Math.min(cap,25),why:'自分の調子が不調。試し買いまで'};
+  if(now==null||pl==null)return {to:Math.min(cap,25),why:'試し買いから。保有株に利益が出たら増やす'};
+  var i=0;while(i<3&&now>STEPS[i]+0.5)i++;
+  var here=STEPS[i],pt='保有株の合計 '+(pl>0?'+':'')+pl.toFixed(1)+'%';
+  if(pl<=0)return {to:Math.min(cap,here),why:pt+'。利益が出るまで増やさない'};
+  var full=now>=here*0.8,to=full&&i<3?STEPS[i+1]:here;  // 今の段をほぼ使い切ってから次の段へ
+  if(to>cap)return {to:cap,why:pt+'。地合いの上限まで'};
+  return {to:to,why:pt+(full&&i<3?'。次の段へ増やしてよい':'。この段の中で増やしてよい')};
+}
 function pf(){
   var el=$('hold-pf');if(!el)return;
   if(!H.length||!P){el.innerHTML='';return;}
-  var cu=capUsd(szGet()),inv=0,rb=0,rc=0,n=0,miss=0;
+  var cu=capUsd(szGet()),inv=0,rb=0,rc=0,n=0,miss=0,gain=0,cost=0;
   H.forEach(function(h){var q=P.p?P.p[h.t]:null;if(!(h.sh>0)||!q){miss++;return;}
-    var L=lines(h),c=q[0];n++;inv+=c*h.sh;rb+=(L.sl-h.bp)*h.sh;rc+=(Math.min(L.sl,c)-c)*h.sh;});
+    var L=lines(h),c=q[0];n++;inv+=c*h.sh;gain+=(c-h.bp)*h.sh;cost+=h.bp*h.sh;rb+=(L.sl-h.bp)*h.sh;rc+=(Math.min(L.sl,c)-c)*h.sh;});
   var ex=EXPO[window.SITE&&window.SITE.regime],x=[];
   if(cu&&n){
     var ip=inv/cu.usd*100,b=rb/cu.usd*100,cc=rc/cu.usd*100;
@@ -1815,9 +1885,13 @@ function pf(){
   }else if(n){
     x.push('<span class="mu">下の「株数の計算」で資金を入れると、投入比率と全体のリスク（資金の何%）が出ます</span>');
   }
-  if(ex)x.push('<span>地合い '+ex[1]+' → 投入の目安 <b>'+ex[2]+'</b>'
-    +(cu&&n&&inv/cu.usd*100>ex[0]+0.5?' <b class="dn">目安を超えています</b>':'')+'</span>');
   var F=form();
+  if(ex){
+    var s=stepUp(ex[0],cu&&n?inv/cu.usd*100:null,cost>0?gain/cost*100:null,F.lv);
+    x.push('<span>投入の目安 <b>〜'+s.to+'%</b><small>（'+esc(s.why)+'）</small>'
+      +(cu&&n&&inv/cu.usd*100>ex[0]+0.5?' <b class="dn">地合いの上限 '+ex[0]+'% を超えています</b>':'')+'</span>');
+    x.push('<span class="mu">地合い '+ex[1]+'：上限 '+ex[2]+'</span>');
+  }
   if(F.lv!=='na')x.push('<span title="'+esc(formWhy(F))+'">自分の調子 <b class="'+(F.lv==='cold'?'dn':F.lv==='hot'?'up':'')+'">'+formTxt(F)+'</b>'
     +(F.lv==='cold'?'<small>（新規は控える・リスク半分）</small>':F.lv==='hot'&&ex&&ex[0]>=100?'<small>（段階的に増やしてよい）</small>':'')+'</span>');
   if(miss)x.push('<span class="mu">株数未入力・株価なしの '+miss+' 件は含めず</span>');

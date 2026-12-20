@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 import earnings
+import ftd
 import fundamentals
 import market_data
 import market_env
@@ -426,6 +427,47 @@ def main():
                     and screening.track_html(None) == "", th[:300])
     ph = screening.picks_html([dict(s2, t="B", score=40)], {})
     ok &= check("目安未満", 'class="pk-lo"' in ph and 'class="pk-lo"' not in screening.picks_html([dict(s1, t="A")], {}))
+
+    # ── FTD・売り抜け日・3 段階 ──
+    def bars(chg, vol):
+        c = 100 * np.cumprod(1 + np.array(chg) / 100)
+        return pd.DataFrame({"Close": c, "Low": c * 0.998, "Volume": vol}, index=pd.bdate_range("2026-01-01", periods=len(c)))
+    dn = [0, -4, -4, -4]                                        # 調整入り（-8% 以上）
+    s = ftd.states(bars(dn + [1, 0.1, 0.1, 2], [10, 10, 10, 10, 10, 10, 10, 12]))
+    ok &= check("FTD: 反発 4 日目・出来高増", list(s["state"].iloc[-5:]) == ["correction", "rally", "rally", "rally", "confirmed"]
+                and s["since"].iloc[-1] == 0, str(s["state"].tolist()))
+    s = ftd.states(bars(dn + [1, 0.1, 2, 0.1], [10, 10, 10, 10, 10, 10, 12, 10]))
+    ok &= check("FTD: 3 日目は認めない", s["state"].iloc[-1] == "rally" and s["day"].iloc[-1] == 4)
+    s = ftd.states(bars(dn + [1, 0.1, 0.1, 2], [10] * 8))
+    ok &= check("FTD: 出来高が増えなければ認めない", s["state"].iloc[-1] == "rally")
+    s = ftd.states(bars(dn + [1, 0.1, -3, 1], [10] * 8))
+    ok &= check("FTD: 安値を割ったら数え直し", s["day"].iloc[-2] == 0 and s["day"].iloc[-1] == 1, str(s["day"].tolist()))
+    s = ftd.states(bars(dn + [1, 0.1, 0.1, 2, -0.5, -0.5, -3], [10] * 7 + [12, 13, 12, 11]))
+    ok &= check("売り抜け日と FTD の失敗", list(s["dist"].iloc[-4:-1]) == [0, 1, 1] and s["state"].iloc[-1] == "correction"
+                and bool(s["failed"].iloc[-1]), str(s[["state", "dist", "failed"]].tail(4)))
+    i = pd.bdate_range("2026-01-01", periods=100)
+    c = pd.DataFrame({"A": [10.0] * 80 + [11 + .1 * k for k in range(20)], "B": [10.0] * 80 + [11.0] + [9.0] * 19}, index=i)
+    ft = ftd.follow_through(c, ftd.breakouts(c, c, pd.DataFrame(True, index=i, columns=c.columns)))
+    ok &= check("ブレイクの継続", ft["n"].iloc[83:86].tolist() == [0, 0, 2] and ft["up_pct"].iloc[-1] == 50, str(ft.iloc[-1].to_dict()))
+    fx = lambda **k: dict({"state": "confirmed", "day": 0, "dist": 1, "failed": False, "date": "2026-12-01",  # noqa: E731
+                           "low": 1.0, "since": 10}, **k)
+    fo = {"n": 20, "up": 12, "up_pct": 60.0, "gain": 2.0, "prev_pct": 40.0, "count": 50, "count_prev": 30}
+    st = lambda f, o=fo: [x["st"] for x in market_env.steps({"ftd": f, "follow": o})]  # noqa: E731
+    on = lambda x: {"conf": True, "index": "^GSPC", "idx": {"^GSPC": x}}               # noqa: E731
+    off = {"conf": False, "index": None, "idx": {"^GSPC": fx(state="rally", day=2, date=None, since=None, failed=True)}}
+    got = [st(on(fx())), st(on(fx(since=1))), st(on(fx(dist=5))), st(off, dict(fo, up_pct=30.0)), st(off, dict(fo, n=3)),
+           market_env.steps({}), market_env.steps(None)]
+    ok &= check("3 段階の判定", got == [["ok", "ok", "ok"], ["ok", "wait", "ok"], ["ok", "ng", "ok"], ["wait", "na", "ng"],
+                                        ["wait", "na", "na"], [], []], str(got))
+    ok &= check("3 段階の HTML", "前の FTD は失敗" in report_html.steps_html({"ftd": off, "follow": fo})
+                and report_html.steps_html({}) == "")
+
+    # ── 4 項目ランク ──
+    up = pd.Series(np.linspace(50, 100, 400))
+    r = {"Price": 100.0, "52W_Low": 45.0, "Pct_From_52W_High": -2.0, "RS_Rank": 91.0, "Base_Count": 1, "Fund_Grade": "A",
+         "VCP_Status": "near_pivot", "RS_Line_New_High": True}
+    a, b = screening.f4_ranks(r, up), screening.f4_ranks({"RS_Rank": 81.0, "Fund_Grade": None, "VCP_Status": float("nan")}, None)
+    ok &= check("4 項目ランク", a == {"f4": [4, 4, 4, 4], "fs": 20} and b == {"f4": [1, 1, None, None], "fs": 3}, f"{a} {b}")
 
     print("\nすべて合格" if ok else "\n失敗あり")
     return 0 if ok else 1

@@ -344,6 +344,37 @@ def _rs_line_fields(r) -> dict:
     }
 
 
+F4_VCP = {"breakout": 4, "recent_breakout": 4, "near_pivot": 4, "breakout_low_volume": 3, "forming": 2,
+          "failed_breakout": 1, "extended": 1}
+MA200_LONG = 105      # 200 日線が 5 か月（105 営業日）前より上か
+
+
+def f4_ranks(r, close: pd.Series | None) -> dict:
+    """
+    4 項目ランク（トレンド・RS・業績・VCP。4=A 〜 1=D）と合計（RS を 2 倍、20 点満点）。
+    Minervini Markets 360 の Fab 5（TPR・RPR・ESR・VCP）の計算方法は公開されていないため、公開データで作った代わりの指標。
+      トレンド  次のうち満たす数（3 つ以上 A / 2 つ B / 1 つ C / なし D）: 52 週高値から 10% 以内・52 週安値から +100% 以上・
+                200 日線が 5 か月前より上・1〜2 回目のベース（8 条件は一覧の全銘柄が満たしている）
+      RS        RS ランク 95 以上 A / 90 以上 B / 85 以上 C。RS 線が新高値なら 1 つ上げる
+      業績      ◎ A / ○ B / △ C / ✕ D     VCP  ブレイク・ブレイク待ち A / 出来高不足 B / 形成中 C / 失敗・伸びすぎ D
+    """
+    num = lambda k: rh._num(r.get(k), 2)      # noqa: E731
+    px, lo, rs, bc = num("Price"), num("52W_Low"), num("RS_Rank") or 0, num("Base_Count")
+    far = num("Pct_From_52W_High")
+    up5 = False
+    if close is not None and len(close) >= 200 + MA200_LONG:
+        up5 = float(close.iloc[-200:].mean()) > float(close.iloc[-200 - MA200_LONG:-MA200_LONG].mean())
+    n = sum((far is not None and far >= -10, bool(px and lo and px >= lo * 2), up5, bool(bc and bc <= 2)))
+    t = min(n, 3) + 1
+    rp = 4 if rs >= 95 else 3 if rs >= 90 else 2 if rs >= 85 else 1
+    if _flag(r.get("RS_Line_New_High")):
+        rp = min(rp + 1, 4)
+    fg, st = r.get("Fund_Grade"), r.get("VCP_Status")
+    es = {"A": 4, "B": 3, "C": 2, "D": 1}.get(fg) if isinstance(fg, str) else None
+    vc = F4_VCP.get(st) if isinstance(st, str) else None
+    return {"f4": [t, rp, es, vc], "fs": t + rp * 2 + (es or 0) + (vc or 0)}
+
+
 EPS_FLAGS = ("turn", "loss", "lossw")
 
 
@@ -514,7 +545,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
             "new": bool(has_past and t not in prev),
             "ch":  rh.chart_payload(close),
             "bc":  int(r["Base_Count"]) if pd.notna(r.get("Base_Count")) and r.get("Base_Count") else None,
-        }, **_vcp_fields(r), **_rs_line_fields(r), **_fund_fields(r)))
+        }, **_vcp_fields(r), **_rs_line_fields(r), **_fund_fields(r), **f4_ranks(r, close)))
     top =picks.top(df.to_dict("records"), today or date.today()) if count else []
     # 以前は上に数字のパネル（本日ブレイク・RS線 新高値など）を並べていたが、絞り込みボタンと同じ内容だったので
     # ボタンに件数を付けてまとめた。通過銘柄数の前回比だけ一覧の件数の横に出す
@@ -539,6 +570,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         {"k": "dy", "label": "出来高 5日/50日", "type": "pct0", "num": True, "hm": True},
         {"k": "cn", "label": "VCP条件",  "type": "checks", "num": True, "hm": True},
         # ステージ 2 の上昇が始まってから何回目のベースか（1〜2 回目が有利、4 回目以降は失敗しやすい）
+        {"k": "fs", "label": "4項目ランク", "short": "4項目", "type": "f4", "num": True, "hm": True},
         {"k": "bc", "label": "ベース回数", "short": "ベース", "type": "basen", "num": True, "asc": True},
         {"k": "ek", "label": "決算まで", "type": "earn", "num": True, "asc": True},
         # 業績（EPS・売上の前年同期比）と今日の注目の点数
@@ -550,6 +582,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
     sorts = [
         ["vk", "買い場に近い順（VCP）", "desc"],
         ["ps", "注目度（自動採点）が高い順", "desc"],
+        ["fs", "4項目ランクが高い順（RS重視）", "desc"],
         ["fg", "業績が良い順", "desc"],
         ["rk", "RS線 新高値（先行を優先）", "desc"],
         ["ir", "業種が強い順（新高値の業種順位）", "asc"],
