@@ -412,6 +412,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
             {"k": "d", "label": "前日比",   "type": "chg",   "num": True},
             {"k": "h", "label": "高値比",   "type": "high",  "num": True},
         ],
+        "card":  ["h"],
         "row":   [["h", "高値から", "76px"], ["ir", "業種の順位", "84px"], ["s", "セクター", "150px"]],
         "sorts": [
             ["h", "高値に近い順", "desc"], ["ir", "業種が強い順", "asc"], ["tr", "テーマが強い順", "asc"],

@@ -620,7 +620,7 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         sorts[2:2] = [["sk", "連続通過日数 長い順", "desc"], ["sk", "連続通過日数 短い順", "asc"]]
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
-    cfg = {"cols": cols, "row": [["rs", "RS", "44px"], ["f4", "4項目ランク", "84px"], ["tag", "買い場", "134px"], ["ed", "決算", "46px"]],
+    cfg = {"cols": cols, "card": ["rs", "h", "bc"], "row": [["rs", "RS", "44px"], ["f4", "4項目ランク", "84px"], ["tag", "買い場", "134px"], ["ed", "決算", "46px"]],
            "sorts": sorts, "sort": "vk", "dir": "desc",
            "filters": filters, "cnote": cnote, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
            "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS, "regime": regime,

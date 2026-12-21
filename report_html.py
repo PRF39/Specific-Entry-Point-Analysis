@@ -341,11 +341,14 @@ td.ind .irb{margin-right:.3rem}
 .thb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:inline-block;font-size:.82rem;font-weight:500;border-radius:3px;padding:0 .3rem;
   white-space:nowrap;color:var(--pv);background:rgba(92,200,255,.1)}
 td.ind .thb{margin-right:.3rem}
-.c-ch{position:relative;height:130px;margin:0;border-radius:6px;overflow:hidden;
+/* チャートは作り替え前の色・文字の大きさのまま（見やすさを優先） */
+.c-ch,.bc-ov,.grid,.legend{--up:#3ecf8e;--up-bg:rgba(62,207,142,.13);--dn:#ff6b6b;--dn-bg:rgba(255,107,107,.13);
+  --pv:#5cc8ff;--m:#8e9fbd;--b:#283d62;--b2:#1d2e4d}
+.c-ch{position:relative;height:72px;margin:.3rem 0 .25rem;border-radius:6px;overflow:hidden;
       background:linear-gradient(var(--b2),var(--b2)) 0 50%/100% 1px no-repeat}
 .c-ch svg{display:block;width:100%;height:100%}
 /* 上昇銘柄は左上・右下が空きやすいので、レンジ上限は左上・下限は右下に置く */
-.c-ch .lb{position:absolute;font-family:var(--f-num);font-size:.72rem;color:var(--m);background:rgba(20,33,58,.8);padding:0 .2rem;border-radius:3px}
+.c-ch .lb{position:absolute;font-family:var(--f-num);font-size:.6rem;color:var(--m);background:rgba(20,33,58,.8);padding:0 .2rem;border-radius:3px}
 .c-ch .lb.h{top:1px;left:2px}.c-ch .lb.l{bottom:1px;right:2px}
 /* VCP */
 .vb{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.25rem;padding:.02rem .35rem;white-space:nowrap}
@@ -362,12 +365,12 @@ td.ind .thb{margin-right:.3rem}
 .c-ch .c-tl{position:absolute;top:1px;left:2px;display:flex;align-items:center;gap:3px}
 .c-ch .c-tl .lb{position:static}
 /* 買った日の目印 */
-.c-ch .bmk{position:absolute;top:1px;font-size:.72rem;font-weight:800;color:var(--ink);
+.c-ch .bmk{position:absolute;top:1px;font-size:.55rem;font-weight:800;color:var(--ink);
   background:var(--p);border-radius:.2rem;padding:0 .2rem;line-height:1.3}
 .badge.hb{background:var(--p)}.badge.wb{background:none;color:var(--pv);box-shadow:inset 0 0 0 1px var(--pv)}
 /* 拡大チャート */
 .c-ch.zm{cursor:zoom-in}
-.c-ch .c-zi{position:absolute;bottom:1px;left:2px;font-size:.72rem;color:var(--m);background:rgba(20,33,58,.8);
+.c-ch .c-zi{position:absolute;bottom:1px;left:2px;font-size:.55rem;color:var(--m);background:rgba(20,33,58,.8);
   padding:0 .25rem;border-radius:.2rem;pointer-events:none}
 .bc-ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:8px}
 .bc-ov[hidden]{display:none}
@@ -375,11 +378,11 @@ td.ind .thb{margin-right:.3rem}
   padding:.6rem .7rem .7rem}
 .bc-hd{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .bc-tk{font-size:1.1rem}
-.bc-nm{font-size:.82rem;color:var(--m);flex:1 1 8rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bc-tv{font-size:.82rem;color:var(--pv)}
+.bc-nm{font-size:.75rem;color:var(--m);flex:1 1 8rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-tv{font-size:.75rem;color:var(--pv)}
 .bc-x{font:inherit;font-size:1rem;line-height:1;color:var(--t);background:var(--s2);border:1px solid var(--b);
   border-radius:.4rem;padding:.3rem .55rem;cursor:pointer}
-.bc-inf{font-size:.82rem;color:var(--t);margin:.4rem 0 .2rem;min-height:1.3em}
+.bc-inf{font-size:.74rem;color:var(--t);margin:.4rem 0 .2rem;min-height:1.3em}
 .bc-cv{touch-action:none;user-select:none;-webkit-user-select:none}
 .bc-svg{display:block}
 .bc-g{stroke:var(--b2);stroke-width:1}
@@ -396,7 +399,7 @@ td.ind .thb{margin-right:.3rem}
 .bc-bd{stroke:var(--p);stroke-width:1.5}
 .bc-bdt{font-size:10px;font-weight:800;fill:var(--p)}
 .bc-xl{stroke:var(--t);stroke-width:1;stroke-dasharray:2 2;opacity:.7}
-.bc-lg{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.82rem;color:var(--m);margin-top:.35rem}
+.bc-lg{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.66rem;color:var(--m);margin-top:.35rem}
 .bc-lg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 /* 業績・株数の目安（一覧の詳細の中） */
 .c-sz,.c-fd{font-size:.93rem;line-height:1.6}
@@ -427,6 +430,50 @@ td.ind .thb{margin-right:.3rem}
 .fold[open]>summary::after{transform:rotate(45deg)}
 .fold>summary .mu{font-size:.87rem;font-weight:400}
 .ch-n{font-size:.82rem;color:var(--m);margin-top:.3rem}
+.ld .c-ch{height:130px;margin:0}
+/* カード表示（作り替え前と同じ見た目） */
+.legend{font-size:.68rem;color:var(--m);padding:0 var(--gx) .6rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;padding:0 var(--gx) 1rem;font-size:14px;line-height:1.55}
+.card{display:block;min-width:0;overflow:hidden;background:var(--s);border:1px solid var(--b2);border-radius:12px;
+      padding:.6rem .7rem .55rem;text-decoration:none;transition:border-color .15s}
+.card:hover{border-color:var(--b)}
+.card .c-top{display:flex;align-items:center;gap:.4rem;min-width:0}
+.card .c-tk{font-family:var(--f-num);font-weight:700;color:var(--t);font-size:1.2rem;line-height:1.1;letter-spacing:.01em}
+.card .c-sec{margin-left:auto;font-size:.62rem;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.card .c-nm{font-size:.66rem;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.1em}
+.card .c-ind{display:flex;align-items:center;gap:.3rem;font-size:.64rem;color:var(--m);margin-top:.1rem;min-width:0}
+.card .c-ind .in{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card .irb{font-size:.64rem}.card .thb{font-size:.6rem;background:rgba(92,200,255,.1)}
+.card .c-mid{display:flex;align-items:baseline;justify-content:space-between;margin-top:.1rem}
+.card .c-chg{font-family:var(--f-num);font-size:1.4rem;font-weight:700;line-height:1.15}
+.card .c-px{font-size:.9rem;font-weight:500;color:var(--t)}
+.card .c-ft{display:flex;justify-content:space-between;font-size:.7rem;color:var(--m);gap:.4rem}
+.card .c-ft b{font-weight:700}
+.card .c-sk{font-size:.6rem;color:var(--m)}
+.card .badge{font-size:.6rem}
+.card .vb{font-size:.6rem}.card .rlb{font-size:.58rem}
+.card .vs6{border-color:rgba(62,207,142,.55)}.card .vs5{background:rgba(92,200,255,.18);border-color:rgba(92,200,255,.5)}
+.card .c-vcp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.1rem .3rem;font-size:.68rem;margin:-.05rem 0 .2rem}
+.card .c-er{font-size:.66rem;margin:0 0 .15rem}
+.card .c-er.warn{color:var(--dn);font-weight:700}
+.card .c-sz{font-size:.66rem;color:var(--t);margin:0 0 .2rem;line-height:1.35}
+.card .c-fd{font-size:.66rem;color:var(--t);margin:0 0 .15rem;line-height:1.35}
+.card .c-f4{display:flex;gap:.45rem;font-size:.66rem;color:var(--m);margin:0 0 .15rem}
+.card .c-f4 b{font-family:var(--f-num);font-size:.74rem}
+.card .r4{color:var(--up)}.card .r3{color:var(--y)}.card .r2{color:var(--t)}.card .r1{color:var(--m)}
+@media(max-width:600px){
+  .legend{gap:.6rem}
+  .legend .tip{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  .card{padding:.5rem .55rem .45rem;border-radius:10px}
+  .card .c-tk{font-size:1.08rem}
+  .card .c-chg{font-size:1.2rem}
+  .card .c-px{font-size:.8rem}
+  .c-ch{height:58px}
+  .card .c-nm{display:none}
+  .card .c-vcp{font-size:.62rem}
+}
 .golink::after{content:"";width:.5rem;height:.5rem;border:solid var(--m);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);flex:none}
 .golink{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.5rem var(--gx) 2rem;min-height:52px;padding:0 1rem;border:1px solid var(--b);
   border-radius:10px;text-decoration:none;font-size:1rem;color:var(--t)}
@@ -576,7 +623,7 @@ var D=JSON.parse(document.getElementById('stock-data').textContent);
 var CFG=D.cfg, ROWS=D.rows, PAGE=CFG.page||96;
 var COLS={};CFG.cols.forEach(function(c){COLS[c.k]=c;});
 var st={q:'',sec:'',ind:'',thm:'',f:{},open:{},tk:null,tkl:'',sort:CFG.sort,dir:CFG.dir,view:'card',limit:PAGE};
-try{var v=localStorage.getItem('view');if(v==='card'||v==='table')st.view=v;}catch(e){}
+try{var v=localStorage.getItem('view');if(v==='card'||v==='row'||v==='table')st.view=v;}catch(e){}
 
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -963,6 +1010,43 @@ function thbadge(r){  // 業種より細かいテーマ（事業説明から自�
   return '<span class="thb" title="テーマ（事業説明から自動分類）'+(r.tr!=null?' ・ 新高値のテーマ別ランキング '+r.tr+'位':'')+'">'
     +(r.tr!=null?'#'+r.tr+' ':'')+esc(r.th)+'</span>';
 }
+/* ── カード表示（作り替え前と同じ）── */
+function cardF4(r){
+  if(!r.f4)return '';
+  return '<div class="c-f4 num" title="4項目ランク（A〜D）合計 '+r.fs+' / 20点（RSは2倍）。公開データで作った代わりの指標で、Fab 5の公式の値ではありません">'
+    +['トレンド','RS','業績','VCP'].map(function(n,i){var v=r.f4[i];
+      return '<span>'+n+' <b class="r'+(v||1)+'">'+(v?'DCBA'[v-1]:'—')+'</b></span>';}).join('')+'</div>';
+}
+function erLine(r){
+  if(!('ed' in r))return '';
+  if(r.ek==null)return '<div class="c-er mu">決算 未定</div>';
+  var w=r.ek<=EW;
+  return '<div class="c-er'+(w?' warn':' mu')+'" title="次の決算発表の予定日（'+esc(r.ed)+'）">'+(w?'⚠ ':'')+'決算 '+mdy(r.ed)
+    +'（'+(r.ek===0?'今日':r.ek+'日後')+'）</div>';
+}
+function vcpLine(r){
+  if(!(r.vs>0))return '';
+  var cls=r.bd!=null&&r.pp<0?'dn':tone('pivot',r.pp);
+  return '<div class="c-vcp">'+vbadge(r)+'<span class="num '+cls+'" title="ピボット '+esc(fmt('price',r.pv))+'">'
+    +esc(pvtxt(r))+'</span></div>';
+}
+function card(r){
+  var foot=(CFG.card||[]).filter(function(k){return k!=='bc'||r.bc!=null;}).map(function(k){var c=COLS[k];
+    return '<span>'+esc(c.short||c.label)+' <b class="num '+tone(c.type,r[k])+'">'+esc(fmt(c.type,r[k]))+'</b></span>';}).join('');
+  return '<a class="card" href="'+TV+encodeURIComponent(r.t)+'" target="_blank" rel="noopener">'
+    +'<div class="c-top"><span class="c-tk">'+esc(r.t)+'</span>'+(HOLD[r.t]?'<span class="badge hb">保有中</span>':WATCH[r.t]?'<span class="badge wb">監視中</span>':'')+(r.new?'<span class="badge">新規</span>':r.sk>1?'<span class="c-sk num" title="トレンドテンプレートを連続で通過している日数">'+r.sk+'日連続</span>':'')
+    +'<span class="c-sec" title="'+esc(r.i||'')+'">'+esc(fmt('sector',r.s))+'</span></div>'
+    +'<div class="c-nm" title="'+esc(r.n||'')+'">'+esc(r.n||'')+'</div>'
+    +(r.i?'<div class="c-ind">'+irbadge(r)+thbadge(r)+'<span class="in" title="'+esc(r.i)+'">'+esc(r.i)+'</span></div>':'')
+    +'<div class="c-mid"><span class="c-chg num '+tone('chg',r.d)+'">'+esc(fmt('chg',r.d))+'</span>'
+    +'<span class="c-px num">'+esc(fmt('price',r.p))+'</span></div>'
+    +spark(r.ch,r.vs>0?r.pv:null,rlbadge(r),holdOpt(r.t,CFG.dates),r.t)+cardF4(r)+vcpLine(r)+fdLine(r)+erLine(r)+szLine(r)+'<div class="c-ft">'+foot+'</div></a>';
+}
+var LEGEND='<div class="legend"><span><i style="background:var(--line)"></i>株価（直近6か月）</span>'
+  +'<span><i style="background:var(--ma50)"></i>50日線</span>'
+  +'<span><i style="background:repeating-linear-gradient(90deg,var(--ma200) 0 4px,transparent 4px 6px)"></i>200日線</span>'
+  +'<span><i style="background:repeating-linear-gradient(90deg,var(--pv) 0 2px,transparent 2px 4px)"></i>ピボット（VCP）</span>'
+  +'<span class="tip">チャートをタップで拡大 ・ それ以外をタップで TradingView</span></div>';
 function mini(ch){
   return ch&&ch.c?'<svg class="mini" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts(dec(ch.c)).join(' ')+'"/></svg>':'';
 }
@@ -1046,7 +1130,9 @@ function render(){
   else{
     var shown=list.slice(0,st.limit),rest=list.length-shown.length;
     var X=CFG.row||[];
-    out.innerHTML='<div class="lt" style="--gt:minmax(130px,1fr) 84px 80px 70px '+X.map(function(c){return c[2];}).join(' ')+'">'
+    if(st.view==='card')out.innerHTML=LEGEND+'<div class="grid">'+shown.map(card).join('')+'</div>'
+      +(rest>0?'<button class="more" id="more">さらに表示（残り '+rest+' 銘柄）</button>':'');
+    else out.innerHTML='<div class="lt" style="--gt:minmax(130px,1fr) 84px 80px 70px '+X.map(function(c){return c[2];}).join(' ')+'">'
       +'<div class="lh" aria-hidden="true"><span>銘柄</span><span>直近6か月</span><span>株価</span><span>前日比</span>'
       +X.map(function(c){return '<span>'+c[1]+'</span>';}).join('')+'</div>'+shown.map(row).join('')+'</div>'
       +(rest>0?'<button class="more" id="more">さらに表示（残り '+rest+' 銘柄）</button>':'');
@@ -1112,7 +1198,7 @@ $('list-body').addEventListener('click',function(e){
   var lb=e.target.closest('.lr-b');     // 行をタップ: 詳しい内容を開く・閉じる
   if(lb){var k0=lb.getAttribute('data-o'),o0=!st.open[k0];st.open[k0]=o0;lb.setAttribute('aria-expanded',o0);
     if(o0)lb.insertAdjacentHTML('afterend',detail(RBY[k0]));else if(lb.nextElementSibling)lb.nextElementSibling.remove();return;}
-  var z=e.target.closest('.c-ch.zm');   // 詳細の中のチャート: 拡大チャート
+  var z=e.target.closest('.c-ch.zm');   // カード・詳細の中のチャート: 拡大チャート（カードのそれ以外の場所は TradingView）
   if(z){e.preventDefault();var t=z.getAttribute('data-t'),r=RBY[t]||{},o=holdOpt(t,null)||{};
     o.name=r.n||'';if(r.vs>0&&r.pv>0)o.pv=r.pv;bigChart(t,o);return;}
   var th=e.target.closest('th[data-k]');if(!th)return;
@@ -1640,6 +1726,7 @@ HOLD_CSS = """
 .hc-act button,.hf-btn button,.hc-del{font:inherit;font-weight:500;color:var(--t);background:none;min-height:44px;
   border:1px solid var(--b);border-radius:10px;padding:0 1rem;cursor:pointer}
 .hc-del{color:var(--dn);align-self:flex-start;margin-top:.6rem}
+.hc .c-ch{margin:0}
 .hc-mo>summary{cursor:pointer;color:var(--m);font-size:.9rem;padding:.65rem 0}
 .hc-mo{margin-bottom:-.6rem}.hc-mo[open]{margin-bottom:0}
 .hc-mo .kv2{margin-top:.5rem;font-size:.9rem}
@@ -1834,10 +1921,10 @@ function card(h,i){
   var sg=S.filter(function(z){return z[0]!=='ok';}).map(function(z){return '<span class="hs st-'+z[0]+'">'+esc(z[1])+'</span>';}).join('')
     +(ew?'<span class="hs st-near">決算まで'+(ek===0?'：今日':ek+'日')+'</span>':'');
   if(sg)x+='<div class="hc-sg">'+sg+'</div>';
-  x+=posBar(h,L,c)+'<div class="hc-act"><button type="button" data-s="'+i+'">売った</button><button type="button" data-e="'+i+'">編集</button></div>';
   var cf=CH[h.t[0]];
-  x+='<details class="hc-mo" data-t="'+esc(h.t)+'"'+(OPN[h.t]?' open':'')+'><summary>くわしく</summary>';
   if(cf&&cf.c&&cf.c[h.t]&&window.MiniChart)x+=window.MiniChart.spark(cf.c[h.t],{bd:h.bd,bp:h.bp,sl:L.sl,dates:cf.dates},h.t);
+  x+=posBar(h,L,c)+'<div class="hc-act"><button type="button" data-s="'+i+'">売った</button><button type="button" data-e="'+i+'">編集</button></div>';
+  x+='<details class="hc-mo" data-t="'+esc(h.t)+'"'+(OPN[h.t]?' open':'')+'><summary>くわしく</summary>';
   x+='<dl class="kv2">'+dl('買った日',h.bd?esc(h.bd.replace(/-/g,'/')):'')
     +(q&&h.sh>0?dl('損益の額','<span class="'+cls(pl)+'">'+(c>=h.bp?'+':'−')+'$'+Math.abs((c-h.bp)*h.sh).toFixed(0)+'</span>'):'')
     +(R!=null?dl('含み益は損切り幅の',(R>=0?'+':'')+R.toFixed(1)+'倍'):'')
@@ -2304,7 +2391,7 @@ def render_page(*, title: str, run_dt: str, mkt_date: str, kpis: list,
   <div class="ls-s">
     <label>並べ替え<select id="sort"></select></label>
     <button type="button" class="flt-sm" id="flt" aria-expanded="false" aria-controls="flt-b">ほかの条件<span id="flt-n"></span></button>
-    <span class="seg" id="view"><button type="button" data-v="card">一覧</button><button type="button" data-v="table">表</button></span>
+    <span class="seg" id="view"><button type="button" data-v="card">カード</button><button type="button" data-v="row">1行</button><button type="button" data-v="table">表</button></span>
     <div class="flt-b" id="flt-b" hidden>
       <select id="sec" aria-label="セクター"></select>
       <select id="ind" aria-label="業種"></select>
