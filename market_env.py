@@ -219,7 +219,7 @@ def steps(env: dict | None) -> list[dict]:
             d = {"st": "na", "head": "判定できない", "text": f"{span}（{FOLLOW_MIN_N}銘柄から判定）{more}"}
         else:
             good = fo["up_pct"] >= FOLLOW_OK
-            d = {"st": "ok" if good else "ng", "head": f"{fo['up_pct']:.0f}% が上昇を継続",
+            d = {"st": "ok" if good else "ng", "head": f"{fo['up_pct']:.0f}%" + ("" if good else "だけ"),
                  "text": f"{span}のうち {fo['up']}・平均 {fo['gain']:+.1f}%"
                          + (f"・5日前は {fo['prev_pct']:.0f}%" if fo.get("prev_pct") is not None else "") + more}
         out.append(dict({"k": "follow", "title": "ブレイク後も上昇が続く"}, **d))

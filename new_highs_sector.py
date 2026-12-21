@@ -344,7 +344,7 @@ def _industry_table(industry_df: pd.DataFrame, ind_hist: dict | None = None) -> 
     deltas = _deltas(ind_hist and ind_hist.get("groups"), len(ind_hist["dates"]) if ind_hist else 0)
     return (
         '<h2>業種別ランキング<span class="note">リーダーはセクターより細かい業種単位で現れやすい ・ '
-        f'{LEADER_TOP}位以内をリーダー業種としてトレンドテンプレートのページに表示 ・ '
+        f'{LEADER_TOP}位以内を「強い業種」として一覧の絞り込みに使用 ・ '
         'SPAC（シェル企業）は除外 ・ 行をタップで下の銘柄を絞り込み</span></h2>'
         + _rank_table(industry_df, "Industry", industry_ja, deltas, "ind",
                       with_sector=True, top=INDUSTRY_TOP)
@@ -412,7 +412,7 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
             {"k": "d", "label": "前日比",   "type": "chg",   "num": True},
             {"k": "h", "label": "高値比",   "type": "high",  "num": True},
         ],
-        "card":  ["h"],
+        "row":   [["h", "高値から", "76px"], ["ir", "業種の順位", "84px"], ["s", "セクター", "150px"]],
         "sorts": [
             ["h", "高値に近い順", "desc"], ["ir", "業種が強い順", "asc"], ["tr", "テーマが強い順", "asc"],
             ["d", "前日比 上昇順", "desc"],
@@ -420,14 +420,13 @@ def generate_html(sector_df: pd.DataFrame, stocks_df: pd.DataFrame, run_dt: str,
         ],
         "sort": "h", "dir": "desc",
         "filters": [
-            {"id": "at",  "k": "at", "flag": True, "label": "新高値（1%以内）のみ"},
-            {"id": "p10", "k": "p",  "min": 10,    "label": "株価 $10以上"},
+            {"id": "at",  "k": "at", "flag": True, "label": "新高値（1%以内）", "main": True},
+            {"id": "p10", "k": "p",  "min": 10,    "label": "株価 $10以上", "main": True},
         ],
         "lead": LEADER_TOP,
     }
 
     return rh.render_page(
-        page="new_highs_sector.html",
         title="52週新高値セクター分析",
         run_dt=run_dt,
         mkt_date=mkt_date,

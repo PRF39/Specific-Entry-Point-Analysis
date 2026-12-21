@@ -274,7 +274,7 @@ def previous_tickers(date_str: str, results_dir: str = "results") -> set | None:
 # ─────────────────────────────────────────────────────────────
 
 VCP_NOTE = f"""
-<details class="vcp-note">
+<details class="vcp-note fold">
   <summary>VCP（買い場）・RS線の判定基準</summary>
   <ul>
     <li><b>期</b> ベース期間 {vcp.MIN_BASE_DAYS // 5} 週間以上、収縮 {vcp.MIN_CONTRACTIONS} 回以上
@@ -403,44 +403,53 @@ def _fund_fields(r) -> dict:
 
 
 PICK_REGIME = {
-    market_env.GOOD:    ("up", "地合い ◎良好：出来高を伴ってピボットを上抜けた日に買う"),
-    market_env.CAUTION: ("y",  "地合い △注意：新規は少なめに（目安は1銘柄まで・株数も控えめに）"),
-    market_env.BAD:     ("dn", "地合い ✕悪い：今日は新規の買いは見送り。地合いが良くなったときの監視リストとして"),
+    market_env.GOOD:    "出来高を伴ってピボットを上抜けた日に買います。",
+    market_env.CAUTION: "新規は少なめに。目安は1銘柄まで、株数も控えめに。",
+    market_env.BAD:     "今日は見送り。地合いが良くなったときの候補です。",
 }
 
 
-def picks_html(top: list[dict], names: dict, regime: str | None = None) -> str:
-    """今日の注目（picks.top の結果）のセクション"""
+def picks_html(top: list[dict], names: dict, regime: str | None = None, close_map: dict | None = None) -> str:
+    """今日の注目（picks.top の結果）のセクション。1 銘柄 1 行で、押すと損切りと理由を開く"""
     if not top:
         return ""
-    cls, note = PICK_REGIME.get(regime, ("mu", ""))
+    close_map = close_map or {}
     items = []
-    for i, x in enumerate(top, 1):
+    for x in top:
         t = html.escape(x["t"])
         pv, px, lim, stop = x.get("pivot"), x.get("price"), x.get("limit"), x.get("stop")
+        close = close_map.get(x["t"])
+        chg = rh.day_change(close) if close is not None else None
+        lo = x["score"] < picks.PICK_MIN
         if pv and px is not None and px < pv:
-            buy = f"${pv:,.2f} を上抜けたら（${lim:,.2f} まで）"
+            buy = f"${pv:,.2f} を上抜けたら買い"
         elif lim:
-            buy = f"今 ${px:,.2f}（買うのは ${lim:,.2f} まで）"
+            buy = f"買えるのは ${lim:,.2f} まで"
         else:
             buy = ""
-        if stop:
-            buy += f" ・損切り ${stop:,.2f}（−{picks.STOP_PCT:g}%）"
-        why = "".join(f"<span>{html.escape(w)}</span>" for w in x["why"])
+        kv = [("買う上限", f"${lim:,.2f}" if lim else ""),
+              ("損切り", f"${stop:,.2f}（−{picks.STOP_PCT:g}%）" if stop else "")]
         items.append(
-            f'<li><div class="pk-h"><span class="pk-n num">{i}</span>'
-            f'<a class="pk-t" href="https://jp.tradingview.com/chart/?symbol={t}" target="_blank" rel="noopener">{t}</a>'
-            f'<span class="pk-nm">{html.escape(names.get(x["t"], ""))}</span>'
-            + (f'<span class="pk-lo" title="{picks.PICK_MIN}点未満。10年の検証では候補全体と同じ程度の成績">目安未満</span>'
-               if x["score"] < picks.PICK_MIN else "")
-            + f'<span class="pk-sc num{" lo" if x["score"] < picks.PICK_MIN else ""}">{x["score"]}<small>点</small></span></div>'
-            f'<div class="pk-w">{why}</div><div class="pk-px num">{html.escape(buy)}</div></li>')
+            f'<li><details class="pk"><summary><span class="pk-id"><span class="pk-t">{t}</span>'
+            f'<span class="pk-nm">{html.escape(names.get(x["t"], ""))}</span></span>'
+            f'<span class="pk-c">{rh.mini_svg(close)}</span>'
+            '<span class="pk-p num">' + (f"<span>${px:,.2f}</span>" if px is not None else "")
+            + (f'<span class="{"up" if chg > 0 else "dn" if chg < 0 else "mu"}">{chg:+.2f}%</span>' if chg is not None else "")
+            + f'</span><span class="pk-f"><span>{html.escape(buy)}</span><span class="num">'
+            + (f'<span class="pk-lo" title="{picks.PICK_MIN}点未満。10年の検証では候補全体と同じ程度の成績">目安未満</span>' if lo else "")
+            + f'<span class="pk-sc{" lo" if lo else ""}">{x["score"]}点</span></span></span></summary>'
+            '<div class="pk-b"><dl class="kv2">'
+            + "".join(f'<div><dt>{k}</dt><dd class="num">{html.escape(v)}</dd></div>' for k, v in kv if v)
+            + f'</dl><p>{html.escape("・".join(x["why"]))}</p>'
+            f'<a class="btn" href="https://jp.tradingview.com/chart/?symbol={t}" target="_blank" rel="noopener">TradingView で見る</a>'
+            '</div></details></li>')
+    note = PICK_REGIME.get(regime, "")
     return (
-        '<section class="picks"><h2>今日の注目<span class="note">買い場・RS・業種・業績の自動採点（100点満点）上位'
-        f'{len(top)}</span></h2>'
-        + (f'<p class="pk-rg {cls}">{html.escape(note)}</p>' if note else "")
-        + '<ol>' + "".join(items) + '</ol>'
-        '<details><summary>採点のしかた</summary><p>'
+        f'<section class="picks"><h2>今日の注目</h2>'
+        f'<p class="pk-rg">{html.escape(note)}タップすると、理由と損切りが開きます。</p>'
+        '<ol>' + "".join(items) + '</ol>'
+        '<details class="fold"><summary>採点のしかた</summary><p>'
+        f'買い場・RS・業種・業績を自動で採点した（100点満点）上位{len(top)}銘柄です。<br>'
         '買い場 30点（VCPのブレイク・ブレイク待ち、または3か月高値の近くで値動きが締まっている）・'
         'RS 15点（95以上 15／90以上 10／85以上 5）・RS線 10点（先行 10／新高値 5）・'
         '業種 15点（新高値の業種ランキング10位以内 15／20位以内 8）・業績 30点（◎ 30／○ 15）。<br>'
@@ -486,14 +495,14 @@ def track_html(trk: dict | None) -> str:
             f'<td class="r num">{"—" if s["win"] is None else str(s["win"]) + "%"}</td>'
             f'<td class="r num">{avg}</td><td class="r num">{"—" if s["pf"] is None else s["pf"]}</td></tr>')
     st_top = picks.track_stats(g.get("top", []))
-    head = (f'：{len(trk["days"])}日分・上位{picks.TOP_N}の平均 '
+    head = (f'{len(trk["days"])}日分・上位{picks.TOP_N}の平均 '
             + ("—" if st_top["avg"] is None else f'{st_top["avg"]:+.2f}%'))
     days = "".join(
         f'<tr><td class="num">{int(d["date"][5:7])}/{int(d["date"][8:])}</td>'
         f'<td><div class="tk-cs">{"".join(_trk_chip(x) for x in d["picks"])}</div></td></tr>'
         for d in trk["days"][:TRACK_SHOW_DAYS])
     return (
-        '<section class="trk"><details><summary>今日の注目のその後（答え合わせ）'
+        '<section class="trk"><details class="fold"><summary>今日の注目のその後（答え合わせ）'
         f'<span class="mu">{html.escape(head)}</span></summary>'
         '<p class="mu">これまでに出した上位を、10年の検証と同じルールで当てはめた結果：ピボットを上抜けたら買う'
         f'（{picks.WAIT_DAYS}営業日待つ・+{picks.CHASE_MAX:g}%超は買わない）→ −{picks.STOP_PCT:g}% で損切り、'
@@ -594,15 +603,15 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         ["p", "株価 高い順", "desc"], ["t", "ティッカー順", "asc"],
     ]
     filters = [
-        {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "買い場（ブレイク・ブレイク待ち）"},
+        {"id": "vcp3", "k": "vs", "min": vcp.NEAR, "label": "買い場が近い", "main": True},
         {"id": "vcp1", "k": "vs", "min": vcp.FORMING, "label": "VCPの形あり"},
         {"id": "rll",  "k": "rll", "flag": True, "label": "RS線 先行"},
         {"id": "rlh",  "k": "rlh", "flag": True, "label": "RS線 新高値"},
-        {"id": "lead", "k": "ir",  "max": LEADER_TOP, "label": f"リーダー業種（上位{LEADER_TOP}位）"},
+        {"id": "lead", "k": "ir",  "max": LEADER_TOP, "label": "強い業種", "main": True},
         {"id": "noer", "k": "ek", "min": EARNINGS_WARN_DAYS + 1, "nullok": True,
          "label": f"決算まで{EARNINGS_WARN_DAYS // 7}週間超"},
-        {"id": "fund", "k": "fg", "min": 2, "label": "業績 ◎○"},
-        {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上"},
+        {"id": "fund", "k": "fg", "min": 2, "label": "業績 ◎○", "main": True},
+        {"id": "rs90", "k": "rs", "min": 90, "label": "RS 90以上", "main": True},
         {"id": "h5",   "k": "h",  "min": -5, "label": "高値から5%以内"},
         {"id": "bc2",  "k": "bc", "max": 2, "label": "1〜2回目のベース"},
     ]
@@ -611,13 +620,13 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         sorts[2:2] = [["sk", "連続通過日数 長い順", "desc"], ["sk", "連続通過日数 短い順", "asc"]]
         filters.append({"id": "new", "k": "new", "flag": True, "label": "新規のみ"})
 
-    cfg = {"cols": cols, "card": ["rs", "h", "bc"], "sorts": sorts, "sort": "vk", "dir": "desc",
+    cfg = {"cols": cols, "row": [["rs", "RS", "44px"], ["f4", "4項目ランク", "84px"], ["tag", "買い場", "134px"], ["ed", "決算", "46px"]],
+           "sorts": sorts, "sort": "vk", "dir": "desc",
            "filters": filters, "cnote": cnote, "vcp": {str(k): v for k, v in vcp.STATUS_LABEL.items()},
            "lead": LEADER_TOP, "fx": fx, "er_warn": EARNINGS_WARN_DAYS, "regime": regime,
            "dates": rh.chart_dates(close_map)}
 
     return rh.render_page(
-        page="index.html",
         title="ミネルヴィニ・トレンドテンプレート",
         run_dt=run_dt,
         mkt_date=mkt_date,
@@ -625,13 +634,15 @@ def generate_html(df: pd.DataFrame, run_dt: str, close_map: dict | None = None,
         rows=rows,
         cfg=cfg,
         market=market,
-        badge=badge,
         before_list=picks_html(top, {str(t): rh.clean_company(n) for t, n in zip(df["Ticker"], df["Company"])}
-                               if count else {}, regime) + track_html(track) + VCP_NOTE,
+                               if count else {}, regime, close_map) + track_html(track) + VCP_NOTE
+                    + '<a class="golink" href="new_highs_sector.html">52週新高値が多い業種を見る</a>',
         holdings=True,
-        list_title="トレンドテンプレート通過銘柄",
-        list_note=(f"8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
-                   f"{VOLUME_DAYS}日平均出来高 {MIN_AVG_VOLUME // 10000} 万株以上"),
+        list_title="通過銘柄",
+        list_note=("4項目ランクは、左からトレンド・RS・業績・VCP。"
+                   f"強い業種は、新高値の業種ランキング{LEADER_TOP}位以内。"
+                   f"通過銘柄は、トレンドテンプレートの8条件すべてを満たす銘柄（RSランク80以上）・株価 ${MIN_PRICE:.0f} 以上かつ "
+                   f"{VOLUME_DAYS}日平均出来高 {MIN_AVG_VOLUME // 10000} 万株以上です。"),
         footer="ミネルヴィニ（Mark Minervini）のトレンドテンプレートによる米国株スクリーニング — 自動生成レポート",
     )
 
