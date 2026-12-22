@@ -674,6 +674,11 @@
   "sector": "Healthcare",
   "summary": "AngioDynamics, Inc., a medical technology company, designs, manufactures, and sells products for the treatment of cardiovascular disease and cancer diagnoses in the United States and internationally. The company operates through Med Tech and Med Device segments. It offers Auryon Atherectomy system that delivers an optimized wavelength and short pulse width to remove lesions while preserving vessel wall endothelium. The company's thrombus management portfolio includes AlphaVac mechanical thrombectomy system, an emergent mechanical aspiration device that eliminates the need for perfusionist support; thrombolytic catheters that are used to deliver thrombolytic agents, which are drugs to dissolve blood clots in hemodialysis access grafts, arteries, veins, and surgical bypass grafts; and AngioVac venous drainage cannula and extracorporeal circuit for use in extracorporeal circulatory support procedures for periods of up to six hours, as well as with other manufacturers' off-the-shelf pump, "
  },
+ "ANGX": {
+  "industry": "Entertainment",
+  "sector": "Communication Services",
+  "summary": "Angel Studios, Inc. operates as a media and technology company. The company produces and distributes films and series; and releases licensed films or shows. The company's platform allows users to watch movies, shows, and documentaries for all ages through its streaming platform. It also offers apparel, DVDs, Blu-rays, books; direct online store for Angel Studios themed products and wholesale products to retail partners; and content licensing services. In addition, the company provides Angel Guild memberships; theatrical ticket presales; theatrical distribution; theatrical pay it forward; and merchandise services. The company was formerly known as VidAngel, Inc. and changed its name to Angel Studios, Inc. in March 2021. Angel Studios, Inc. was founded in 2013 and is based in Provo, Utah."
+ },
  "ANIK": {
   "industry": "Drug Manufacturers - Specialty & Generic",
   "sector": "Healthcare",
@@ -792,6 +797,11 @@
   "industry": "Real Estate Services",
   "sector": "Real Estate",
   "summary": "American Realty Investors, Inc., together with its subsidiaries, acquires, develops, and owns multifamily and commercial real estate properties in the Southern United States. It operates through two segments: Residential and Commercial. The company leases apartment units to residents, and office, industrial, and retail space. It also offers tenant services, including parking and storage space rental; and acquires and sells land and properties. The company was incorporated in 1999 and is based in Dallas, Texas. American Realty Investors, Inc. is a subsidiary of Realty Advisors, Inc."
+ },
+ "ARLO": {
+  "industry": "Building Products & Equipment",
+  "sector": "Industrials",
+  "summary": "Arlo Technologies, Inc., together with its subsidiaries, provides cloud-based platform services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific regions. The company offers Arlo Essential Cameras and Doorbells delivers smart home protection, including automated privacy shield, 360-degree coverage, and 2K video resolution; Arlo Home Security System, an all-in-one multi-sensor that provides access to security experts for monitoring and responding to emergency situations; ARLO PRO 6, a pro series wireless security cameras; ARLO ULTRA 3, a 4K HDR video resolution, auto-zoom and tracking and an expansive 180-degree field of view camera; Arlo Go 2, a camera for monitoring remote areas, large properties, construction sites, vacation homes, boat or RV slips, and hard-to-access areas; and Arlo Floodlight Camera, a wire-free floodlight camera. It also provides security system accessories, charging accessories, and mounts. In addition, the company offers Arlo Secure subscrip"
  },
  "ARMH": {
   "checked": "2026-11-30",
@@ -2857,6 +2867,11 @@
   "industry": "Software - Infrastructure",
   "sector": "Technology",
   "summary": "Cloudastructure Inc. engages in the provision of cloud-based artificial intelligence (AI) video surveillance and remote guarding service built on AI and machine learning platforms in the United States. The company offers cloud video surveillance, which stores the video surveillance in the cloud with AI computer vision, including face recognition, license plate reading, object detection, and other features; remote guarding solution, a browser-based remote guard call center software; remote guards service, which connects to the in-house live agents. It is also involved in provision of cloud video recorder, an internet of things device that collects video from cameras and transmits it to the cloud; cameras and speakers; and mobile surveillance trailer solution, a solar and battery powered video surveillance tower with wireless broadband that connects to the cloud video surveillance and remote guarding services. It also offers smart parking solutions. The company was formerly known as Conn"
+ },
+ "CSBR": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Champions Oncology, Inc., a technology-enabled research company, provides technology solutions for drug discovery and development in the United States. The company provides personalized cancer care based upon the implantation of human tumors in immune-deficient mice through TumorGraft Technology Platform. It also offers translational oncology solutions that utilizes its technology platform to provide research services that assist in the drug development process of pharmaceutical and biotechnology companies. In addition, the company offers Lumin Bioinformatics, an oncology data-driven software program which contains comprehensive information derived from research services and clinical studies. It markets its products through internet and sales force to pharmaceutical and biotechnology companies. The company was formerly known as Champions Biotechnology, Inc. and changed its name to Champions Oncology, Inc. in April 2011. Champions Oncology, Inc. was incorporated in 1985 and is headquart"
  },
  "CSCO": {
   "industry": "Communication Equipment",

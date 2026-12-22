@@ -1,0 +1,108 @@
+Theme,Industry,AT_High_Count,Near_High_Count,Avg_Pct_From_High,Top_Tickers
+サイバーセキュリティ,Software - Infrastructure,10,14,-0.8,"FTNT, RBRK, TLS, S, RPD"
+データ・クラウド基盤,Software - Infrastructure,6,9,-0.9,"FROG, NET, CVLT, PUBM, ZETA"
+診断・検査,Diagnostics & Research,4,9,-1.6,"ADPT, A, IDXX, DHR, DGX"
+広告・マーケティング,Advertising Agencies,4,8,-2.1,"MGNI, BRZE, CRTO, TASK, ATHM"
+物流・宅配,Integrated Freight & Logistics,4,7,-1.7,"ZIM, ETS, PC, RXO, ELOG"
+ネットワーク・無線,Communication Equipment,4,6,-0.6,"FEIM, ANET, SONO, GUER, PI"
+フィンテック・決済,Software - Infrastructure,4,6,-0.9,"RELY, PRTH, PAYO, NATL, MNDO"
+分析・研究機器,Diagnostics & Research,4,5,-0.9,"WAT, CTKB, AZTA, TMO, MTD"
+動画・音楽・配信,Entertainment,3,12,-2.3,"GTN, SBGI, RSVR, DIS, FWONK"
+EC・小売,Internet Content & Information,3,5,-1.5,"ZIP, CARS, IMMR, RSKD, GCT"
+ライブ・スポーツ興行,Entertainment,3,5,-1.6,"TKO, LLYVK, LLYVA, LYV, MSGK"
+通信・光回線,Telecom Services,3,5,-1.8,"LILAK, LILA, VZ, ATEX, ATNI"
+食品・お菓子,Food Distribution,3,5,-2.0,"UCFI, CHEF, UNFI, USFD, PFGC"
+がん,Biotechnology,3,4,-0.4,"CSBR, FENC, RLAY, DMRA"
+医療・高齢者施設,REIT - Healthcare Facilities,2,6,-2.4,"WELL, AHR, SBRA, XRN, OHI"
+AI・データ分析,Information Technology Services,2,5,-2.3,"GDYN, RSSS, III, EXLS, AMPL"
+病院・外来手術,Medical Care Facilities,2,5,-1.9,"SGRY, THC, ARDT, PRVA, HCSG"
+ホテル・旅行・クルーズ,Entertainment,2,4,-1.7,"BATRA, BATRK, ABNB, VAC"
+再エネ・蓄電池,Electrical Equipment & Parts,2,4,-2.3,"ULBI, TAC, SPWR, SO"
+建設・インフラ工事,Engineering & Construction,2,4,-2.6,"TPC, EXPO, APT, ARLO"
+眼科,Medical Devices,2,4,-1.9,"GKOS, SGHT, REGN, IRD"
+内分泌,Biotechnology,2,3,-0.5,"XERS, RYTM, SEPN"
+ゲーム・3D,Electronic Gaming & Multimedia,2,2,0.0,"GCL, U"
+通信・ネットワーク,Software - Application,2,2,0.0,"OOMA, ATEN"
+水・ポンプ・バルブ,Specialty Industrial Machinery,1,7,-3.0,"CR, ITT, NDSN, IEX, VLTO"
+パイプライン・貯蔵,Oil & Gas Midstream,1,6,-2.7,"PBA, TRGP, KNTK, SMC, KMI"
+AI・データセンター,Electronics & Computer Distribution,1,4,-2.2,"CSCO, BAH, CLMB, NSIT"
+LNG・天然ガス,Oil & Gas Midstream,1,4,-3.0,"EE, TRP, LNG, EPD"
+保険代理店・仲介,Insurance Brokers,1,4,-3.1,"BWIN, WTW, AJG, MRSH"
+労災・企業保険,Insurance - Property & Casualty,1,4,-3.1,"DGICB, KNSL, SIGI, SKWD"
+外食・カフェ,Restaurants,1,4,-2.6,"WEN, DRI, DIN, JVA"
+業務SaaS,Software - Application,1,4,-2.2,"PTC, PLUS, ADP, TTEC"
+航空機・部品,Aerospace & Defense,1,4,-3.0,"LOAR, AER, EML, GD"
+電力網・電気設備,Utilities - Regulated Electric,1,4,-3.1,"TXNM, GIC, MMM, UTL"
+PC・スマホ・家電,Electronic Components,1,3,-2.0,"OST, CRCT, AAPL"
+アウトドア・レジャー用品,Travel Services,1,3,-2.3,"LIND, SPWH, HMC"
+住宅・リフォーム,"Furnishings, Fixtures & Appliances",1,3,-2.4,"ATER, HNI, SN"
+循環器,Medical Devices,1,3,-2.1,"CDNA, EW, LIVN"
+通信塔,REIT - Specialty,1,3,-1.2,"AMT, CCI, IHS"
+センサー・計測,Electronic Components,1,2,-1.1,"RAL, TDY"
+医療保険・メディケア,Healthcare Plans,1,2,-2.3,"PGNY, HUM"
+受託研究（CRO）,Diagnostics & Research,1,2,-1.4,"ICLR, IQV"
+廃棄物・リサイクル,Waste Management,1,2,-2.6,"AWX, WM"
+建材・セメント,Specialty Chemicals,1,2,-1.0,"CNEY, CRT"
+手術・ロボット,Medical Instruments & Supplies,1,2,-1.2,"PDEX, UFPT"
+整形外科・脊椎,Medical Devices,1,2,-2.2,"TMCI, KIDS"
+検査・画像診断,Medical Care Facilities,1,2,-1.3,"CON, USPH"
+発電・ガスタービン,Engineering & Construction,1,2,-2.2,"MAGH, OGE"
+皮膚,Biotechnology,1,2,-1.2,"ARQT, VCEL"
+神経,Medical Devices,1,2,-0.8,"CBLL, AXGN"
+自動車・部品,Auto Manufacturers,1,2,-2.1,"GM, PAG"
+EV・電池,Specialty Retail,1,1,0.0,CHPT
+IoT・スマートホーム,Information Technology Services,1,1,-1.0,MGRT
+アナログ・電源,Semiconductors,1,1,-0.2,SLAB
+ヘルスケアIT,Software - Infrastructure,1,1,0.0,PAYS
+住宅・災害保険,Insurance - Property & Casualty,1,1,-0.3,PLMR
+保証・権原保険,Insurance - Property & Casualty,1,1,-0.9,PRCH
+創傷・皮膚,Medical Devices,1,1,0.0,RCEL
+医療・歯科保険,Insurance - Property & Casualty,1,1,0.0,TRUP
+在宅医療・介護,Medical Care Facilities,1,1,0.0,PACS
+基礎化学品,Oil & Gas Midstream,1,1,-0.2,CMBT
+広告看板,REIT - Specialty,1,1,-0.7,OUT
+暗号資産,Software - Infrastructure,1,1,0.0,BB
+消化器,Drug Manufacturers - Specialty & Generic,1,1,0.0,IRWD
+美容・化粧品,Household & Personal Products,1,1,0.0,UG
+自動車保険,Insurance - Property & Casualty,1,1,-0.1,SAFT
+血液・輸血,Medical Devices,1,1,0.0,HAE
+行動医療・依存症,Medical Care Facilities,1,1,0.0,LFST
+衛星通信,Telecom Services,1,1,-0.5,GSAT
+警備・防犯・安全,Security & Protection Services,1,1,-0.1,ADT
+取引所・指数・データ,Asset Management,0,6,-2.8,"GGT, CME, MGLD, NDAQ, EVF"
+免疫・炎症,Biotechnology,0,5,-3.8,"ORKA, AMGN, ABBV, SYRE, HOWL"
+神経・精神,Drug Manufacturers - Specialty & Generic,0,5,-3.4,"CPIX, BIIB, ALEC, HRMY, ALKS"
+希少疾患・遺伝子,Biotechnology,0,4,-3.9,"VRDN, BBIO, INSM, ETON"
+日用品,Household & Personal Products,0,4,-3.5,"PG, ALH, CHD, JXG"
+薬局・医薬品流通,Medical Distribution,0,4,-4.3,"GRDN, MCK, BTSG, CAH"
+コンサル・政府向け,Consulting Services,0,3,-3.4,"CRAI, FCN, TRNS"
+原子力・ウラン,Utilities - Regulated Electric,0,3,-4.1,"TLN, WEC, DUK"
+施設管理・ユニフォーム,Specialty Business Services,0,3,-2.1,"VSTS, CTAS, ARMK"
+資産運用・PE,Asset Management,0,3,-3.5,"MAIN, AFCG, VVR"
+がん治療機器,Medical Devices,0,2,-3.4,"INFU, NEO"
+コンテナ・ばら積み船,Marine Shipping,0,2,-3.2,"PANL, USEA"
+ジェネリック・市販薬,Drug Manufacturers - Specialty & Generic,0,2,-2.8,"PRGO, AMPH"
+創薬支援・ロイヤリティ,Biotechnology,0,2,-4.0,"OABI, TKNO"
+動物用医薬品,Biotechnology,0,2,-3.6,"ICCC, ELAN"
+アパレル・靴,Apparel Manufacturing,0,1,-3.1,FIGS
+オンライン証券・取引,Financial Conglomerates,0,1,-1.7,FRHC
+スポーツベッティング・カジノ,Resorts & Casinos,0,1,-3.0,CZR
+スポーツ・アパレル,Specialty Retail,0,1,-2.6,BNED
+データセンター,REIT - Specialty,0,1,-4.5,EQIX
+トラック・バス・特装車,Farm & Heavy Construction Machinery,0,1,-3.1,MTW
+トランクルーム,REIT - Industrial,0,1,-3.1,EXR
+ロボット・自動化,Specialty Industrial Machinery,0,1,-4.5,EMR
+人材派遣・採用,Staffing & Employment Services,0,1,-2.9,TBI
+医療IT・データ,Health Information Services,0,1,-1.6,CARL
+工具・作業用品,Rental & Leasing Services,0,1,-3.9,SUNB
+循環器・腎臓,Biotechnology,0,1,-2.4,OBIO
+機器レンタル・リース,Rental & Leasing Services,0,1,-3.8,PRG
+決済・カード,Credit Services,0,1,-2.7,MA
+生命保険・年金,Insurance Brokers,0,1,-1.1,LIFE
+精製・燃料販売,Oil & Gas Refining & Marketing,0,1,-3.5,SGU
+糖尿病,Medical Devices,0,1,-1.7,SENS
+航空会社,Airlines,0,1,-1.1,CPA
+衛生・水処理,Specialty Chemicals,0,1,-3.4,ECL
+鉄鋼・アルミ,Steel,0,1,-4.3,NUE
+防衛,Aerospace & Defense,0,1,-4.7,POWW
+飲料・お酒,Beverages - Non-Alcoholic,0,1,-2.3,COKE
