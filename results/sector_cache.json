@@ -29,6 +29,11 @@
   "sector": "Real Estate",
   "summary": "American Assets Trust, Inc. is a full service, vertically integrated and self-administered real estate investment trust. The company has over 55 years of experience in acquiring, improving, developing and managing premier office, retail, and residential properties throughout the United States in some of the nations most dynamic, high-barrier-to-entry markets primarily in Southern California, Northern California, Washington, Oregon, Texas and Hawaii. Its office portfolio comprises approximately 4.3 million rentable square feet, and its retail portfolio comprises approximately 2.4 million rentable square feet. In addition, the company owns one mixed-use property (including approximately 94,000 rentable square feet of retail space and a 369-room all-suite hotel) and 2,302 multifamily units. In 2011, the company was formed to succeed to the real estate business of American Assets, Inc., a privately held corporation founded in 1967 and, as such, has significant experience, long-standing rel"
  },
+ "AATD": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Serapha Bio, Inc. operates as a clinical-stage genetic medicines company. The company develops treatment for alpha-1 antitrypsin deficiency (AATD), an inherited disorder that can lead to serious, progressive lung and liver disease. Its product candidate is the SERP-01, a proprietary, investigational in vivo base editing therapy designed to correct the underlying genetic cause of severe AATD through a single intravenous administration. The company was incorporated in 2018 and is based in Rockville, Maryland."
+ },
  "ABBV": {
   "industry": "Drug Manufacturers - General",
   "sector": "Healthcare",
@@ -2428,6 +2433,11 @@
   "sector": "Healthcare",
   "summary": "Celldex Therapeutics, Inc., a biopharmaceutical company, engages in developing therapeutic antibodies for patients with severe inflammatory, allergic, autoimmune, and other diseases. The company's drug candidates include monoclonal and bispecific antibodies designed to address mast cell mediated diseases for which available treatments are inadequate. It develops clinical programs, including Barzolvolimab (CDX-0159), a monoclonal antibody that specifically binds the KIT receptor and potently inhibits its activity for treating chronic urticarias, prurigo nodularis, eosinophilic esophagitis, and atopic dermatitis; and CDX-622, a bispecific candidate for inflammatory diseases, which targets two complementary pathways that drive chronic inflammation, potently neutralizing the alarmin thymic stromal lymphopoietin and depleting mast cells through stem cell factor starvation. Celldex Therapeutics, Inc. is headquartered in Hampton, New Jersey."
  },
+ "CLF": {
+  "industry": "Steel",
+  "sector": "Basic Materials",
+  "summary": "Cleveland-Cliffs Inc. operates as a steel producer in the United States and Canada. It offers hot-rolled, cold-rolled, and coated products, such as aluminized, electrogalvanized, and galvalume products, as well as galvanneal and hot-dipped galvanized products; stainless and electrical products, including GOES, NOES, and auto chrome; plate products; and slab and other steel products. The company also provides non- steelmaking products comprising stamped components, tool and die, and tubing; and scrap, iron ore, HBI, coal, and coke products. It also provides tubular components, including carbon steel, stainless steel, and electric resistance welded tubing products. In addition, the company is involved in the mining of iron ore; production of pellets and direct reduced iron; and processing of ferrous scrap through primary steelmaking and downstream finishing, stamping, tooling, and tubing. It serves direct automotive, infrastructure and manufacturing, distributors and converters, and stee"
+ },
  "CLH": {
   "industry": "Waste Management",
   "sector": "Industrials",
@@ -2517,6 +2527,11 @@
   "industry": "Specialty Business Services",
   "sector": "Industrials",
   "summary": "Cimpress plc provides various mass customization of printing and related products in North America, Europe, and internationally. It operates through five segments: Vista, PrintBrothers, The Print Group, National Pen, and All Other Businesses. The company offers printed and digital marketing products; canvas-print wall décor products, business signage, and other large-format printed products; business cards; and marketing materials, such as flyers and postcards, digital and marketing services, decorated apparel, packaging, design services, textiles, and magazines and catalogs. It also manufactures and markets custom writing instruments and promotional products, apparel, and gifts; and provides professional desktop publishing skill sets for local printers, print resellers, graphic artists, advertising agencies, and other customers. In addition, the company offers graphic design, do-it-yourself design, website, and corporate solutions under the VistaPrint, VistaCreate, 99designs by Vista,"
+ },
+ "CMRC": {
+  "industry": "Software - Application",
+  "sector": "Technology",
+  "summary": "Commerce.com, Inc. provides artificial intelligence-driven commerce ecosystem in the United States, Europe, the Middle East, Africa, the Asia Pacific, and internationally. The company's software-as-a-service platform enables merchants to orchestrate sophisticated digital commerce experiences across both owned and third-party channels, supporting various business-to-business (B2B), business-to-consumer (B2C), and small business (SB) use cases. It also offers BigCommerce, a flexible and open commerce engine; Feedonomics, an AI-powered product data optimization and syndication platform; and Makeswift, a visual editor for building and managing storefront and content experiences. The company was formerly known as BigCommerce Holdings, Inc. and changed its name to Commerce.com, Inc. in July 2025. Commerce.com, Inc. was founded in 2009 and is headquartered in Austin, Texas."
  },
  "CMS": {
   "industry": "Utilities - Regulated Electric",
@@ -5233,6 +5248,11 @@
   "sector": "Financial Services",
   "summary": "HBT Financial, Inc. operates as the bank holding company for Heartland Bank and Trust Company that provides financial products and services to consumers, businesses, and municipal entities in Illinois and Eastern Iowa. The company offers deposit account services, such as noninterest-bearing demand deposits, interest-bearing transaction accounts, money market accounts, savings accounts, certificates of deposit, HSA, and IRA accounts. It also provides lending products, including non-owner occupied regulatory commercial real estate (CRE), construction and land development and multi-family; commercial and industrial and owner-occupied CRE; agricultural and farmland; one-to-four family residential loans; municipal, consumer, and other loans; residential mortgage origination and servicing; and traditional trust and investment services. In addition, the company offers digital banking services comprising online banking, mobile banking, digital payments, and personal financial management tools;"
  },
+ "HCA": {
+  "industry": "Medical Care Facilities",
+  "sector": "Healthcare",
+  "summary": "HCA Healthcare, Inc., through its subsidiaries, provides health care services in the United States. The company owns, manages, and operates hospitals, ASCs, freestanding emergency care facilities, urgent care facilities, walk-in clinics, diagnostic and imaging centers, radiation and oncology therapy centers, as well as rehabilitation and physical therapy centers, physician practices, home health agencies, hospices, outpatient physical therapy providers, home and community-based services providers, and various other facilities. Its general and acute care hospitals offer medical and surgical services, including inpatient care, intensive care, cardiac care, diagnostic services, and emergency services; and outpatient services, such as outpatient surgery, laboratory, radiology, respiratory therapy, cardiology, and physical therapy. The company was formerly known as HCA Holdings, Inc. HCA Healthcare, Inc. was founded in 1968 and is headquartered in Nashville, Tennessee."
+ },
  "HCAC": {
   "industry": "Shell Companies",
   "sector": "Financial Services",
@@ -5969,6 +5989,11 @@
   "checked": "2026-12-05",
   "sector": "Financial Services",
   "summary": ""
+ },
+ "IPM": {
+  "industry": "Software - Application",
+  "sector": "Technology",
+  "summary": "Intelligent Protection Management Corp. provides information technology and cloud-based solutions and services in the United States. The company offers managed IT security services, including proactive monitoring, regular system maintenance, cybersecurity management, data backup, disaster recovery, and help desk support; secure private cloud hosting; and managed backup and disaster recovery. It also provides professional services, such as cybersecurity, software planning, IT infrastructure, data center design and configuration, hybrid or cloud computing solutions, website development, systems and software development or integration, and IT cost management; procurement services; and web hosting comprising sockets layer and transport layer security encryption, firewalls, distributed denial-of-service protection, malware scanning, and secure server configurations. In addition, the company offers ManyCam, a live streaming software and virtual camera for users to deliver professional live v"
  },
  "IQI": {
   "industry": "Asset Management",
@@ -7566,6 +7591,11 @@
   "sector": "Energy",
   "summary": "Matador Resources Company, an independent energy company, engages in the acquisition, exploration, development, and production of oil and natural gas resources in the United States. It operates through two segments, Exploration and Production; and Midstream. The company primarily holds interests in the Wolfcamp and Bone Spring plays in the Delaware Basin in Southeast New Mexico and West Texas. It also operates the Haynesville shale and Cotton Valley plays in Northwest Louisiana. In addition, the company conducts midstream operations in support of its exploration, development, and production operations. Further, it provides natural gas processing and oil transportation services; and oil, natural gas, and produced water gathering services, as well as produced water disposal services to third parties, as well as sells natural gas to unaffiliated independent marketing companies and unaffiliated midstream companies. The company was formerly known as Matador Holdco, Inc. and changed its name"
  },
+ "MTEK": {
+  "industry": "Electronic Components",
+  "sector": "Technology",
+  "summary": "Maris-Tech Ltd. designs, develops, manufactures, and sells digital video and audio products and services. The company's Jupiter family products include Jupiter-AI and Jupiter-Nano for low-latency streaming, recording, and display; Jupiter Mini and Jupiter-SB/SB-AI, which are multi channel H.264/5 codec and AI accelerators; and Jupiter-Drones, a drone oriented dual channel SD/HD H.265 codec that supports end-to-end 100 msec ultra low latency streaming, as well as Uranus family products comprising Uranus AI, a 360 degree video and AI situational awareness platform; Uranus Ultra that provides 3D situational awareness and airborne perspectives; and Uranus Drones, a drone oriented video encoding solution. Its Mars family products consist of Mars V300, a miniature wearable H.265 DVR and streamer; Mars RF that integrates long range miniature RF datalinks; Mars DVR, a miniature sniper gun sight H.265 DVR and streamer, as well as Venus family products, including Venus, an ultra low latency stre"
+ },
  "MTG": {
   "industry": "Insurance - Specialty",
   "sector": "Financial Services",
@@ -8358,6 +8388,11 @@
   "industry": "Advertising Agencies",
   "sector": "Communication Services",
   "summary": "Ohmyhome Limited operates as a data and technology-driven property technology company in Singapore and Malaysia. It operates through Brokerage, Emerging, and Another Related Service; Estate Management Services and Other Related Services; and Digital marketing services segments. The company operates Ohmyhome, a property platform that provides end-to-end property solutions and services. It also offers brokerage, property management, and emerging and other property-related services, such as listing and research services, mortgage referral services, legal services, insurance referral, and renovation and home services comprising air conditioning, cleaning, painting, handyman, moving, and relocation services. It also engages in the design, build, and project management of interior decoration projects for residential and commercial units. In addition, the company provides internet marketing services by providing content promotion services. Ohmyhome Limited was founded in 2016 and is based in "
+ },
+ "OMSE": {
+  "industry": "Oil & Gas Equipment & Services",
+  "sector": "Energy",
+  "summary": "OMS Energy Technologies Inc., through its subsidiaries, manufactures and sells specialty connectors and pipes, surface wellhead and Christmas trees, premium threading services, and other ancillary services in Saudi Arabia, Singapore, Malaysia, Thailand, Indonesia, Cayman Island, and internationally. The company offers pipe connectors, joints, tubes, extensions, and related accessories for use in drilling; and threading and repair, inspection, and tubular running services for oil and gas industry. It also provides machine shop services for tools and equipment; sells tubular accessories; and manufactures and repairs drilling tools, drilling tubular tools, and drilling accessories. OMS Energy Technologies Inc. was founded in 1972 and is headquartered in Singapore."
  },
  "ON": {
   "industry": "Semiconductors",
@@ -9434,6 +9469,11 @@
   "sector": "Healthcare",
   "summary": "AVITA Medical, Inc., together with its subsidiaries, operates as a therapeutic acute wound care company in the United States, Japan, the European Union, Australia, and the United Kingdom. The company's lead product is the RECELL System, a cell harvesting device used for the treatment of thermal burn wounds and full-thickness skin defects, as well as for repigmentation of stable depigmented vitiligo lesions. It also provides RECALL autologous cell harvesting device, which can treat areas of up to 1,920 cm2; RECELL autologous cell harvesting device with ease-of-use, an enhanced ease-of-use device that can treat areas of up to 1,920 cm²; and RECELL GO mini autologous cell harvesting device, a line extension of the RECELL GO system to treat smaller wounds up to 480 cm2, as well as RECELL GO autologous cell harvesting device consisting of RECELL GO processing device, which controls and manages the pressure applied to disaggregate the donor skin cells and controls the incubation time of the "
  },
+ "RCI": {
+  "industry": "Telecom Services",
+  "sector": "Communication Services",
+  "summary": "Rogers Communications Inc. operates as a communications, sports, and entertainment company in Canada. It operates through Wireless, Cable, and Media segments. The company offers mobile internet access, wireless voice and enhanced voice, device financing, device protection, global voice and data roaming, wireless home phone, bridging landline, machine-to-machine and Internet of Things solutions, and advanced wireless solutions for businesses, as well as device shipping and pickup services; satellite-to-mobile service; and wireless solutions under the Rogers, Fido, and chatr brands. It also provides Internet access, Internet protocol-based (IP) television, applications, online viewing, phone, home monitoring, and advanced home WiFi services to consumer and businesses. In addition, the company offers local and network TV; on-demand television; cloud-based digital video recorders; voice-activated remote controls, restart, and integrated apps; linear and time-shifted programming; digital sp"
+ },
  "RCKY": {
   "industry": "Footwear & Accessories",
   "sector": "Consumer Cyclical",
@@ -10450,6 +10490,11 @@
   "industry": "Electronic Gaming & Multimedia",
   "sector": "Communication Services",
   "summary": "Snail, Inc., together with its subsidiaries, develops and publishes interactive digital entertainment worldwide. It offers games, content, and support played on various platforms, including game consoles, PCs, mobile phones, and tablets. The company was founded in 2009 and is headquartered in Culver City, California. Snail, Inc. operates as a subsidiary of Olive Wood Global Development Limited."
+ },
+ "SND": {
+  "industry": "Oil & Gas Equipment & Services",
+  "sector": "Energy",
+  "summary": "Smart Sand, Inc., a fully integrated frac and industrial sand supply and services company, provides mine to wellsite proppant supply and logistics solutions to its frac sand customers in the United States and Canada. The company operates in two segments, Sand and SmartSystems. The Sand segment offers frac sand and industrial products solutions. The SmartSystems segment rents its patented SmartSystems equipment and offers related services, as well as provides portable wellsite storage and management solutions. The company engages in the excavation, processing, and sale of sand or proppant for use in hydraulic fracturing operations. The company markets its products and services to oil and natural gas exploration and production companies, oilfield service companies, and diversified industrial and commercial customers. Smart Sand, Inc. was incorporated in 2011 and is headquartered in Yardley, Pennsylvania."
  },
  "SNDA": {
   "industry": "Medical Care Facilities",
@@ -12541,6 +12586,11 @@
   "industry": "Capital Markets",
   "sector": "Financial Services",
   "summary": "Evernorth Holdings, Inc. operates as a digital asset treasury company for stables coins. The company acquires and holds XRP digital assets as its core treasury reserve, giving investors exposure to digital asset markets. It also supports institutional XRP infrastructure and engages in collaborations within the digital asset and cryptocurrency ecosystem to support XRP liquidity. Evernorth Holdings, Inc. was incorporated in 2025 and is based in San Francisco, California."
+ },
+ "XYF": {
+  "industry": "Credit Services",
+  "sector": "Financial Services",
+  "summary": "X Financial, together with its subsidiaries, operates as an online personal finance company in the People's Republic of China. The company offers Xiaoying credit loans, which are online personal credit loan products comprising Xiaoying card loans and other unsecured loan products; and Xiaoying housing loans, a secured home equity loan product. It also provides guarantee, consulting, e-commerce, and microcredit services. In addition, the company engages in the technology development and service, as well as the sale of products. X Financial was founded in 2014 and is headquartered in Shenzhen, the People's Republic of China."
  },
  "XYZ": {
   "industry": "Software - Infrastructure",
