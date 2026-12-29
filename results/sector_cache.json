@@ -883,7 +883,7 @@
   "summary": "Assembly Biosciences, Inc., a biotechnology company, develops therapeutic candidates for the treatment of viral diseases worldwide. Its pipeline includes long-acting helicase-primase inhibitors candidates, including ABI-5366 and ABI-1179, which are in Phase 1 clinical studies for recurrent genital herpes; and ABI-6250, an orally bioavailable hepatitis delta virus entry inhibitor that is in Phase 1a clinical study for the treatment of chronic hepatitis delta virus (HDV) infection. The company also develops ABI-4334, an orally bioavailable next generation capsid assembly modulator that is in Phase 1b study clinical trial for the treatment of chronic hepatitis B virus (HBV) infection; and ABI-7272, an oral broad-spectrum NNPI for the treatment of transplant-associated herpesviruses. It has an option, license, and collaboration agreement with Gilead Sciences, Inc. for the research and development of virology therapies. The company was formerly known as Ventrus Biosciences, Inc. and changed"
  },
  "ASMH": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "ASO": {
@@ -1062,8 +1062,9 @@
   "summary": "Anteris Technologies Global Corp., a structural heart company, develops and commercializes minimally invasive medical devices to treat heart valve diseases. It offers the DurAVR transcatheter heart valve system, a novel transcatheter aortic valve for the treatment of severe aortic stenosis that is shaped to mimic the performance of a healthy human aortic valve. The company also develops ADAPT anti-calcification tissue, an anti-calcification preparation which transforms xenograft tissue into durable bioscaffolds that are used to mimic human tissue for surgical repair in multiple settings, including aortic valve replacement; and ComASUR delivery system, a physician-developed balloon expandable delivery system that contains a reinforced steerable catheter for a precise deflection through the heart anatomy in a controlled manner to avoid damage to the aorta. Anteris Technologies Global Corp. is based in Toowong, Australia."
  },
  "AVRX": {
-  "checked": "2026-12-15",
-  "sector": null
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Avere Therapeutics, Inc. develops and advances oral, once-weekly interleukin-23 receptor antagonist (IL-23RA) therapies for inflammatory diseases in the United States. It offers AVR-001, an oral, once-weekly IL-23RA designed to deliver convenience and competitive efficacy for patients with chronic inflammatory diseases such as psoriasis, ulcerative colitis, crohn's disease, and psoriatic arthritis. The company was incorporated in 2025 and is based in Conshohocken, Pennsylvania."
  },
  "AVT": {
   "industry": "Electronics & Computer Distribution",
@@ -1690,7 +1691,7 @@
   "sector": null
  },
  "BPH": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "BPOP": {
@@ -4295,6 +4296,11 @@
   "sector": "Basic Materials",
   "summary": "5E Advanced Materials, Inc., an exploration stage company, engages in the exploration and development of mineral properties in the United States. The company explores for borates and lithium deposits. It holds 100% interest in the Fort Cady project located in the Mojave Desert region in eastern San Bernardino County, California. The company was formerly known as American Pacific Borates Limited. 5E Advanced Materials, Inc. was incorporated in 2021 and is based in Hesperia, California."
  },
+ "FEBO": {
+  "industry": "Consumer Electronics",
+  "sector": "Technology",
+  "summary": "Fenbo Holdings Limited, through its subsidiaries, manufactures, distributes, and sells personal care electric appliances and toys products in Europe, North America, Asia, and internationally. The company offers curling wands and irons; flat irons and hair straighteners, crimpers, and curling tongs; and hair dryers, trimmers and other small personal care items. It also manufactures, produces and processes purchase orders for electronic appliances; and marketing services. The company was founded in 1993 and is headquartered in Kwun Tong, Hong Kong. Fenbo Holdings Limited operates as a subsidiary of Luxury Max Investments Limited."
+ },
  "FEIM": {
   "industry": "Communication Equipment",
   "sector": "Technology",
@@ -4744,6 +4750,11 @@
   "industry": "Entertainment",
   "sector": "Communication Services",
   "summary": "Formula One Group, together with its subsidiaries, engages in the motorsports business in the United States, the United Kingdom, Spain, and internationally. The company holds commercial rights for the Fédération Internationale de l'Automobile (FIA) Formula One World Championship, an annual nine-month long motor race-based competition in which teams compete for the Constructors' championship and drivers compete for the Drivers' championship. It is also involved in filming, television production and post-production, and digital and social media activities; provision of freight, logistical, and travel related services, as well as technical support at Formula 1 events; production of the international television feed; and operation of the Formula 1 Paddock Club hospitality program, F2 and F3 race series, and F1 Academy. The company was founded in 1950 and is headquartered in Englewood, Colorado. Formula One Group operates as a subsidiary of Liberty Media Corporation."
+ },
+ "FWRG": {
+  "industry": "Restaurants",
+  "sector": "Consumer Cyclical",
+  "summary": "First Watch Restaurant Group, Inc., through its subsidiaries, operates and franchises restaurants under the First Watch trade name in the United States. The company was formerly known as AI Fresh Super Holdco, Inc. and changed its name to First Watch Restaurant Group, Inc. in December 2019. First Watch Restaurant Group, Inc. was founded in 1983 and is based in Bradenton, Florida."
  },
  "FXNC": {
   "industry": "Banks - Regional",
@@ -5503,7 +5514,7 @@
   "summary": "HSBC Holdings plc engages in the provision of banking and financial products and services worldwide. It operates through four segments: Hong Kong, UK, Corporate and Institutional Banking, and International Wealth and Premier Banking. The Hong Kong segment is involved in the retail banking and wealth and commercial banking of HSBC Hong Kong and Hang Seng Bank. The UK segment engages in UK retail banking and wealth, as well as first direct and M&S Bank, UK Commercial Banking, and HSBC Innovation Bank. The Corporate and Institutional Banking segment is involved in transaction banking and capital markets. The International Wealth and Premier Banking segment is involved in the business comprising premier banking outside of Hong Kong and the UK, its private bank, asset management, and insurance businesses. The company was founded in 1865 and is headquartered in London, the United Kingdom."
  },
  "HSBH": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "HSCS": {
@@ -7636,6 +7647,11 @@
   "sector": "Basic Materials",
   "summary": "Minerals Technologies Inc. develops, produces, and markets various mineral, mineral-based products and services. The company operates through two segments, Consumer & Specialties, and Engineered Solutions segments. The Consumer & Specialties segment offers household and personal care products, such as cat litter under the SIVO brand name, personal care, fabric care, edible oil and renewable fluid purification, animal health, and agricultural products; and specialty additives products, including precipitated calcium carbonate and ground calcium carbonate products that are used in the paper, paperboard, and fiber-based packaging industries, as well as automotive, construction, consumer markets, and packaging applications. The Engineered Solutions segment provides high-temperature technology products consisting of custom-blended mineral and non-mineral products for casting auto and heavy truck parts, agriculture and construction equipment, municipal, infrastructure and other industrial ca"
  },
+ "MTXL": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Pulmatrix, Inc. develops therapeutics targeting the mechanisms of aging. The company offers research and development services for senolytic peptides and gene therapy platforms. It serves businesses in the United States. The company is based in Houston, Texas."
+ },
  "MTZ": {
   "industry": "Engineering & Construction",
   "sector": "Industrials",
@@ -7866,7 +7882,7 @@
   "summary": "Nicolet Bankshares, Inc. operates as the bank holding company for Nicolet National Bank that provides banking products and services for businesses and individuals in Wisconsin, Michigan, and Minnesota. The company accepts demand deposits, checking, savings, and money market accounts; various certificates of deposit; and individual retirement accounts. It also offers commercial loans, including commercial, industrial, and business loans and lines of credit; commercial real estate loans; agricultural (AG) production and AG real estate loans; commercial real estate investment loans; construction and land development loans; residential real estate loans, such as residential first lien and junior lien mortgages, home equity loans, and residential construction loans; and consumer loans. In addition, the company provides cash management, international banking, personal brokerage, safe deposit boxes, and trust and fiduciary services, as well as wealth management and retirement plan services. F"
  },
  "NIQ": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "NJR": {
@@ -10010,7 +10026,7 @@
   "summary": "Banco Santander, S.A. provides various financial products and services to individuals, small and medium-sized enterprises, large corporations, and public entities worldwide. The company operates through five segments: Retail & Commercial Banking, Digital Consumer Bank, Corporate & Investment Banking, Wealth Management & Insurance, and Payments. It offers demand and time deposits, mutual funds, and current and savings accounts; mortgages, consumer finance, loans, and various financing solutions; and project finance, debt capital markets, global transaction banking, and corporate finance services. The company also provides credit and debit cards, real estate loans, microfinance, and auto loans; corporate and investment banking services; advice on mergers and acquisitions; wealth, asset, and risk management services; and digital payments and technology solutions. In addition, it is involved in the securitization, leasing, management of portfolios, e-commerce, air transport, aircraft renta"
  },
  "SAPH": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "SB": {
@@ -10264,7 +10280,7 @@
   "summary": "Sotera Health Company provides sterilization solutions, lab testing, and advisory services for the healthcare industry in the United States, Canada, Europe, and internationally. The company operates through three segments: Sterigenics, Nordion, and Nelson Labs. The Sterigenics segment offers outsourced terminal sterilization and irradiation services using gamma irradiation, ethylene oxide processing, and electron beam irradiation technologies for medical devices, pharmaceutical, and food safety and advanced applications markets. The Nordion segment provides Cobalt-60 used in the sterilization and irradiation processes for the medical device, pharmaceutical, food safety, and high-performance materials industries, as well as in the treatment of cancer. It also offers gamma irradiation systems. The Nelson Labs segment provides outsourced microbiological and analytical chemistry testing and advisory services for the medical device and pharmaceutical industries. The company was formerly kno"
  },
  "SHEH": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "SHEL": {
@@ -10288,7 +10304,7 @@
   "summary": "The Sherwin-Williams Company engages in the development, manufacture, distribution, and sale of paint, coatings, and related products to professional, industrial, commercial and retail customers. The company operates through three segments: Paint Stores Group, Consumer Brands Group, and Performance Coatings Group. The Paint Stores Group segment offers architectural paint and coatings; protective and marine products; and OEM product finishes and related products for architectural and industrial paint contractors, and do-it-yourself homeowners under the Sherwin-Williams brand. The Consumer Brands Group segment supplies a portfolio of branded and private-label architectural paints, stains, varnishes, industrial products, wood finishes products, wood preservatives, applicators, corrosion inhibitors, aerosols, caulks, and adhesives to retailers, including home centers and hardware stores, and dedicated dealers and distributors. The Performance Coatings Group segment develops and sells indus"
  },
  "SI": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "SIBN": {
@@ -10975,7 +10991,7 @@
   "summary": ""
  },
  "TCBI": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "TCBK": {
@@ -11474,7 +11490,7 @@
   "summary": "Thayer Ventures Acquisition Corporation II does not have significant operations. It intends to effect a merger, share exchange, asset acquisition, share purchase, reorganization, or similar business combination with one or more businesses. The company was incorporated in 2024 and is based in Valencia, California."
  },
  "TVC": {
-  "checked": "2026-12-15",
+  "checked": "2026-12-29",
   "sector": null
  },
  "TVTX": {
@@ -12121,6 +12137,11 @@
   "industry": "Electronic Components",
   "sector": "Technology",
   "summary": "Vishay Intertechnology, Inc. manufactures and sells discrete semiconductors and passive electronic components in the United States, Germany, rest of Europe, Israel, and Asia. The company operates through six segments: Metal Oxide Semiconductor Field Effect Transistors (MOSFETs), Diodes, Optoelectronic Components, Resistors, Inductors, and Capacitors segments. The MOSFETs segment offers low- and medium-voltage TrenchFET MOSFETs, high-voltage planar MOSFETs, high voltage Super Junction MOSFETs, power integrated circuits, and integrated function power devices. The Diodes segment provides rectifiers, small signal diodes, protection diodes, thyristors/silicon-controlled rectifiers, and power modules. The Optoelectronic Components segment offers standard and customer specific optoelectronic components, such as infrared (IR) emitters and detectors, IR remote control receivers, optocouplers, solid-state relays, optical sensors, light-emitting diodes, 7-segment displays, and IR data transceiver"
+ },
+ "VSNT": {
+  "industry": "Entertainment",
+  "sector": "Communication Services",
+  "summary": "Versant Media Group, Inc. engages in the media and entertainment business in the United States. The company produces, licenses, and acquires content that is distributed through various outlets, including networks and digital platforms. It delivers news, sports and entertainment content through its portfolio of brands, which includes MS NOW, CNBC, USA Network, Golf Channel, GolfNow, Rotten Tomatoes, SportsEngine, E!, SYFY, Oxygen True Crime, Fandango, and Free TV Networks. The company serves political news and opinion, business news and personal finance, golf and athletics participation, and sports and genre entertainment markets through television networks and digital platforms. Versant Media Group, Inc. was incorporated in 2025 and is based in New York, New York."
  },
  "VSTS": {
   "industry": "Rental & Leasing Services",
