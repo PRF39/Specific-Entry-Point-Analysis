@@ -1,0 +1,13 @@
+Sector,AT_High_Count,Near_High_Count,Avg_Pct_From_High,Top_Tickers
+Technology,40,72,-1.3,"ADP, RBRK, S, GEN, OST"
+Healthcare,26,76,-2.1,"MCK, RCEL, HCSG, ARDT, SGHT"
+Industrials,26,73,-2.2,"ZIM, EFTY, MAGH, DFSC, PC"
+Financial Services,16,47,-2.2,"PRCH, PLMR, LIFE, DGICB, SAFT"
+Communication Services,15,34,-1.4,"ZIP, VZ, GCL, CARS, BATRK"
+Energy,12,22,-1.5,"SMC, PBA, CMBT, EE, TRGP"
+Consumer Cyclical,6,20,-1.9,"VAC, WEN, DRI, SPWH, LIND"
+Consumer Defensive,5,16,-2.7,"REED, CHEF, COKE, UCFI, PG"
+Real Estate,4,23,-2.7,"OUT, EXR, AMT, CCI, XRN"
+Basic Materials,4,9,-1.6,"NUE, AOMC, SXC, CNEY, FEAM"
+Utilities,3,17,-2.6,"TLN, TAC, TXNM, WEC, GNE"
+Unknown,2,3,-0.5,"LEGO, ALOV, TVC"

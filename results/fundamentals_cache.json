@@ -1220,6 +1220,21 @@
   ],
   "rev_est": null
  },
+ "CALY": {
+  "eps": [
+   "turn",
+   62.5,
+   409.1
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-11-05",
+  "next": "2027-02-11",
+  "rev": [
+   -5.6
+  ],
+  "rev_est": null
+ },
  "CARL": {
   "eps": [
    "loss",
@@ -1519,6 +1534,21 @@
   ],
   "rev_est": null
  },
+ "CLMB": {
+  "eps": [
+   30.3,
+   -14.3,
+   -13.6
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-10-28",
+  "next": "2027-02-24",
+  "rev": [
+   36.5
+  ],
+  "rev_est": null
+ },
  "CMBT": {
   "eps": [
    "turn",
@@ -1660,14 +1690,14 @@
    128.2,
    -9.6
   ],
-  "eps_est": 251.9,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-30",
   "last": "2026-11-05",
   "next": "2027-02-04",
   "rev": [
    29.3
   ],
-  "rev_est": 43.6
+  "rev_est": null
  },
  "CPA": {
   "eps": [
@@ -1898,14 +1928,14 @@
    242.4,
    -35.3
   ],
-  "eps_est": 268.0,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-30",
   "last": "2026-10-30",
   "next": "2027-01-29",
   "rev": [
    35.4
   ],
-  "rev_est": 41.2
+  "rev_est": null
  },
  "CXT": {
   "eps": [
@@ -2438,6 +2468,19 @@
    167.7
   ],
   "rev_est": 21.1
+ },
+ "ERAS": {
+  "eps": [
+   "lossw",
+   "lossw",
+   "lossw"
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-11-12",
+  "next": "2027-03-11",
+  "rev": [],
+  "rev_est": null
  },
  "ETON": {
   "eps": [
@@ -3146,11 +3189,13 @@
  },
  "GTE": {
   "eps": [],
-  "eps_est": 108.0,
-  "fetched": "2026-12-10",
+  "eps_est": null,
+  "fetched": "2026-12-30",
   "last": "2026-11-05",
   "next": "2027-03-03",
-  "rev": [],
+  "rev": [
+   12.8
+  ],
   "rev_est": null
  },
  "GTLB": {
@@ -3492,6 +3537,21 @@
    11.4
   ],
   "rev_est": 11.3
+ },
+ "IBM": {
+  "eps": [
+   11.3,
+   4.6,
+   19.4
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-10-21",
+  "next": "2027-01-27",
+  "rev": [
+   4.7
+  ],
+  "rev_est": null
  },
  "IBN": {
   "eps": [
@@ -4243,6 +4303,21 @@
   ],
   "rev_est": 7.8
  },
+ "MANU": {
+  "eps": [
+   "lossw",
+   "lossw",
+   "turn"
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-11-19",
+  "next": "2027-02-24",
+  "rev": [
+   4.1
+  ],
+  "rev_est": null
+ },
  "MAR": {
   "eps": [
    22.3,
@@ -4865,6 +4940,21 @@
   ],
   "rev_est": null
  },
+ "NXPI": {
+  "eps": [
+   35.0,
+   32.7,
+   15.5
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-10-27",
+  "next": "2027-02-01",
+  "rev": [
+   19.3
+  ],
+  "rev_est": null
+ },
  "OGN": {
   "eps": [
    -6.9,
@@ -5045,14 +5135,14 @@
    35.0,
    12.5
   ],
-  "eps_est": 53.7,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-30",
   "last": "2026-11-04",
   "next": "2027-02-10",
   "rev": [
    10.2
   ],
-  "rev_est": 4.8
+  "rev_est": null
  },
  "PAYS": {
   "eps": [
@@ -5378,6 +5468,21 @@
   "next": "2027-02-11",
   "rev": [
    11.6
+  ],
+  "rev_est": null
+ },
+ "PSX": {
+  "eps": [
+   458.7,
+   295.4,
+   "turn"
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-10-28",
+  "next": "2027-02-02",
+  "rev": [
+   46.4
   ],
   "rev_est": null
  },
@@ -6207,10 +6312,12 @@
    32.6
   ],
   "eps_est": null,
-  "fetched": "2026-12-09",
+  "fetched": "2026-12-30",
   "last": "2026-10-29",
   "next": "2027-02-04",
-  "rev": [],
+  "rev": [
+   36.2
+  ],
   "rev_est": null
  },
  "SIBN": {
@@ -6594,20 +6701,35 @@
   ],
   "rev_est": 0.6
  },
+ "TASK": {
+  "eps": [
+   -19.0,
+   -23.3,
+   -7.9
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-11-04",
+  "next": "2027-02-24",
+  "rev": [
+   5.4
+  ],
+  "rev_est": null
+ },
  "TBCH": {
   "eps": [
    50.0,
    "loss",
    "lossw"
   ],
-  "eps_est": 70.8,
-  "fetched": "2026-12-04",
+  "eps_est": null,
+  "fetched": "2026-12-30",
   "last": "2026-11-05",
   "next": "2027-03-11",
   "rev": [
    5.3
   ],
-  "rev_est": 34.1
+  "rev_est": null
  },
  "TBI": {
   "eps": [
@@ -6940,6 +7062,21 @@
    45.8
   ],
   "rev_est": 96.2
+ },
+ "TRP": {
+  "eps": [
+   22.1,
+   14.6,
+   4.2
+  ],
+  "eps_est": null,
+  "fetched": "2026-12-30",
+  "last": "2026-11-05",
+  "next": "2027-02-12",
+  "rev": [
+   8.8
+  ],
+  "rev_est": null
  },
  "TRUP": {
   "eps": [
