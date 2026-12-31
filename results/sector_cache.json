@@ -479,6 +479,11 @@
   "sector": "Industrials",
   "summary": "Allegion plc engages in the provision of security products and solutions worldwide. It is operating through two segments: Allegion Americas and Allegion International. The company offers door controls, door control system, and exit devices; doors, glass and door systems, and accessories; electronic security products and access control systems, including time, attendance, and workforce productivity; and locks, locksets, portable locks, and key systems. It also provides services and software, such as inspection, maintenance, and repair services for its automatic entrance solutions; software as a service, including access control, platform integration, and workforce management solutions; and ongoing aftermarket services, and design and installation offerings. In addition, the company sells its products and solutions to end-users in commercial, institutional, and residential facilities, including education, healthcare, government, hospitality, retail, commercial office, and single and mult"
  },
+ "ALLT": {
+  "industry": "Software - Infrastructure",
+  "sector": "Technology",
+  "summary": "Allot Ltd., together with its subsidiaries, develops, sells, and markets network intelligence and security solutions in Israel, Europe, Asia, Oceania, the Americas, the Middle East, and Africa. The company's Allot Secure Management platform, which provides end-to-end security management infrastructure that comprises Allot NetworkSecure, Allot HomeSecure, Allot DNSecure, Allot IoTSecure, Allot EndpointSecure, and Allot BusinessSecure, as well as Allot Secure Cloud and Allot Network Protection as a Service. It also provides DDoS Secure, a solution that provides attack detection and mitigation services; NetProtect that offers protection from multi-vector attacks against network infrastructure, subscribers, and applications; 5GNetProtect, a solution for 5G SA architecture; AllotSmart solutions, which include Smart5G, SmartVisibility, SmartTraffic QoE, SmartPCC, and SmartSentinel that enables telecommunication providers to comply with a range of regulatory requirements targeted to assist go"
+ },
  "ALLY": {
   "industry": "Credit Services",
   "sector": "Financial Services",
@@ -498,6 +503,11 @@
   "industry": "Computer Hardware",
   "sector": "Technology",
   "summary": "AstroNova, Inc. designs, develops, manufactures, and distributes specialty printers, and data acquisition and analysis systems in the United States, Europe, Canada, Asia, Central and South America, and internationally. The company offers color label tabletop printers and light commercial label printers, direct-to-package printers, high-volume presses, specialty original equipment manufacturer printing systems, label printers, envelope and packaging printing, data acquisition recorders, as well as label, and tag and other supplies, including ink, toner, and thermal transfer ribbons under the QuickLabel, TrojanLabel, GetLabels, Astro Machine, and MTEX brands; and provides on-site and remote service, spare parts, and various service contracts; training and support services; and develops and licenses software programs to design and manage labels, print images, manage and operate printers. It also provides airborne printer products, such as ToughWriter series used in the flight decks of mil"
+ },
+ "ALOV": {
+  "industry": "Shell Companies",
+  "sector": "Financial Services",
+  "summary": "Aldabra 4 Liquidity Opportunity Vehicle, Inc. does not have significant operations. It focuses on effecting a merger, amalgamation, share exchange, asset acquisition, share purchase, reorganization, or similar business combination with one or more businesses or entities. Aldabra 4 Liquidity Opportunity Vehicle, Inc. was incorporated in 2025 and is based in Miami, Florida."
  },
  "ALRM": {
   "industry": "Software - Application",
@@ -3922,6 +3932,11 @@
   "sector": "Real Estate",
   "summary": "Equinix, Inc. has its digital infrastructure, data center footprint and interconnected ecosystems empower innovations that enhance work, life and planet. The firm connects economies, countries, organizations and communities, delivering seamless digital experiences and cutting-edge AI quickly, efficiently and everywhere. Equinix, Inc. was established on June 22, 1998 and incorporated in Delaware. Equinix, Inc. is based in Redwood City, United States."
  },
+ "ERAS": {
+  "industry": "Biotechnology",
+  "sector": "Healthcare",
+  "summary": "Erasca, Inc., a clinical-stage precision oncology company, focuses on discovering, developing, and commercializing therapies for patients with RAS/MAPK pathway-driven cancers. The company's product pipeline includes ERAS-0015, a pan-RAS molecular glue for the treatment of patients with RAS-mutated solid tumors; ERAS-4001, a pan-KRAS inhibitor for the treatment of patients with KRAS-mutated solid tumors; and ERAS-12, an investigational EGFR D2/D3 biparatopic antibody (bpAb) for the treatment of EGFR and RAS/MAPK solid tumors. It has license agreement with Guangzhou Joyo Pharmatech Co., Ltd to develop, manufacture, and commercialize certain pan-RAS inhibitors; Medshine Discovery Inc. to develop, manufacture, and commercialize certain pan-KRAS inhibitors; Novartis Pharma AG to develop, manufacture, use, and commercialize naporafenib; NiKang Therapeutics, Inc. to develop and commercialize ERAS-601 and certain other related compounds; and Asana BioSciences, LLC to develop and commercialize "
+ },
  "ERIE": {
   "industry": "Insurance Brokers",
   "sector": "Financial Services",
@@ -5662,6 +5677,11 @@
   "sector": "Financial Services",
   "summary": "Interactive Brokers Group, Inc. operates as an automated electronic broker in the United States and internationally. The company engages in the execution, clearance, and settlement of trades in stocks, options, futures, foreign exchange instruments, bonds, precious metals, and cryptocurrencies; and the company provides custody, prime brokerage, securities, and margin lending services. It also offers custody and service accounts for hedge and mutual funds, ETFs, registered investment advisors, proprietary trading groups, introducing brokers, and individual investors. In addition, the company provides trading platforms, including IBKR Trader Workstation, IBKR Desktop, IBKR Mobile, and IBKR Client Portal platform, as well as IBKR GlobalTrader mobile application, and IBKR APIs, builds custom trading applications and automates any part of the trading process. Further, it offers IBKR Pro, IBKR Lite, IBKR Universal Account, insured bank deposit sweep program, investors' marketplace, mutual fu"
  },
+ "IBM": {
+  "industry": "Information Technology Services",
+  "sector": "Technology",
+  "summary": "International Business Machines Corporation, together with its subsidiaries, provides integrated solutions and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through Software, Consulting, Infrastructure, and Financing segments. The Software segment offers hybrid cloud and AI platforms that allow clients to realize their digital and AI transformations across the applications, data, and environments in which they operate. The Consulting segment delivers strategy and technology services and intelligent operations, providing business transformation, technology implementation, managed services, application modernization, and AI-powered solutions. The Infrastructure segment provides on-premises and cloud-based server, and storage solutions, as well as life-cycle services for hybrid cloud infrastructure deployment. The Financing segment offers client and commercial financing, and facilitates IBM clients' acquisition of hardware, software, and serv"
+ },
  "IBN": {
   "industry": "Banks - Regional",
   "sector": "Financial Services",
@@ -6623,6 +6643,11 @@
   "industry": "Residential Construction",
   "sector": "Consumer Cyclical",
   "summary": "Legacy Housing Corporation engages in the building, sale, and financing of manufactured homes and tiny houses primarily in the southern United States. The company manufactures and provides for the transport of mobile homes, including 1 to 5 bedrooms with 1 to 3 1/2 bathrooms; and provides wholesale financing to dealers and mobile home parks, as well as retail financing to consumers. It also provides inventory financing for its independent retailers; consumer financing for its products; and financing to manufactured housing community owners that buy or lease its products for use in their rental housing communities. The company is involved in financing and developing new manufactured home communities. It markets its homes under the Legacy brand through a network of independent retailers and company-owned stores; and directly to manufactured home communities. The company was founded in 2005 and is headquartered in Bedford, Texas."
+ },
+ "LEGO": {
+  "industry": "Shell Companies",
+  "sector": "Financial Services",
+  "summary": "Legato Merger Corp. IV does not have significant operations. It focuses on entering a merger, share exchange, asset acquisition, share purchase, recapitalization, reorganization or other similar business combination with one or more businesses or entities. The company was incorporated in 2025 and is based in New York, New York."
  },
  "LEO": {
   "industry": "Asset Management",
@@ -7687,6 +7712,11 @@
   "sector": "Technology",
   "summary": "MicroVision, Inc. develops and commercializes lidar sensors and perception solutions in the United States, Germany, and internationally. It offers lidar sensors, such as MOVIA, a flash-based short- to mid-range sensor; MAVIN, a MEMS-based 905nm long-range sensor capable of small object detection; IRIS and HALO, which are 1550nm long-range sensors; and Scantinel, 1550nm long-range FMCW lidar. The company also provides engineering services; and development of custom application software. It serves automotive OEMs, industrial automation equipment, and security and defense contractors, automated warehouse operators, agriculture and mining companies, automotive Tier 1 suppliers, defense tech companies, and potential customers in several other industrial markets through its website, account based, and business-to-business targeting, as well as participation in trade shows. MicroVision, Inc. was founded in 1993 and is headquartered in Redmond, Washington."
  },
+ "MWG": {
+  "industry": "Rental & Leasing Services",
+  "sector": "Industrials",
+  "summary": "Multi Ways Holdings Limited engages in the sale and rental of heavy construction equipment in Singapore, Taiwan, Canada, Maldives, Indonesia, Australia, Malaysia, Thailand, Vietnam, Philippines, and the Middle East. It supplies and rents new and used heavy construction equipment in the infrastructure, building construction, mining, offshore and marine, and oil and gas industries. The company offers earth-moving equipment, such as bulldozers, off-terrain dump trucks, excavators, and wheel loaders; material-handling equipment, including crawler cranes, rough terrain cranes, scissor lifts, forklifts, boom-lifts, and telescopic handlers; road-building equipment comprising motor graders, vibrating compactors, asphalt finishers, skid loaders, backhoe loaders, hand rollers, and mini excavators; and air compressors, generators, lighting towers, and welding machines. The company was founded in 1988 and is based in Singapore. Multi Ways Holdings Limited operates as a subsidiary of MWE Investment"
+ },
  "MWYN": {
   "industry": "Furnishings, Fixtures & Appliances",
   "sector": "Consumer Cyclical",
@@ -7899,6 +7929,11 @@
   "industry": "Biotechnology",
   "sector": "Healthcare",
   "summary": "Nkarta, Inc., a clinical-stage biopharmaceutical company, develops and commercializes natural killer cell therapies for cancer and autoimmune disease treatment. Its lead product candidate is NKX019, a chimeric antigen receptor-natural killer (CAR NK) targeting the CD19 antigen, which is in Phase 1 clinical trial for the treatment of lupus nephritis; systemic sclerosis; idiopathic inflammatory myopathy; and antineutrophil cytoplasmic antibody (ANCA)-associated vasculitis, as well as for systemic lupus erythematosus and myasthenia gravis. The company has a research collaboration agreement with CRISPR Therapeutics AG. Nkarta, Inc. was incorporated in 2015 and is based in South San Francisco, California."
+ },
+ "NLST": {
+  "industry": "Electronics & Computer Distribution",
+  "sector": "Technology",
+  "summary": "Netlist, Inc. designs, manufactures, and markets memory subsystems for the server, high-performance computing, and communications markets in the United States and internationally. The company portfolio of proprietary technologies and design techniques includes planar design, alternative packaging techniques, and custom semiconductor logic to deliver memory subsystems; and sells specialty memory modules and flash-based products for use in data center and industrial applications. It resells component products, including solid state drive (SSD), dynamic random-access memory, NAND flash, and dual inline memory module (DIMM) to storage customers, appliance customers, system builders, and cloud and datacenter customers; and sells component inventory to distributors and other users of memory integrated circuits. The company markets and sells its products through a direct sales force and a network of independent sales representatives. The company is in strategic alliance with Samsung for memor"
  },
  "NLY": {
   "industry": "REIT - Mortgage",
